@@ -1,0 +1,17 @@
+{
+  "package": "org.embeddedt.antimony.mixin",
+  "refmap": "antimony.mixins.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "minVersion": "0.7.11",
+  "required": true,
+  "mixins": [],
+  "client": [
+    "BlockLeavesMixin",
+    "ChunkRenderDispatcherMixin",
+    "CompiledChunkAccessor",
+    "RenderChunkMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
