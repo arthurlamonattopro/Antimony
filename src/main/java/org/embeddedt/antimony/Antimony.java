@@ -19,6 +19,7 @@ import java.util.List;
         version = AntimonyConstants.VERSION,
         acceptableRemoteVersions = "*",
         clientSideOnly = true,
+        guiFactory = "org.embeddedt.antimony.gui.AntimonyGuiFactory",
         dependencies = "required-after:mixinbooter"
 )
 public class Antimony implements ILateMixinLoader {

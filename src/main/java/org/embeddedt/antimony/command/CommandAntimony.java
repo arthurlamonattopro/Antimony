@@ -1,5 +1,8 @@
 package org.embeddedt.antimony.command;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiChat;
+import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.CommandException;
 import net.minecraft.command.ICommandSender;
@@ -8,6 +11,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 import org.embeddedt.antimony.config.AntimonyConfig;
+import org.embeddedt.antimony.gui.AntimonyConfigScreen;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
@@ -29,7 +33,7 @@ public class CommandAntimony extends CommandBase {
 
     @Override
     public String getUsage(ICommandSender sender) {
-        return "/antimony [status|toggle <option>|threads <count>|reload]";
+        return "/antimony [status|config|toggle <option>|threads <count>|reload]";
     }
 
     @Override
@@ -40,7 +44,7 @@ public class CommandAntimony extends CommandBase {
     @Override
     public List<String> getTabCompletions(MinecraftServer server, ICommandSender sender, String[] args, @Nullable BlockPos targetPos) {
         if (args.length == 1) {
-            return getListOfStringsMatchingLastWord(args, "status", "toggle", "threads", "reload");
+            return getListOfStringsMatchingLastWord(args, "status", "config", "toggle", "threads", "reload");
         }
         if (args.length == 2 && "toggle".equals(args[0])) {
             return getListOfStringsMatchingLastWord(args, "fastChunkCache", "fastChunkMeshing", "entityCulling", "particleCulling", "leavesCulling");
@@ -55,6 +59,17 @@ public class CommandAntimony extends CommandBase {
             return;
         }
         String action = args[0].toLowerCase();
+        if ("config".equals(action)) {
+            Minecraft mc = Minecraft.getMinecraft();
+            mc.addScheduledTask(new Runnable() {
+                @Override
+                public void run() {
+                    GuiScreen parent = mc.currentScreen instanceof GuiChat ? null : mc.currentScreen;
+                    mc.displayGuiScreen(new AntimonyConfigScreen(parent));
+                }
+            });
+            return;
+        }
         if ("reload".equals(action)) {
             AntimonyConfig.reload();
             sender.sendMessage(new TextComponentString(TextFormatting.GREEN + "Antimony config reloaded."));

@@ -19,14 +19,17 @@ Despite sharing a name and lineage with Sodium/Embeddium, Antimony is **not supp
 * **Chunk-section particle and entity culling** - skips entities and particles that fall outside the chunk sections visible through terrain occlusion, with conservative bypasses for players, glowing entities, ridden entities and oversized bounds
 * **Optional leaves culling** - culls leaf-to-leaf faces when Fancy leaves are enabled (off by default)
 
-Every optimization can be toggled from `config/antimony.cfg` or in-game with the client command:
+Every optimization can be toggled from `config/antimony.cfg`, from the Sodium-style options screen, or in-game with the client command:
 
 ```
 /antimony status
+/antimony config
 /antimony toggle <fastChunkCache|fastChunkMeshing|entityCulling|particleCulling|leavesCulling>
 /antimony threads <0-32>
 /antimony reload
 ```
+
+The options screen has General, Quality, Performance and Advanced tabs, search, tooltips, and Apply/Undo/Done buttons. Open it from **Options > Video Settings > Antimony...**, from the **Config** button for Antimony in Forge's mod list, or with `/antimony config`.
 
 A chunk builder thread value of `0` keeps Minecraft's automatic calculation. Thread count changes take effect after reloading the world.
 
