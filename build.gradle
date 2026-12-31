@@ -79,7 +79,8 @@ jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest {
         attributes(
-            'ForceLoadAsMod': true
+            'ForceLoadAsMod': true,
+            'MixinConfigs': 'antimony.early.mixins.json'
         )
     }
     exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA',

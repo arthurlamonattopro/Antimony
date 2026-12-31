@@ -6,7 +6,6 @@
   "required": true,
   "mixins": [],
   "client": [
-    "BlockLeavesMixin",
     "ChunkRenderDispatcherMixin",
     "CompiledChunkAccessor",
     "ContainerLocalRenderInformationAccessor",
