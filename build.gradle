@@ -36,10 +36,6 @@ repositories {
     mavenCentral()
 }
 
-configurations {
-    embed
-}
-
 def mixinProvider = modUtils.enableMixins('zone.rong:mixinbooter:12.8', 'antimony.mixins.refmap.json')
 
 dependencies {
@@ -49,14 +45,13 @@ dependencies {
 
     compileOnly 'org.jetbrains:annotations:24.1.0'
 
-    embed 'org.joml:joml:1.10.8'
-
     implementation(mixinProvider) {
         transitive = false
     }
     annotationProcessor 'org.ow2.asm:asm-debug-all:5.2'
     annotationProcessor 'com.google.guava:guava:32.1.2-jre'
     annotationProcessor 'com.google.code.gson:gson:2.8.9'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     annotationProcessor(mixinProvider) {
         transitive = false
     }
@@ -81,15 +76,12 @@ processResources {
 }
 
 jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest {
         attributes(
-            'FMLCorePlugin': 'org.embeddedt.antimony.impl.AntimonyCoreMod',
-            'FMLCorePluginContainsFMLMod': true,
             'ForceLoadAsMod': true
         )
     }
-    from {
-        configurations.embed.collect { it.isDirectory() ? it : zipTree(it) }
-    }
-    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA',
+            'module-info.class', 'META-INF/versions/**'
 }
