@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.compat.modernui;
+package org.embeddedt.antimony.impl.compat.modernui;
 
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import net.minecraft.client.Minecraft;
 import java.lang.reflect.Method;
 import java.util.stream.Stream;
@@ -28,7 +28,7 @@ public class MuiGuiScaleHook {
             }
         }).findFirst().orElse(null);
         if(calcGuiScalesMethod != null)
-            Embeddium.logger().info("Found ModernUI GUI scale hook");
+            Antimony.logger().info("Found ModernUI GUI scale hook");
     }
     public static int getMaxGuiScale() {
         if(calcGuiScalesMethod != null) {

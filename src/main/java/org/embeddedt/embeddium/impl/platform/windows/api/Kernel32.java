@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.platform.windows.api;
+package org.embeddedt.antimony.impl.platform.windows.api;
 
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.PointerBuffer;

@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.immediate.buffer_builder.sorting;
+package org.embeddedt.antimony.impl.mixin.features.render.immediate.buffer_builder.sorting;
 
 import com.mojang.blaze3d.vertex.VertexSorting;
-import org.embeddedt.embeddium.impl.util.sorting.VertexSorters;
+import org.embeddedt.antimony.impl.util.sorting.VertexSorters;
 import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;

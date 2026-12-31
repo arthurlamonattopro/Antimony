@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.mixin.core.world.map;
+package org.embeddedt.antimony.impl.mixin.core.world.map;
 
-import org.embeddedt.embeddium.impl.render.chunk.map.ChunkStatus;
-import org.embeddedt.embeddium.impl.render.chunk.map.ChunkTrackerHolder;
+import org.embeddedt.antimony.impl.render.chunk.map.ChunkStatus;
+import org.embeddedt.antimony.impl.render.chunk.map.ChunkTrackerHolder;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket;

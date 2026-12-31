@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.render.vertex;
+package org.embeddedt.antimony.impl.render.vertex;
 
-import org.embeddedt.embeddium.api.vertex.attributes.CommonVertexAttribute;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatDescription;
+import org.embeddedt.antimony.api.vertex.attributes.CommonVertexAttribute;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatDescription;
 import com.mojang.blaze3d.vertex.VertexFormat;
 
 import java.util.Arrays;

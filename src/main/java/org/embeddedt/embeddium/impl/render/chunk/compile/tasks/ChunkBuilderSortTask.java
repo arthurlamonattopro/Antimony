@@ -1,15 +1,15 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile.tasks;
+package org.embeddedt.antimony.impl.render.chunk.compile.tasks;
 
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
-import org.embeddedt.embeddium.impl.render.chunk.RenderSection;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBufferSorter;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildContext;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildOutput;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionMeshParts;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.util.NativeBuffer;
-import org.embeddedt.embeddium.impl.util.task.CancellationToken;
-import org.embeddedt.embeddium.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
+import org.embeddedt.antimony.impl.render.chunk.RenderSection;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBufferSorter;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildContext;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildOutput;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionMeshParts;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.util.NativeBuffer;
+import org.embeddedt.antimony.impl.util.task.CancellationToken;
+import org.embeddedt.antimony.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
 
 import java.nio.ByteBuffer;
 import java.util.Map;

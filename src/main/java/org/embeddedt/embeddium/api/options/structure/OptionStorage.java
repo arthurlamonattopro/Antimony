@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.options.structure;
+package org.embeddedt.antimony.api.options.structure;
 
 public interface OptionStorage<T> {
     T getData();

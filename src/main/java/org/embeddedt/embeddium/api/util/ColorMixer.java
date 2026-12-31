@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.util;
+package org.embeddedt.antimony.api.util;
 
 public class ColorMixer {
     private static final int CHANNEL_MASK = 0x00FF00FF;

@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.compatibility.workarounds.nvidia;
+package org.embeddedt.antimony.impl.compatibility.workarounds.nvidia;
 
-import org.embeddedt.embeddium.impl.compatibility.environment.GLContextInfo;
+import org.embeddedt.antimony.impl.compatibility.environment.GLContextInfo;
 import org.apache.commons.lang3.Validate;
 import org.jetbrains.annotations.Nullable;
 

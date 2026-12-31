@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.world;
+package org.embeddedt.antimony.impl.mixin.features.render.world;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
@@ -50,8 +50,8 @@ public abstract class ClientLevelMixin extends Level {
         throw new AssertionError();
     }
 
-    private BlockPos.MutableBlockPos embeddium$particlePos;
-    private final Consumer<AmbientParticleSettings> embeddium$particleSettingsConsumer = settings -> lambda$doAnimateTick$8(embeddium$particlePos, settings);
+    private BlockPos.MutableBlockPos antimony$particlePos;
+    private final Consumer<AmbientParticleSettings> antimony$particleSettingsConsumer = settings -> lambda$doAnimateTick$8(antimony$particlePos, settings);
 
     @Shadow
     protected abstract void trySpawnDripParticles(BlockPos p_104690_, BlockState p_104691_, ParticleOptions p_104692_, boolean p_104693_);
@@ -100,8 +100,8 @@ public abstract class ClientLevelMixin extends Level {
         if (!blockState.isCollisionShapeFullBlock(this, pos)) {
             // This dance looks ridiculous over just calling the lambda, but it's needed because mod mixins target the ifPresent call.
             // The important part (skipping the allocation) still happens.
-            embeddium$particlePos = pos;
-            this.getBiome(pos).value().getAmbientParticle().ifPresent(embeddium$particleSettingsConsumer);
+            antimony$particlePos = pos;
+            this.getBiome(pos).value().getAmbientParticle().ifPresent(antimony$particleSettingsConsumer);
         }
     }
 }

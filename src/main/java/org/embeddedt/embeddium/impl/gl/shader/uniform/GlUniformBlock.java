@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gl.shader.uniform;
+package org.embeddedt.antimony.impl.gl.shader.uniform;
 
-import org.embeddedt.embeddium.impl.gl.buffer.GlBuffer;
+import org.embeddedt.antimony.impl.gl.buffer.GlBuffer;
 import org.lwjgl.opengl.GL32C;
 
 public class GlUniformBlock {

@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.data.fingerprint;
+package org.embeddedt.antimony.impl.data.fingerprint;
 
 import com.google.gson.Gson;
 import com.google.gson.annotations.SerializedName;
-import org.embeddedt.embeddium.impl.util.FileUtil;
+import org.embeddedt.antimony.impl.util.FileUtil;
 import net.neoforged.fml.loading.FMLPaths;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -69,6 +69,6 @@ public record HashedFingerprint(
 
     private static Path getFilePath() {
         return FMLPaths.CONFIGDIR.get()
-                .resolve("embeddium-fingerprint.json");
+                .resolve("antimony-fingerprint.json");
     }
 }

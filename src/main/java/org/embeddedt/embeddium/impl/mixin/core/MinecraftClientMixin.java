@@ -1,14 +1,14 @@
-package org.embeddedt.embeddium.impl.mixin.core;
+package org.embeddedt.antimony.impl.mixin.core;
 
 import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
 import net.minecraft.util.profiling.Profiler;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.gui.screen.ConfigCorruptedScreen;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.gui.screen.ConfigCorruptedScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.main.GameConfig;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
-import org.embeddedt.embeddium.impl.compatibility.checks.ResourcePackScanner;
+import org.embeddedt.antimony.impl.compatibility.checks.ResourcePackScanner;
 import org.lwjgl.opengl.GL32C;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,7 +30,7 @@ public class MinecraftClientMixin {
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void postInit(GameConfig args, CallbackInfo ci) {
-        if (Embeddium.options().isReadOnly()) {
+        if (Antimony.options().isReadOnly()) {
             var parent = Minecraft.getInstance().screen;
             Minecraft.getInstance().setScreen(new ConfigCorruptedScreen(() -> parent));
         }
@@ -45,7 +45,7 @@ public class MinecraftClientMixin {
         ProfilerFiller profiler = Profiler.get();
         profiler.push("wait_for_gpu");
 
-        while (this.fences.size() > Embeddium.options().advanced.cpuRenderAheadLimit) {
+        while (this.fences.size() > Antimony.options().advanced.cpuRenderAheadLimit) {
             var fence = this.fences.dequeueLong();
             // We do a ClientWaitSync here instead of a WaitSync to not allow the CPU to get too far ahead of the GPU.
             // This is also needed to make sure that our persistently-mapped staging buffers function correctly, rather

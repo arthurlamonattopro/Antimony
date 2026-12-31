@@ -27,7 +27,7 @@
  *   suitability of this software for any purpose. It is provided "as is"
  *   without expressed or implied warranty.
  */
-package org.embeddedt.embeddium.impl.util.sorting;
+package org.embeddedt.antimony.impl.util.sorting;
 
 
 /**

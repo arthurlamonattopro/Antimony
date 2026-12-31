@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.frapi;
+package org.embeddedt.antimony.impl.render.frapi;
 
 import net.fabricmc.fabric.api.renderer.v1.model.SpriteFinder;
 import net.minecraft.client.Minecraft;
@@ -13,7 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.invoke.*;
@@ -21,7 +21,7 @@ import java.lang.invoke.*;
 /**
  * Provides a mechanism for retrieving sprites by location on the atlas.
  */
-@EventBusSubscriber(modid = Embeddium.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = Antimony.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public class SpriteFinderCache {
     private static final Finder NULL_FINDER = (u, v) -> null;
     private static final MethodHandle SPRITE_FINDER_HANDLE;

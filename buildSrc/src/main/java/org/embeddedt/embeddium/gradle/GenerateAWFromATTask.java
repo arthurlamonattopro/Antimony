@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.gradle;
+package org.embeddedt.antimony.gradle;
 
 import net.fabricmc.loom.LoomGradleExtension;
 import net.fabricmc.loom.util.service.ScopedSharedServiceManager;
@@ -12,7 +12,7 @@ import org.gradle.api.tasks.*;
 import java.io.*;
 import java.nio.file.Files;
 
-// Code originally by Nolij, used with permission & modified for Embeddium
+// Code originally by Nolij, used with permission & modified for Antimony
 public abstract class GenerateAWFromATTask extends DefaultTask {
     @OutputFile
     public abstract RegularFileProperty getAccessWidenerPath();
@@ -42,7 +42,7 @@ public abstract class GenerateAWFromATTask extends DefaultTask {
         final File widenerFile = getAccessWidenerPath().get().getAsFile();
         final File transformerFile = getAccessTransformerPath().get().getAsFile();
 
-        final File tempFile = Files.createTempFile("embeddium", ".accesswidener").toFile();
+        final File tempFile = Files.createTempFile("antimony", ".accesswidener").toFile();
         tempFile.deleteOnExit();
 
         final BufferedReader widenerReader;
@@ -57,7 +57,7 @@ public abstract class GenerateAWFromATTask extends DefaultTask {
             tempWriter.write("accessWidener v2 " + mappings.getNamespaceName(intermediaryNsId));
             tempWriter.newLine();
             tempWriter.newLine();
-            tempWriter.write("# embeddium {");
+            tempWriter.write("# antimony {");
             tempWriter.newLine();
         } else {
             widenerReader = new BufferedReader(new FileReader(widenerFile));
@@ -65,11 +65,11 @@ public abstract class GenerateAWFromATTask extends DefaultTask {
             while ((line = widenerReader.readLine()) != null) {
                 tempWriter.write(line);
                 tempWriter.newLine();
-                if (line.matches("^\\s*#\\s*embeddium\\s*\\{\\s*$"))
+                if (line.matches("^\\s*#\\s*antimony\\s*\\{\\s*$"))
                     break;
             }
             if (line == null)
-                throw new AssertionError("No \"# embeddium {\" block found!");
+                throw new AssertionError("No \"# antimony {\" block found!");
         }
 
         while ((line = transformerReader.readLine()) != null) {

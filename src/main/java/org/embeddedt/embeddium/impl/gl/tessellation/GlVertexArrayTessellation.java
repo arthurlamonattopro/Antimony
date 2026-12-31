@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.gl.tessellation;
+package org.embeddedt.antimony.impl.gl.tessellation;
 
-import org.embeddedt.embeddium.impl.gl.array.GlVertexArray;
-import org.embeddedt.embeddium.impl.gl.device.CommandList;
+import org.embeddedt.antimony.impl.gl.array.GlVertexArray;
+import org.embeddedt.antimony.impl.gl.device.CommandList;
 
 public class GlVertexArrayTessellation extends GlAbstractTessellation {
     private final GlVertexArray array;

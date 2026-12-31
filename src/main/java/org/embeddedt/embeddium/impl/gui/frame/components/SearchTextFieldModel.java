@@ -1,17 +1,17 @@
-package org.embeddedt.embeddium.impl.gui.frame.components;
+package org.embeddedt.antimony.impl.gui.frame.components;
 
 import com.google.common.base.Predicates;
-import org.embeddedt.embeddium.api.options.structure.Option;
-import org.embeddedt.embeddium.api.options.structure.OptionPage;
-import org.embeddedt.embeddium.api.options.control.CyclingControl;
+import org.embeddedt.antimony.api.options.structure.Option;
+import org.embeddedt.antimony.api.options.structure.OptionPage;
+import org.embeddedt.antimony.api.options.control.CyclingControl;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.StringUtil;
-import org.embeddedt.embeddium.impl.gui.EmbeddiumVideoOptionsScreen;
-import org.embeddedt.embeddium.impl.util.StringUtils;
+import org.embeddedt.antimony.impl.gui.AntimonyVideoOptionsScreen;
+import org.embeddedt.antimony.impl.util.StringUtils;
 
 import java.util.*;
 import java.util.function.Predicate;
@@ -31,9 +31,9 @@ public class SearchTextFieldModel {
     final Set<Option<?>> allOptions;
     final Collection<OptionPage> pages;
     int innerWidth;
-    EmbeddiumVideoOptionsScreen mainScreen;
+    AntimonyVideoOptionsScreen mainScreen;
 
-    public SearchTextFieldModel(Collection<OptionPage> pages, EmbeddiumVideoOptionsScreen mainScreen) {
+    public SearchTextFieldModel(Collection<OptionPage> pages, AntimonyVideoOptionsScreen mainScreen) {
         this.pages = pages;
         this.allOptions = pages.stream().flatMap(p -> p.getOptions().stream()).collect(Collectors.toUnmodifiableSet());
         this.selectedOptions = this.allOptions;

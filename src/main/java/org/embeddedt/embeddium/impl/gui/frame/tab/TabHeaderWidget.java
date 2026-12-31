@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.gui.frame.tab;
+package org.embeddedt.antimony.impl.gui.frame.tab;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.renderer.RenderType;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.gui.widgets.FlatButtonWidget;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.gui.widgets.FlatButtonWidget;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.DynamicTexture;
@@ -54,12 +54,12 @@ public class TabHeaderWidget extends FlatButtonWidget {
                         logo.close();
                         throw new IOException("Logo " + logoFile.get() + " for " + modId + " is not square");
                     }
-                    texture = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "logo/" + modId);
+                    texture = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "logo/" + modId);
                     Minecraft.getInstance().getTextureManager().register(texture, new DynamicTexture(logo));
                 }
             } catch(IOException e) {
                 erroredLogos.add(modId);
-                Embeddium.logger().error("Exception reading logo for " + modId, e);
+                Antimony.logger().error("Exception reading logo for " + modId, e);
             }
         }
         this.logoTexture = texture;

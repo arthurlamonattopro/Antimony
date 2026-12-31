@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.mixin.fabric;
+package org.embeddedt.antimony.impl.mixin.fabric;
 
 import net.minecraft.world.level.block.entity.BlockEntity;
-import org.embeddedt.embeddium.fabric.injectors.BlockEntityInjector;
+import org.embeddedt.antimony.fabric.injectors.BlockEntityInjector;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(BlockEntity.class)

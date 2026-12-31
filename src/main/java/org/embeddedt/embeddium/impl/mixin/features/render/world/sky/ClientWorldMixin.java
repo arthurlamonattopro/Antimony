@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.world.sky;
+package org.embeddedt.antimony.impl.mixin.features.render.world.sky;
 
-import org.embeddedt.embeddium.impl.util.color.FastCubicSampler;
+import org.embeddedt.antimony.impl.util.color.FastCubicSampler;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.CubicSampler;
 import net.minecraft.world.level.Level;

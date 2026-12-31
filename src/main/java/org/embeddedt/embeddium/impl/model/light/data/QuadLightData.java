@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.model.light.data;
+package org.embeddedt.antimony.impl.model.light.data;
 
 /**
  * Stores the computed light data for a block model quad. The vertex order of each array is defined as that of the

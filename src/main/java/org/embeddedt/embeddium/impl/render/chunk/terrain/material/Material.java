@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.render.chunk.terrain.material;
+package org.embeddedt.antimony.impl.render.chunk.terrain.material;
 
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.parameters.AlphaCutoffParameter;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.parameters.MaterialParameters;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.parameters.AlphaCutoffParameter;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.parameters.MaterialParameters;
 
 /**
  * A material provides the full configuration about how a geometry element should render. It corresponds to the vanilla

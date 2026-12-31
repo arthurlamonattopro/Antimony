@@ -1,14 +1,14 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile.buffers;
+package org.embeddedt.antimony.impl.render.chunk.compile.buffers;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFacing;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.builder.ChunkMeshBufferBuilder;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexEncoder;
-import org.embeddedt.embeddium.impl.render.frapi.SpriteFinderCache;
-import org.embeddedt.embeddium.impl.util.ModelQuadUtil;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFacing;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.Material;
+import org.embeddedt.antimony.impl.render.chunk.vertex.builder.ChunkMeshBufferBuilder;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexEncoder;
+import org.embeddedt.antimony.impl.render.frapi.SpriteFinderCache;
+import org.embeddedt.antimony.impl.util.ModelQuadUtil;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionInfo;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionInfo;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
@@ -107,7 +107,7 @@ public class BakedChunkModelBuilder implements ChunkModelBuilder {
         }
 
         @Override
-        public void embeddium$setOffset(Vector3fc offset) {
+        public void antimony$setOffset(Vector3fc offset) {
             xOff = offset.x();
             yOff = offset.y();
             zOff = offset.z();

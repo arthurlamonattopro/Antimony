@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile.tasks;
+package org.embeddedt.antimony.impl.render.chunk.compile.tasks;
 
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildContext;
-import org.embeddedt.embeddium.impl.util.task.CancellationToken;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildContext;
+import org.embeddedt.antimony.impl.util.task.CancellationToken;
 
 /**
  * Build tasks are immutable jobs (with optional prioritization) which contain all the necessary state to perform

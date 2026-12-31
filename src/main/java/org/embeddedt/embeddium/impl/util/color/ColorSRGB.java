@@ -1,5 +1,5 @@
 
-package org.embeddedt.embeddium.impl.util.color;
+package org.embeddedt.antimony.impl.util.color;
 
 import net.minecraft.util.ARGB;
 

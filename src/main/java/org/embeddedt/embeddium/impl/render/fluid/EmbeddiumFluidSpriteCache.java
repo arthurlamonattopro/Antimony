@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.fluid;
+package org.embeddedt.antimony.impl.render.fluid;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.client.Minecraft;
@@ -10,7 +10,7 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 
-public class EmbeddiumFluidSpriteCache {
+public class AntimonyFluidSpriteCache {
     // Cache the sprites array to avoid reallocating it on every call
     private final TextureAtlasSprite[] sprites = new TextureAtlasSprite[3];
     private final Object2ObjectOpenHashMap<ResourceLocation, TextureAtlasSprite> spriteCache = new Object2ObjectOpenHashMap<>();

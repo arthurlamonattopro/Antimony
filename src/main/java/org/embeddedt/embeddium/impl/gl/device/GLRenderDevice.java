@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl.gl.device;
+package org.embeddedt.antimony.impl.gl.device;
 
-import org.embeddedt.embeddium.impl.gl.array.GlVertexArray;
-import org.embeddedt.embeddium.impl.gl.buffer.*;
-import org.embeddedt.embeddium.impl.gl.functions.DeviceFunctions;
-import org.embeddedt.embeddium.impl.gl.state.GlStateTracker;
-import org.embeddedt.embeddium.impl.gl.sync.GlFence;
-import org.embeddedt.embeddium.impl.gl.tessellation.*;
-import org.embeddedt.embeddium.impl.gl.util.EnumBitField;
+import org.embeddedt.antimony.impl.gl.array.GlVertexArray;
+import org.embeddedt.antimony.impl.gl.buffer.*;
+import org.embeddedt.antimony.impl.gl.functions.DeviceFunctions;
+import org.embeddedt.antimony.impl.gl.state.GlStateTracker;
+import org.embeddedt.antimony.impl.gl.sync.GlFence;
+import org.embeddedt.antimony.impl.gl.tessellation.*;
+import org.embeddedt.antimony.impl.gl.util.EnumBitField;
 import org.lwjgl.opengl.*;
 import com.mojang.blaze3d.vertex.BufferUploader;
 import java.nio.ByteBuffer;

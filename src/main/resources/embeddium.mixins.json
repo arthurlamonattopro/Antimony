@@ -1,10 +1,10 @@
 {
-  "package" : "org.embeddedt.embeddium.impl.mixin",
-  "refmap": "embeddium-refmap.json",
+  "package" : "org.embeddedt.antimony.impl.mixin",
+  "refmap": "antimony-refmap.json",
   "required" : true,
   "minVersion": "0.8",
   "compatibilityLevel" : "JAVA_17",
-  "plugin" : "org.embeddedt.embeddium.impl.mixin.MixinPlugin",
+  "plugin" : "org.embeddedt.antimony.impl.mixin.MixinPlugin",
   "injectors" : {
     "defaultRequire" : 1
   },

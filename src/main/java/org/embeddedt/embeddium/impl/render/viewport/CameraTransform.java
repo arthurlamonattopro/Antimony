@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.render.viewport;
+package org.embeddedt.antimony.impl.render.viewport;
 
-import org.embeddedt.embeddium.impl.render.chunk.region.RenderRegion;
+import org.embeddedt.antimony.impl.render.chunk.region.RenderRegion;
 
 public class CameraTransform {
     // We want to reduce the precision of the deltas to avoid seams along chunk/region boundaries. This is done by

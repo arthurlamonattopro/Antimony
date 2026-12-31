@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl.world;
+package org.embeddedt.antimony.impl.world;
 
 import it.unimi.dsi.fastutil.ints.Int2ReferenceMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectFunction;
-import org.embeddedt.embeddium.api.render.chunk.EmbeddiumBlockAndTintGetter;
-import org.embeddedt.embeddium.impl.world.biome.*;
-import org.embeddedt.embeddium.impl.world.cloned.ChunkRenderContext;
-import org.embeddedt.embeddium.impl.world.cloned.ClonedChunkSection;
-import org.embeddedt.embeddium.impl.world.cloned.ClonedChunkSectionCache;
+import org.embeddedt.antimony.api.render.chunk.AntimonyBlockAndTintGetter;
+import org.embeddedt.antimony.impl.world.biome.*;
+import org.embeddedt.antimony.impl.world.cloned.ChunkRenderContext;
+import org.embeddedt.antimony.impl.world.cloned.ClonedChunkSection;
+import org.embeddedt.antimony.impl.world.cloned.ClonedChunkSectionCache;
 import net.fabricmc.fabric.api.blockview.v2.FabricBlockView;
 import net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView;
 import net.minecraft.client.Minecraft;
@@ -32,9 +32,9 @@ import net.minecraft.world.level.lighting.LevelLightEngine;
 import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
-import org.embeddedt.embeddium.api.ChunkMeshEvent;
-import org.embeddedt.embeddium.api.MeshAppender;
-import org.embeddedt.embeddium.impl.asm.OptionalInterface;
+import org.embeddedt.antimony.api.ChunkMeshEvent;
+import org.embeddedt.antimony.api.MeshAppender;
+import org.embeddedt.antimony.impl.asm.OptionalInterface;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -52,7 +52,7 @@ import java.util.Objects;
  * <p>Object pooling should be used to avoid huge allocations as this class contains many large arrays.</p>
  */
 @OptionalInterface({ FabricBlockView.class, RenderAttachedBlockView.class })
-public class WorldSlice implements EmbeddiumBlockAndTintGetter, FabricBlockView, RenderAttachedBlockView {
+public class WorldSlice implements AntimonyBlockAndTintGetter, FabricBlockView, RenderAttachedBlockView {
     private static final LightLayer[] LIGHT_TYPES = LightLayer.values();
 
     // The number of blocks in a section.

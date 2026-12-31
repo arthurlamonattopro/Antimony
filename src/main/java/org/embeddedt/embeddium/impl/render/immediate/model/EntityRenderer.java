@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.render.immediate.model;
+package org.embeddedt.antimony.impl.render.immediate.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import org.embeddedt.embeddium.impl.render.matrix_stack.CachingPoseStack;
-import org.embeddedt.embeddium.api.math.MatrixHelper;
-import org.embeddedt.embeddium.api.vertex.buffer.VertexBufferWriter;
-import org.embeddedt.embeddium.api.vertex.format.common.ModelVertex;
+import org.embeddedt.antimony.impl.render.matrix_stack.CachingPoseStack;
+import org.embeddedt.antimony.api.math.MatrixHelper;
+import org.embeddedt.antimony.api.vertex.buffer.VertexBufferWriter;
+import org.embeddedt.antimony.api.vertex.format.common.ModelVertex;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.core.Direction;
 import org.apache.commons.lang3.ArrayUtils;
@@ -98,7 +98,7 @@ public class EntityRenderer {
             return;
         }
 
-        ((CachingPoseStack)matrixStack).embeddium$setCachingEnabled(true);
+        ((CachingPoseStack)matrixStack).antimony$setCachingEnabled(true);
 
         matrixStack.pushPose();
 
@@ -112,7 +112,7 @@ public class EntityRenderer {
 
         matrixStack.popPose();
 
-        ((CachingPoseStack)matrixStack).embeddium$setCachingEnabled(false);
+        ((CachingPoseStack)matrixStack).antimony$setCachingEnabled(false);
     }
 
     private static void renderChildren(PoseStack matrices, VertexBufferWriter writer, int light, int overlay, int color, ModelPart[] children) {

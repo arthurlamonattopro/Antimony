@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gl.device;
+package org.embeddedt.antimony.impl.gl.device;
 
-import org.embeddedt.embeddium.impl.gl.functions.DeviceFunctions;
+import org.embeddedt.antimony.impl.gl.functions.DeviceFunctions;
 import org.lwjgl.opengl.GLCapabilities;
 
 public interface RenderDevice {

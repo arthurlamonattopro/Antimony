@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.api.options.structure;
+package org.embeddedt.antimony.api.options.structure;
 
-import org.embeddedt.embeddium.api.options.control.Control;
+import org.embeddedt.antimony.api.options.control.Control;
 import net.minecraft.network.chat.Component;
-import org.embeddedt.embeddium.api.options.OptionIdentifier;
+import org.embeddedt.antimony.api.options.OptionIdentifier;
 
 import java.util.Collection;
 

@@ -1,11 +1,11 @@
-package org.embeddedt.embeddium.api.options.structure;
+package org.embeddedt.antimony.api.options.structure;
 
 import com.google.common.collect.ImmutableList;
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import org.embeddedt.embeddium.api.OptionPageConstructionEvent;
-import org.embeddedt.embeddium.api.options.OptionIdentifier;
+import org.embeddedt.antimony.api.OptionPageConstructionEvent;
+import org.embeddedt.antimony.api.options.OptionIdentifier;
 
 import java.util.List;
 import java.util.Objects;

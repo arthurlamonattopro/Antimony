@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.lists;
+package org.embeddedt.antimony.impl.render.chunk.lists;
 
 import java.util.Iterator;
 

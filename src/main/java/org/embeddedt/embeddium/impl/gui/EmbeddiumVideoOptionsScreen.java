@@ -1,23 +1,23 @@
-package org.embeddedt.embeddium.impl.gui;
+package org.embeddedt.antimony.impl.gui;
 
 import com.google.common.collect.Multimap;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.api.OptionGUIConstructionEvent;
-import org.embeddedt.embeddium.impl.data.fingerprint.HashedFingerprint;
-import org.embeddedt.embeddium.impl.gui.console.Console;
-import org.embeddedt.embeddium.impl.gui.console.message.MessageLevel;
-import org.embeddedt.embeddium.api.options.structure.Option;
-import org.embeddedt.embeddium.api.options.structure.OptionFlag;
-import org.embeddedt.embeddium.api.options.structure.OptionGroup;
-import org.embeddedt.embeddium.api.options.structure.OptionPage;
-import org.embeddedt.embeddium.api.options.structure.OptionStorage;
-import org.embeddedt.embeddium.impl.gui.widgets.FlatButtonWidget;
-import org.embeddedt.embeddium.api.math.Dim2i;
-import org.embeddedt.embeddium.api.util.ColorARGB;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.api.OptionGUIConstructionEvent;
+import org.embeddedt.antimony.impl.data.fingerprint.HashedFingerprint;
+import org.embeddedt.antimony.impl.gui.console.Console;
+import org.embeddedt.antimony.impl.gui.console.message.MessageLevel;
+import org.embeddedt.antimony.api.options.structure.Option;
+import org.embeddedt.antimony.api.options.structure.OptionFlag;
+import org.embeddedt.antimony.api.options.structure.OptionGroup;
+import org.embeddedt.antimony.api.options.structure.OptionPage;
+import org.embeddedt.antimony.api.options.structure.OptionStorage;
+import org.embeddedt.antimony.impl.gui.widgets.FlatButtonWidget;
+import org.embeddedt.antimony.api.math.Dim2i;
+import org.embeddedt.antimony.api.util.ColorARGB;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -26,17 +26,17 @@ import net.minecraft.client.gui.screens.options.VideoSettingsScreen;
 import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import org.embeddedt.embeddium.api.options.OptionIdentifier;
-import org.embeddedt.embeddium.impl.gui.frame.AbstractFrame;
-import org.embeddedt.embeddium.impl.gui.frame.BasicFrame;
-import org.embeddedt.embeddium.impl.gui.frame.components.SearchTextFieldComponent;
-import org.embeddedt.embeddium.impl.gui.frame.components.SearchTextFieldModel;
-import org.embeddedt.embeddium.impl.gui.frame.tab.Tab;
-import org.embeddedt.embeddium.impl.gui.frame.tab.TabFrame;
-import org.embeddedt.embeddium.impl.gui.screen.PromptScreen;
-import org.embeddedt.embeddium.impl.gui.theme.DefaultColors;
-import org.embeddedt.embeddium.impl.render.ShaderModBridge;
-import org.embeddedt.embeddium.impl.util.PlatformUtil;
+import org.embeddedt.antimony.api.options.OptionIdentifier;
+import org.embeddedt.antimony.impl.gui.frame.AbstractFrame;
+import org.embeddedt.antimony.impl.gui.frame.BasicFrame;
+import org.embeddedt.antimony.impl.gui.frame.components.SearchTextFieldComponent;
+import org.embeddedt.antimony.impl.gui.frame.components.SearchTextFieldModel;
+import org.embeddedt.antimony.impl.gui.frame.tab.Tab;
+import org.embeddedt.antimony.impl.gui.frame.tab.TabFrame;
+import org.embeddedt.antimony.impl.gui.screen.PromptScreen;
+import org.embeddedt.antimony.impl.gui.theme.DefaultColors;
+import org.embeddedt.antimony.impl.render.ShaderModBridge;
+import org.embeddedt.antimony.impl.util.PlatformUtil;
 import org.lwjgl.glfw.GLFW;
 
 import java.io.IOException;
@@ -46,8 +46,8 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
-public class EmbeddiumVideoOptionsScreen extends Screen {
-    private static final ResourceLocation LOGO_LOCATION = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "textures/embeddium/gui/logo_transparent.png");
+public class AntimonyVideoOptionsScreen extends Screen {
+    private static final ResourceLocation LOGO_LOCATION = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "textures/antimony/gui/logo_transparent.png");
     private static final int LOGO_SIZE = 256;
 
     private static final AtomicReference<Component> tabFrameSelectedTab = new AtomicReference<>(null);
@@ -69,8 +69,8 @@ public class EmbeddiumVideoOptionsScreen extends Screen {
 
     private boolean firstInit = true;
 
-    public EmbeddiumVideoOptionsScreen(Screen prev, List<OptionPage> pages) {
-        super(Component.literal("Embeddium Options"));
+    public AntimonyVideoOptionsScreen(Screen prev, List<OptionPage> pages) {
+        super(Component.literal("Antimony Options"));
         this.prevScreen = prev;
         this.pages.addAll(pages);
         this.searchTextModel = new SearchTextFieldModel(this.pages, this);
@@ -80,10 +80,10 @@ public class EmbeddiumVideoOptionsScreen extends Screen {
     public static List<OptionPage> makePages() {
         List<OptionPage> pages = new ArrayList<>();
 
-        pages.add(EmbeddiumGameOptionPages.general());
-        pages.add(EmbeddiumGameOptionPages.quality());
-        pages.add(EmbeddiumGameOptionPages.performance());
-        pages.add(EmbeddiumGameOptionPages.advanced());
+        pages.add(AntimonyGameOptionPages.general());
+        pages.add(AntimonyGameOptionPages.quality());
+        pages.add(AntimonyGameOptionPages.performance());
+        pages.add(AntimonyGameOptionPages.advanced());
 
         OptionGUIConstructionEvent.BUS.post(new OptionGUIConstructionEvent(pages));
 
@@ -96,7 +96,7 @@ public class EmbeddiumVideoOptionsScreen extends Screen {
             return;
         }
 
-        var options = Embeddium.options();
+        var options = Antimony.options();
 
         // If the user has disabled the nags forcefully (by config), or has already seen the prompt, don't show it again.
         if (options.notifications.hasSeenDonationPrompt) {
@@ -108,7 +108,7 @@ public class EmbeddiumVideoOptionsScreen extends Screen {
         try {
             fingerprint = HashedFingerprint.loadFromDisk();
         } catch (Throwable t) {
-            Embeddium.logger()
+            Antimony.logger()
                     .error("Failed to read the fingerprint from disk", t);
         }
 
@@ -129,9 +129,9 @@ public class EmbeddiumVideoOptionsScreen extends Screen {
             options.notifications.hasSeenDonationPrompt = true;
 
             try {
-                EmbeddiumOptions.writeToDisk(options);
+                AntimonyOptions.writeToDisk(options);
             } catch (IOException e) {
-                Embeddium.logger()
+                Antimony.logger()
                         .error("Failed to update config file", e);
             }
         }
@@ -209,12 +209,12 @@ public class EmbeddiumVideoOptionsScreen extends Screen {
         this.donateButton = new FlatButtonWidget(donateButtonDim, donationText, this::openDonationPage);
         this.hideDonateButton = new FlatButtonWidget(hideDonateButtonDim, Component.literal("x"), this::hideDonationButton);
 
-        if (Embeddium.options().notifications.hasClearedDonationButton) {
+        if (Antimony.options().notifications.hasClearedDonationButton) {
             this.setDonationButtonVisibility(false);
         }
 
         Dim2i searchTextFieldDim;
-        if (Embeddium.options().notifications.hasClearedDonationButton) {
+        if (Antimony.options().notifications.hasClearedDonationButton) {
             searchTextFieldDim = new Dim2i(tabFrameDim.x(), tabFrameDim.y() - 26, tabFrameDim.width(), 20);
         } else {
             searchTextFieldDim = new Dim2i(tabFrameDim.x(), tabFrameDim.y() - 26, tabFrameDim.width() - (tabFrameDim.getLimitX() - donateButtonDim.x()) - 2, 20);
@@ -345,11 +345,11 @@ public class EmbeddiumVideoOptionsScreen extends Screen {
     }
 
     private void hideDonationButton() {
-        EmbeddiumOptions options = Embeddium.options();
+        AntimonyOptions options = Antimony.options();
         options.notifications.hasClearedDonationButton = true;
 
         try {
-            EmbeddiumOptions.writeToDisk(options);
+            AntimonyOptions.writeToDisk(options);
         } catch (IOException e) {
             throw new RuntimeException("Failed to save configuration", e);
         }
@@ -441,7 +441,7 @@ public class EmbeddiumVideoOptionsScreen extends Screen {
     static {
         DONATION_PROMPT_MESSAGE = List.of(
                 FormattedText.composite(Component.literal("Hello!")),
-                FormattedText.composite(Component.literal("It seems that you've been enjoying "), Component.literal("Embeddium").setStyle(Style.EMPTY.withColor(0x27eb92)), Component.literal(", a fork of Sodium for Minecraft.")),
+                FormattedText.composite(Component.literal("It seems that you've been enjoying "), Component.literal("Antimony").setStyle(Style.EMPTY.withColor(0x27eb92)), Component.literal(", a fork of Sodium for Minecraft.")),
                 FormattedText.composite(Component.literal("Sodium is complex, and requires "), Component.literal("thousands of hours").setStyle(Style.EMPTY.withColor(0xff6e00)), Component.literal(" of development, debugging, and tuning to create the experience that players have come to expect.")),
                 FormattedText.composite(Component.literal("If you'd like to show a token of appreciation, and support the development of Sodium in the process, then consider "), Component.literal("buying them a coffee").setStyle(Style.EMPTY.withColor(0xed49ce)), Component.literal(".")),
                 FormattedText.composite(Component.literal("And thanks again for using the mod! We hope it helps you (and your computer.)"))

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.model;
+package org.embeddedt.antimony.impl.mixin.features.model;
 
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.world.level.block.state.BlockState;

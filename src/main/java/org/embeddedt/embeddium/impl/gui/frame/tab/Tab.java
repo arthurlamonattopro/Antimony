@@ -1,15 +1,15 @@
-package org.embeddedt.embeddium.impl.gui.frame.tab;
+package org.embeddedt.antimony.impl.gui.frame.tab;
 
-import org.embeddedt.embeddium.api.options.structure.Option;
-import org.embeddedt.embeddium.api.options.structure.OptionPage;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.api.options.structure.Option;
+import org.embeddedt.antimony.api.options.structure.OptionPage;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import org.embeddedt.embeddium.api.options.OptionIdentifier;
-import org.embeddedt.embeddium.impl.gui.frame.AbstractFrame;
-import org.embeddedt.embeddium.impl.gui.frame.OptionPageFrame;
-import org.embeddedt.embeddium.impl.gui.frame.ScrollableFrame;
-import org.embeddedt.embeddium.impl.util.PlatformUtil;
+import org.embeddedt.antimony.api.options.OptionIdentifier;
+import org.embeddedt.antimony.impl.gui.frame.AbstractFrame;
+import org.embeddedt.antimony.impl.gui.frame.OptionPageFrame;
+import org.embeddedt.antimony.impl.gui.frame.ScrollableFrame;
+import org.embeddedt.antimony.impl.util.PlatformUtil;
 
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;

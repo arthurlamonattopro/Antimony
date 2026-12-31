@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.util;
+package org.embeddedt.antimony.impl.util;
 
 import java.util.Arrays;
 import net.minecraft.core.Direction;

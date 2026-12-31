@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.render.vertex;
+package org.embeddedt.antimony.impl.render.vertex;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import org.embeddedt.embeddium.api.vertex.buffer.VertexBufferWriter;
+import org.embeddedt.antimony.api.vertex.buffer.VertexBufferWriter;
 
 public class VertexConsumerUtils {
     /**

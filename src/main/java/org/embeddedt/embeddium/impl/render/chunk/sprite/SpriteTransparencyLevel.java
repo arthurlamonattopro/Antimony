@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.sprite;
+package org.embeddedt.antimony.impl.render.chunk.sprite;
 
 public enum SpriteTransparencyLevel {
     OPAQUE,

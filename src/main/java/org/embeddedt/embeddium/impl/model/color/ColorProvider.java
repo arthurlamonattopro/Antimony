@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.model.color;
+package org.embeddedt.antimony.impl.model.color;
 
-import org.embeddedt.embeddium.api.render.chunk.EmbeddiumBlockAndTintGetter;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
+import org.embeddedt.antimony.api.render.chunk.AntimonyBlockAndTintGetter;
+import org.embeddedt.antimony.impl.model.quad.ModelQuadView;
 import net.minecraft.core.BlockPos;
 
 /**
@@ -21,5 +21,5 @@ public interface ColorProvider<T> {
      * @param quad   The quad geometry which should be colorized
      * @param output The output array of vertex colors (in ABGR format)
      */
-    void getColors(EmbeddiumBlockAndTintGetter view, BlockPos pos, T state, ModelQuadView quad, int[] output);
+    void getColors(AntimonyBlockAndTintGetter view, BlockPos pos, T state, ModelQuadView quad, int[] output);
 }

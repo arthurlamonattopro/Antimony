@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.render.vertex.serializers.generated;
+package org.embeddedt.antimony.impl.render.vertex.serializers.generated;
 
-import org.embeddedt.embeddium.api.vertex.attributes.CommonVertexAttribute;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatDescription;
-import org.embeddedt.embeddium.api.vertex.serializer.VertexSerializer;
+import org.embeddedt.antimony.api.vertex.attributes.CommonVertexAttribute;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatDescription;
+import org.embeddedt.antimony.api.vertex.serializer.VertexSerializer;
 import org.lwjgl.system.MemoryUtil;
 import org.objectweb.asm.*;
 import java.lang.invoke.MethodHandles;
@@ -15,7 +15,7 @@ public class VertexSerializerFactory {
     public static Bytecode generate(VertexFormatDescription srcFormat, VertexFormatDescription dstFormat, String identifier) {
         var memoryCopies = createMemoryTransferList(srcFormat, dstFormat);
 
-        var name = "org/embeddedt/embeddium/impl/render/vertex/serializers/generated/VertexSerializer$Impl$" + identifier;
+        var name = "org/embeddedt/antimony/impl/render/vertex/serializers/generated/VertexSerializer$Impl$" + identifier;
 
         ClassWriter classWriter = new ClassWriter(0);
         classWriter.visit(Opcodes.V17, Opcodes.ACC_FINAL | Opcodes.ACC_PUBLIC, name, null,

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.fabric.injectors;
+package org.embeddedt.antimony.fabric.injectors;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.block.model.BakedQuad;

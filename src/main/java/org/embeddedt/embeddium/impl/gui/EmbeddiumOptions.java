@@ -1,15 +1,15 @@
-package org.embeddedt.embeddium.impl.gui;
+package org.embeddedt.antimony.impl.gui;
 
 import com.google.gson.FieldNamingPolicy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.JsonSyntaxException;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.gui.options.TextProvider;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.gui.options.TextProvider;
 import net.minecraft.client.GraphicsStatus;
 import net.minecraft.network.chat.Component;
-import org.embeddedt.embeddium.impl.config.ConfigMigrator;
+import org.embeddedt.antimony.impl.config.ConfigMigrator;
 
 import java.io.FileReader;
 import java.io.IOException;
@@ -18,9 +18,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
-import static org.embeddedt.embeddium.impl.Embeddium.MODID;
+import static org.embeddedt.antimony.impl.Antimony.MODID;
 
-public class EmbeddiumOptions {
+public class AntimonyOptions {
     private static final String DEFAULT_FILE_NAME = MODID + "-options.json";
 
     public final QualitySettings quality = new QualitySettings();
@@ -32,8 +32,8 @@ public class EmbeddiumOptions {
 
     private Path configPath;
 
-    public static EmbeddiumOptions defaults() {
-        var options = new EmbeddiumOptions();
+    public static AntimonyOptions defaults() {
+        var options = new AntimonyOptions();
         options.configPath = getConfigPath(DEFAULT_FILE_NAME);
 
         return options;
@@ -104,34 +104,34 @@ public class EmbeddiumOptions {
             .excludeFieldsWithModifiers(Modifier.PRIVATE)
             .create();
 
-    public static EmbeddiumOptions load() {
+    public static AntimonyOptions load() {
         return load(DEFAULT_FILE_NAME);
     }
 
-    public static EmbeddiumOptions load(String name) {
+    public static AntimonyOptions load(String name) {
         Path path = getConfigPath(name);
-        EmbeddiumOptions config;
+        AntimonyOptions config;
         boolean resaveConfig = true;
 
         if (Files.exists(path)) {
             try (FileReader reader = new FileReader(path.toFile())) {
-                config = GSON.fromJson(reader, EmbeddiumOptions.class);
+                config = GSON.fromJson(reader, AntimonyOptions.class);
             } catch (IOException e) {
                 throw new RuntimeException("Could not parse config", e);
             } catch (JsonSyntaxException e) {
-                Embeddium.logger().error("Could not parse config, will fallback to default settings", e);
-                config = new EmbeddiumOptions();
+                Antimony.logger().error("Could not parse config, will fallback to default settings", e);
+                config = new AntimonyOptions();
                 resaveConfig = false;
             }
         } else {
-            config = new EmbeddiumOptions();
+            config = new AntimonyOptions();
         }
 
         config.configPath = path;
 
         try {
             if(resaveConfig)
-                EmbeddiumOptions.writeToDisk(config);
+                AntimonyOptions.writeToDisk(config);
         } catch (IOException e) {
             throw new RuntimeException("Couldn't update config file", e);
         }
@@ -143,7 +143,7 @@ public class EmbeddiumOptions {
         return ConfigMigrator.handleConfigMigration(name);
     }
 
-    public static void writeToDisk(EmbeddiumOptions config) throws IOException {
+    public static void writeToDisk(AntimonyOptions config) throws IOException {
         if (config.isReadOnly()) {
             throw new IllegalStateException("Config file is read-only");
         }

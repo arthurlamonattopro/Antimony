@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.core.model.quad;
+package org.embeddedt.antimony.impl.mixin.core.model.quad;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -7,8 +7,8 @@ import net.minecraft.client.renderer.block.model.BlockElementFace;
 import net.minecraft.client.renderer.block.model.FaceBakery;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import org.embeddedt.embeddium.impl.model.quad.BakedQuadView;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFlags;
+import org.embeddedt.antimony.impl.model.quad.BakedQuadView;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFlags;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 

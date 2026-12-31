@@ -1,13 +1,13 @@
-package org.embeddedt.embeddium.api;
+package org.embeddedt.antimony.api;
 
-import org.embeddedt.embeddium.api.eventbus.EmbeddiumEvent;
-import org.embeddedt.embeddium.api.eventbus.EventHandlerRegistrar;
-import org.embeddedt.embeddium.api.render.chunk.SectionInfoBuilder;
+import org.embeddedt.antimony.api.eventbus.AntimonyEvent;
+import org.embeddedt.antimony.api.eventbus.EventHandlerRegistrar;
+import org.embeddedt.antimony.api.render.chunk.SectionInfoBuilder;
 
 /**
  * This event is fired to allow some control over the chunk render data before it is finalized.
  */
-public class ChunkDataBuiltEvent extends EmbeddiumEvent {
+public class ChunkDataBuiltEvent extends AntimonyEvent {
     public static final EventHandlerRegistrar<ChunkDataBuiltEvent> BUS = new EventHandlerRegistrar<>();
     private final SectionInfoBuilder dataBuilder;
 

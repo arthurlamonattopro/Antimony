@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.model;
+package org.embeddedt.antimony.impl.model;
 
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.util.RandomSource;
@@ -13,11 +13,11 @@ public interface UnwrappableBakedModel {
      * adjusted to accommodate any changes the wrapping model would normally be making to it. As such, you should
      * only return a non-null value if the RandomSource is not used by the inner model.
      */
-    @Nullable BakedModel embeddium$getInnerModel(RandomSource rand);
+    @Nullable BakedModel antimony$getInnerModel(RandomSource rand);
 
     static BakedModel unwrapIfPossible(BakedModel incoming, RandomSource rand) {
         if(incoming instanceof UnwrappableBakedModel) {
-            BakedModel m = ((UnwrappableBakedModel)incoming).embeddium$getInnerModel(rand);
+            BakedModel m = ((UnwrappableBakedModel)incoming).antimony$getInnerModel(rand);
             if(m != null) {
                 return m;
             }

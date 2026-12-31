@@ -1,16 +1,16 @@
-package org.embeddedt.embeddium.impl.gui.frame.tab;
+package org.embeddedt.antimony.impl.gui.frame.tab;
 
 import com.google.common.collect.ImmutableListMultimap;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.MultimapBuilder;
-import org.embeddedt.embeddium.impl.gui.widgets.AbstractWidget;
-import org.embeddedt.embeddium.impl.gui.widgets.FlatButtonWidget;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.impl.gui.widgets.AbstractWidget;
+import org.embeddedt.antimony.impl.gui.widgets.FlatButtonWidget;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import org.apache.commons.lang3.Validate;
-import org.embeddedt.embeddium.impl.gui.frame.AbstractFrame;
-import org.embeddedt.embeddium.impl.gui.frame.ScrollableFrame;
+import org.embeddedt.antimony.impl.gui.frame.AbstractFrame;
+import org.embeddedt.antimony.impl.gui.frame.ScrollableFrame;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;

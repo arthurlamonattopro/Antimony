@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.immediate.model;
+package org.embeddedt.antimony.impl.render.immediate.model;
 
 import org.joml.*;
 import java.util.Set;

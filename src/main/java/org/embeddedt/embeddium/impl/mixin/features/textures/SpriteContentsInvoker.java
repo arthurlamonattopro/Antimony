@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.textures;
+package org.embeddedt.antimony.impl.mixin.features.textures;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.renderer.texture.SpriteContents;

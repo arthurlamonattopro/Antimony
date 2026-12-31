@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gametest.network;
+package org.embeddedt.antimony.impl.gametest.network;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
@@ -8,8 +8,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import org.embeddedt.embeddium.api.EmbeddiumConstants;
-import org.embeddedt.embeddium.impl.gametest.content.TestRegistry;
+import org.embeddedt.antimony.api.AntimonyConstants;
+import org.embeddedt.antimony.impl.gametest.content.TestRegistry;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -17,7 +17,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
 public class SyncS2CPacket implements CustomPacketPayload {
-    public static final CustomPacketPayload.Type<SyncS2CPacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(EmbeddiumConstants.MODID, "test_barrier"));
+    public static final CustomPacketPayload.Type<SyncS2CPacket> TYPE = new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(AntimonyConstants.MODID, "test_barrier"));
     public static final StreamCodec<ByteBuf, SyncS2CPacket> STREAM_CODEC = UUIDUtil.STREAM_CODEC.map(SyncS2CPacket::new, p -> p.uuid);
 
     private final UUID uuid;

@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.mixin.core.render;
+package org.embeddedt.antimony.impl.mixin.core.render;
 
-import org.embeddedt.embeddium.impl.render.matrix_stack.CachingPoseStack;
+import org.embeddedt.antimony.impl.render.matrix_stack.CachingPoseStack;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.*;
@@ -59,7 +59,7 @@ public abstract class MatrixStackMixin implements CachingPoseStack {
     }
 
     @Override
-    public void embeddium$setCachingEnabled(boolean flag) {
+    public void antimony$setCachingEnabled(boolean flag) {
         this.cacheEnabled += flag ? 1 : -1;
     }
 }

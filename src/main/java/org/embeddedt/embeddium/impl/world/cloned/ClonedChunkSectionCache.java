@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.world.cloned;
+package org.embeddedt.antimony.impl.world.cloned;
 
 import it.unimi.dsi.fastutil.longs.Long2ReferenceLinkedOpenHashMap;
 import org.jetbrains.annotations.NotNull;

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gametest.content;
+package org.embeddedt.antimony.impl.gametest.content;
 
 import net.minecraft.world.level.block.AirBlock;
 import net.minecraft.world.level.block.RenderShape;

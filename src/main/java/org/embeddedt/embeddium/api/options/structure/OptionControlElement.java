@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.options.structure;
+package org.embeddedt.antimony.api.options.structure;
 
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;

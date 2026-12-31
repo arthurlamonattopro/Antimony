@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.compatibility.checks;
+package org.embeddedt.antimony.impl.compatibility.checks;
 
 /**
  * "Checks" are used to determine whether the environment we are running within is actually reasonable. Most often,

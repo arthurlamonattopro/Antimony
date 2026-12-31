@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.model;
+package org.embeddedt.antimony.impl.mixin.features.model;
 
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -38,7 +38,7 @@ public class MultipartBakedModelMixin {
     private List<MultiPartBakedModel.Selector> selectors;
 
     @Unique
-    private boolean embeddium$hasCustomRenderTypes;
+    private boolean antimony$hasCustomRenderTypes;
 
     /**
      * @author embeddedt
@@ -71,7 +71,7 @@ public class MultipartBakedModelMixin {
                 break;
             }
         }
-        this.embeddium$hasCustomRenderTypes = hasRenderTypes;
+        this.antimony$hasCustomRenderTypes = hasRenderTypes;
     }
 
     @Unique
@@ -121,12 +121,12 @@ public class MultipartBakedModelMixin {
         List<BakedQuad> quads = null;
         long seed = random.nextLong();
 
-        boolean checkSubmodelTypes = this.embeddium$hasCustomRenderTypes;
+        boolean checkSubmodelTypes = this.antimony$hasCustomRenderTypes;
 
         for (BakedModel model : models) {
             random.setSeed(seed);
 
-            // Embeddium: Filter render types as Forge does, but only if we actually need to do so. This avoids
+            // Antimony: Filter render types as Forge does, but only if we actually need to do so. This avoids
             // the overhead of getRenderTypes() for all vanilla models. This optimization breaks mods that blindly call
             // MultiPartBakedModel#getQuads() on all render types rather than just the ones returned by getRenderTypes().
             // The original implementation accidentally handled these as a result of doing the filtering in getQuads.
@@ -161,7 +161,7 @@ public class MultipartBakedModelMixin {
 
         // If we know none of the submodels use custom render types, we can avoid needing to join render type sets
         // at all
-        if (!this.embeddium$hasCustomRenderTypes) {
+        if (!this.antimony$hasCustomRenderTypes) {
             //noinspection deprecation
             return ItemBlockRenderTypesInvoker.invokeGetRenderLayers(state);
         }

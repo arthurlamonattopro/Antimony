@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.terrain;
+package org.embeddedt.antimony.impl.render.chunk.terrain;
 
 import net.minecraft.client.renderer.RenderType;
 import org.jetbrains.annotations.ApiStatus;

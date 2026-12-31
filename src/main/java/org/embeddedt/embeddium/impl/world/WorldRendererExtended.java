@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.world;
+package org.embeddedt.antimony.impl.world;
 
-import org.embeddedt.embeddium.impl.render.EmbeddiumWorldRenderer;
+import org.embeddedt.antimony.impl.render.AntimonyWorldRenderer;
 
 public interface WorldRendererExtended {
-    EmbeddiumWorldRenderer sodium$getWorldRenderer();
+    AntimonyWorldRenderer sodium$getWorldRenderer();
 }

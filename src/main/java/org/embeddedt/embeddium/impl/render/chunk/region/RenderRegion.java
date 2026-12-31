@@ -1,18 +1,18 @@
-package org.embeddedt.embeddium.impl.render.chunk.region;
+package org.embeddedt.antimony.impl.render.chunk.region;
 
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.gl.arena.GlBufferArena;
-import org.embeddedt.embeddium.impl.gl.arena.staging.StagingBuffer;
-import org.embeddedt.embeddium.impl.gl.buffer.GlBuffer;
-import org.embeddedt.embeddium.impl.gl.device.CommandList;
-import org.embeddedt.embeddium.impl.gl.tessellation.GlTessellation;
-import org.embeddedt.embeddium.impl.render.chunk.RenderSection;
-import org.embeddedt.embeddium.impl.render.chunk.data.SectionRenderDataStorage;
-import org.embeddedt.embeddium.impl.render.chunk.lists.ChunkRenderList;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkMeshFormats;
-import org.embeddedt.embeddium.impl.util.MathUtil;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.gl.arena.GlBufferArena;
+import org.embeddedt.antimony.impl.gl.arena.staging.StagingBuffer;
+import org.embeddedt.antimony.impl.gl.buffer.GlBuffer;
+import org.embeddedt.antimony.impl.gl.device.CommandList;
+import org.embeddedt.antimony.impl.gl.tessellation.GlTessellation;
+import org.embeddedt.antimony.impl.render.chunk.RenderSection;
+import org.embeddedt.antimony.impl.render.chunk.data.SectionRenderDataStorage;
+import org.embeddedt.antimony.impl.render.chunk.lists.ChunkRenderList;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkMeshFormats;
+import org.embeddedt.antimony.impl.util.MathUtil;
 import net.minecraft.core.SectionPos;
 import org.apache.commons.lang3.Validate;
 
@@ -208,7 +208,7 @@ public class RenderRegion {
 
         public DeviceResources(CommandList commandList, StagingBuffer stagingBuffer) {
             int stride;
-            if(!Embeddium.canUseVanillaVertices()) {
+            if(!Antimony.canUseVanillaVertices()) {
                 // this line must be left unchanged for the Oculus mixin to apply
                 stride = ChunkMeshFormats.COMPACT.getVertexFormat().getStride();
             } else {

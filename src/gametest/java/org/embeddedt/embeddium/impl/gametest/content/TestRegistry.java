@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gametest.content;
+package org.embeddedt.antimony.impl.gametest.content;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.*;
@@ -42,12 +42,12 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import org.embeddedt.embeddium.api.EmbeddiumConstants;
-import org.embeddedt.embeddium.impl.gametest.content.client.InstrumentingModelWrapper;
-import org.embeddedt.embeddium.impl.gametest.content.client.TestModel;
-import org.embeddedt.embeddium.impl.gametest.network.SyncS2CPacket;
-import org.embeddedt.embeddium.impl.gametest.tests.EmbeddiumGameTests;
-import org.embeddedt.embeddium.impl.gametest.util.TestUtils;
+import org.embeddedt.antimony.api.AntimonyConstants;
+import org.embeddedt.antimony.impl.gametest.content.client.InstrumentingModelWrapper;
+import org.embeddedt.antimony.impl.gametest.content.client.TestModel;
+import org.embeddedt.antimony.impl.gametest.network.SyncS2CPacket;
+import org.embeddedt.antimony.impl.gametest.tests.AntimonyGameTests;
+import org.embeddedt.antimony.impl.gametest.util.TestUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -60,19 +60,19 @@ import java.util.UUID;
 import java.util.concurrent.Semaphore;
 
 public class TestRegistry {
-    public static final Logger LOGGER = LoggerFactory.getLogger("Embeddium/TestSystem");
+    public static final Logger LOGGER = LoggerFactory.getLogger("Antimony/TestSystem");
 
-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, EmbeddiumConstants.MODID);
-    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, EmbeddiumConstants.MODID);
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, AntimonyConstants.MODID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, AntimonyConstants.MODID);
 
     public static final DeferredHolder<Block, TestBlock> TEST_BLOCK = BLOCKS.register("test_block", TestBlock::new);
     public static final DeferredHolder<Block, NotAnAirBlock> NOT_AN_AIR_BLOCK = BLOCKS.register("not_an_air_block", NotAnAirBlock::new);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<?>> TEST_BLOCK_ENTITY = BLOCK_ENTITIES.register("test_block_entity", () -> new BlockEntityType<>(TestBlockEntity::new, TEST_BLOCK.get()));
 
-    public static final ResourceLocation EMPTY_TEMPLATE = ResourceLocation.fromNamespaceAndPath(EmbeddiumConstants.MODID, "empty_structure");
+    public static final ResourceLocation EMPTY_TEMPLATE = ResourceLocation.fromNamespaceAndPath(AntimonyConstants.MODID, "empty_structure");
     public static final String EMPTY_TEMPLATE_STR = EMPTY_TEMPLATE.toString();
 
-    public static final boolean IS_AUTOMATED_TEST_RUN = Boolean.getBoolean("embeddium.runAutomatedTests");
+    public static final boolean IS_AUTOMATED_TEST_RUN = Boolean.getBoolean("antimony.runAutomatedTests");
 
     /**
      * Register our test content with various registries.
@@ -116,7 +116,7 @@ public class TestRegistry {
             var structureManager = event.getServer().getStructureManager();
             StructureTemplate template = structureManager.getOrCreate(EMPTY_TEMPLATE);
             ObfuscationReflectionHelper.setPrivateValue(StructureTemplate.class, template, new Vec3i(9, 9, 9), "size");
-            template.setAuthor("Embeddium");
+            template.setAuthor("Antimony");
         }
 
         private static boolean hasSeenMainMenu = false;
@@ -132,7 +132,7 @@ public class TestRegistry {
                 debugOverlay.toggleOverlay();
                 var messageScreen = new GenericMessageScreen(Component.literal("Bootstrapping gametests..."));
                 mc.forceSetScreen(messageScreen);
-                String levelName = "embeddium-test-" + UUID.randomUUID();
+                String levelName = "antimony-test-" + UUID.randomUUID();
                 LevelSettings settings = new LevelSettings(levelName, GameType.CREATIVE, false, Difficulty.PEACEFUL, true, new GameRules(FeatureFlagSet.of()), WorldDataConfiguration.DEFAULT);
                 mc.createWorldOpenFlows().createFreshLevel(settings.levelName(), settings, new WorldOptions(1024, false, false), registry -> {
                     return registry.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions();
@@ -242,8 +242,8 @@ public class TestRegistry {
     public static void createGameTests(RegisterGameTestsEvent event) {
         Collection<TestFunction> functions = ObfuscationReflectionHelper.getPrivateValue(GameTestRegistry.class, null, "TEST_FUNCTIONS");
         Set<String> classNames = ObfuscationReflectionHelper.getPrivateValue(GameTestRegistry.class, null, "TEST_CLASS_NAMES");
-        classNames.add(EmbeddiumGameTests.class.getSimpleName());
-        for(Method m : EmbeddiumGameTests.class.getDeclaredMethods()) {
+        classNames.add(AntimonyGameTests.class.getSimpleName());
+        for(Method m : AntimonyGameTests.class.getDeclaredMethods()) {
             GameTest gametest = m.getAnnotation(GameTest.class);
             if(gametest != null) {
                 functions.add(new TestFunction(

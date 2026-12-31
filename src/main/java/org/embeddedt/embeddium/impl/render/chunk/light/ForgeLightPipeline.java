@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.render.chunk.light;
+package org.embeddedt.antimony.impl.render.chunk.light;
 
-import org.embeddedt.embeddium.impl.model.light.LightPipeline;
-import org.embeddedt.embeddium.impl.model.light.data.LightDataAccess;
-import org.embeddedt.embeddium.impl.model.light.data.QuadLightData;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
+import org.embeddedt.antimony.impl.model.light.LightPipeline;
+import org.embeddedt.antimony.impl.model.light.data.LightDataAccess;
+import org.embeddedt.antimony.impl.model.light.data.QuadLightData;
+import org.embeddedt.antimony.impl.model.quad.ModelQuadView;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.model.lighting.QuadLighter;
 import net.neoforged.neoforge.client.model.lighting.SmoothQuadLighter;
 
 /**
- * Implements an Embeddium-compatible frontend for the Forge light pipeline.
+ * Implements an Antimony-compatible frontend for the Forge light pipeline.
  */
 public class ForgeLightPipeline implements LightPipeline {
     private final QuadLighter forgeLighter;

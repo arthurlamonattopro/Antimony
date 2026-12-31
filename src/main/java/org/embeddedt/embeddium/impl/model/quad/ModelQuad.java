@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.model.quad;
+package org.embeddedt.antimony.impl.model.quad;
 
-import static org.embeddedt.embeddium.impl.util.ModelQuadUtil.*;
+import static org.embeddedt.antimony.impl.util.ModelQuadUtil.*;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import org.embeddedt.embeddium.impl.util.ModelQuadUtil;
+import org.embeddedt.antimony.impl.util.ModelQuadUtil;
 
 /**
  * A simple implementation of the {@link ModelQuadViewMutable} interface which can provide an on-heap scratch area

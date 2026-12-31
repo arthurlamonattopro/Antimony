@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl;
+package org.embeddedt.antimony.impl;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLLoader;
-import org.embeddedt.embeddium.impl.compatibility.checks.EarlyDriverScanner;
-import org.embeddedt.embeddium.impl.compatibility.environment.probe.GraphicsAdapterProbe;
-import org.embeddedt.embeddium.impl.compatibility.workarounds.Workarounds;
+import org.embeddedt.antimony.impl.compatibility.checks.EarlyDriverScanner;
+import org.embeddedt.antimony.impl.compatibility.environment.probe.GraphicsAdapterProbe;
+import org.embeddedt.antimony.impl.compatibility.workarounds.Workarounds;
 
-public class EmbeddiumPreLaunch {
+public class AntimonyPreLaunch {
     public static void onPreLaunch() {
         if(FMLLoader.getDist() == Dist.CLIENT) {
             GraphicsAdapterProbe.findAdapters();

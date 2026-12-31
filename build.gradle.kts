@@ -1,5 +1,5 @@
-import org.embeddedt.embeddium.gradle.VerifyAPICompat
-import org.embeddedt.embeddium.gradle.versioning.ProjectVersioner
+import org.embeddedt.antimony.gradle.VerifyAPICompat
+import org.embeddedt.antimony.gradle.versioning.ProjectVersioner
 
 evaluationDependsOnChildren()
 
@@ -10,7 +10,7 @@ plugins {
 
     id("me.modmuss50.mod-publish-plugin") version("0.3.4")
 
-    id("embeddium-platform-selector")
+    id("antimony-platform-selector")
 }
 
 operator fun String.invoke(): String {
@@ -25,7 +25,7 @@ tasks.withType<JavaCompile> {
 
 version = getModVersion()
 group = "maven_group"()
-println("Embeddium: $version")
+println("Antimony: $version")
 
 base {
     archivesName = "archives_base_name"()
@@ -95,7 +95,7 @@ java {
 tasks.create<Jar>("apiJar") {
     archiveClassifier = "api"
     from(sourceSets["main"].output) {
-        exclude("org/embeddedt/embeddium/impl/**")
+        exclude("org/embeddedt/antimony/impl/**")
         exclude("assets/**")
     }
 }
@@ -122,7 +122,7 @@ tasks.register<VerifyAPICompat>("verifyAPICompat") {
 
 publishMods {
     file = tasks.jar.get().archiveFile
-    changelog = "https://github.com/embeddedt/embeddium/wiki/Changelog"
+    changelog = "https://github.com/embeddedt/antimony/wiki/Changelog"
     val modVer = "mod_version"()
     if(modVer.contains("beta")) {
         type = BETA
@@ -143,7 +143,7 @@ publishMods {
         }
 
         incompatible {
-            slug = "textrues-embeddium-options"
+            slug = "textrues-antimony-options"
         }
     }
     modrinth {
@@ -156,11 +156,11 @@ publishMods {
         }
 
         incompatible {
-            slug = "textrues-embeddium-options"
+            slug = "textrues-antimony-options"
         }
     }
 
-    displayName = "[${"minecraft_version"()}] Embeddium ${"mod_version"()}"
+    displayName = "[${"minecraft_version"()}] Antimony ${"mod_version"()}"
 }
 
 fun getModVersion(): String {

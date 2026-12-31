@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.occlusion;
+package org.embeddedt.antimony.impl.render.chunk.occlusion;
 
 public class GraphDirectionSet {
     public static final int NONE    = 0;

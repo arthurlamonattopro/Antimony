@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.util.color;
+package org.embeddedt.antimony.impl.util.color;
 
-import org.embeddedt.embeddium.api.util.ColorARGB;
+import org.embeddedt.antimony.api.util.ColorARGB;
 import net.minecraft.util.Mth;
 
 public class BoxBlur {

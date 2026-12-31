@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.util;
+package org.embeddedt.antimony.api.util;
 
 public interface ColorU8 {
     /**

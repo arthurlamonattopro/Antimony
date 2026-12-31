@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.mixin.features.textures.animations.upload;
+package org.embeddedt.antimony.impl.mixin.features.textures.animations.upload;
 
-import org.embeddedt.embeddium.impl.util.NativeImageHelper;
-import org.embeddedt.embeddium.impl.mixin.features.textures.SpriteContentsInvoker;
-import org.embeddedt.embeddium.api.util.ColorMixer;
+import org.embeddedt.antimony.impl.util.NativeImageHelper;
+import org.embeddedt.antimony.impl.mixin.features.textures.SpriteContentsInvoker;
+import org.embeddedt.antimony.api.util.ColorMixer;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import org.lwjgl.system.MemoryUtil;
 import org.spongepowered.asm.mixin.*;

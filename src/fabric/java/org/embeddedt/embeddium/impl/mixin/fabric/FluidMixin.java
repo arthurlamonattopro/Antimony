@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.mixin.fabric;
+package org.embeddedt.antimony.impl.mixin.fabric;
 
 import net.minecraft.world.level.material.Fluid;
-import org.embeddedt.embeddium.fabric.injectors.FluidInjector;
+import org.embeddedt.antimony.fabric.injectors.FluidInjector;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(Fluid.class)

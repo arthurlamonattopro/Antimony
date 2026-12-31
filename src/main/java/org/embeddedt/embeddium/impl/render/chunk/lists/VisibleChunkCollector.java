@@ -1,15 +1,15 @@
-package org.embeddedt.embeddium.impl.render.chunk.lists;
+package org.embeddedt.antimony.impl.render.chunk.lists;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import org.embeddedt.embeddium.impl.render.chunk.ChunkUpdateType;
-import org.embeddedt.embeddium.impl.render.chunk.RenderSection;
+import org.embeddedt.antimony.impl.render.chunk.ChunkUpdateType;
+import org.embeddedt.antimony.impl.render.chunk.RenderSection;
 import java.util.ArrayDeque;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Queue;
-import org.embeddedt.embeddium.impl.render.chunk.occlusion.OcclusionCuller;
-import org.embeddedt.embeddium.impl.render.chunk.region.RenderRegion;
-import org.embeddedt.embeddium.impl.sodium.FlawlessFrames;
+import org.embeddedt.antimony.impl.render.chunk.occlusion.OcclusionCuller;
+import org.embeddedt.antimony.impl.render.chunk.region.RenderRegion;
+import org.embeddedt.antimony.impl.sodium.FlawlessFrames;
 
 public class VisibleChunkCollector implements OcclusionCuller.Visitor {
     private final ObjectArrayList<ChunkRenderList> sortedRenderLists;

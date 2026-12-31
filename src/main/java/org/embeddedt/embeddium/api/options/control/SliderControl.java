@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.api.options.control;
+package org.embeddedt.antimony.api.options.control;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import org.embeddedt.embeddium.api.options.structure.Option;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.api.options.structure.Option;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;

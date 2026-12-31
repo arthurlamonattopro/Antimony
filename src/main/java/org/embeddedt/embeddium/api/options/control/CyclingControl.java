@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.api.options.control;
+package org.embeddedt.antimony.api.options.control;
 
-import org.embeddedt.embeddium.api.options.structure.Option;
-import org.embeddedt.embeddium.impl.gui.options.TextProvider;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.api.options.structure.Option;
+import org.embeddedt.antimony.impl.gui.options.TextProvider;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.navigation.CommonInputs;

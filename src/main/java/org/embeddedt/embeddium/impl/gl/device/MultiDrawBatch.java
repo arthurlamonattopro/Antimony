@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gl.device;
+package org.embeddedt.antimony.impl.gl.device;
 
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.system.MemoryUtil;

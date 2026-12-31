@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.mixin.features.gui.hooks.console;
+package org.embeddedt.antimony.impl.mixin.features.gui.hooks.console;
 
 import net.minecraft.util.profiling.Profiler;
-import org.embeddedt.embeddium.impl.gui.console.ConsoleHooks;
+import org.embeddedt.antimony.impl.gui.console.ConsoleHooks;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

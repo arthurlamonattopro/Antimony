@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gui.console;
+package org.embeddedt.antimony.impl.gui.console;
 
 import net.minecraft.client.gui.GuiGraphics;
 

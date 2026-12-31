@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.sodium;
+package org.embeddedt.antimony.impl.sodium;
 
 import net.fabricmc.loader.api.FabricLoader;
-import org.embeddedt.embeddium.api.service.FlawlessFramesService;
+import org.embeddedt.antimony.api.service.FlawlessFramesService;
 
 import java.util.ServiceLoader;
 import java.util.Set;
@@ -10,11 +10,11 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
- * Implements the "Flawless Frames" FREX feature using which third-party mods can instruct Embeddium to sacrifice
+ * Implements the "Flawless Frames" FREX feature using which third-party mods can instruct Antimony to sacrifice
  * performance (even beyond the point where it can no longer achieve interactive frame rates) in exchange for
  * a noticeable boost to quality.
  *
- * In Embeddium's case, this means waiting for all chunks to be fully updated and ready for rendering before each frame.
+ * In Antimony's case, this means waiting for all chunks to be fully updated and ready for rendering before each frame.
  *
  * The package name of this class should contain ".sodium." for proper detection by other mods.
  *

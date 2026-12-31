@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.mixin.features.textures.animations.tracking;
+package org.embeddedt.antimony.impl.mixin.features.textures.animations.tracking;
 
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.render.texture.SpriteContentsExtended;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.render.texture.SpriteContentsExtended;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -39,7 +39,7 @@ public class SpriteContentsAnimatorImplMixin {
     private void preTick(CallbackInfo ci) {
         SpriteContentsExtended parent = (SpriteContentsExtended) this.parent;
 
-        boolean onDemand = Embeddium.options().performance.animateOnlyVisibleTextures;
+        boolean onDemand = Antimony.options().performance.animateOnlyVisibleTextures;
 
         if (onDemand && !parent.sodium$isActive()) {
             this.subFrame++;

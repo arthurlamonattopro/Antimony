@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.api.options.binding.compat;
+package org.embeddedt.antimony.api.options.binding.compat;
 
-import org.embeddedt.embeddium.api.options.structure.OptionBinding;
+import org.embeddedt.antimony.api.options.structure.OptionBinding;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
 

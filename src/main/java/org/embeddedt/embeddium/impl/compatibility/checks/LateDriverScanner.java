@@ -1,17 +1,17 @@
-package org.embeddedt.embeddium.impl.compatibility.checks;
+package org.embeddedt.antimony.impl.compatibility.checks;
 
-import org.embeddedt.embeddium.impl.compatibility.workarounds.nvidia.NvidiaDriverVersion;
-import org.embeddedt.embeddium.impl.gui.console.Console;
-import org.embeddedt.embeddium.impl.gui.console.message.MessageLevel;
+import org.embeddedt.antimony.impl.compatibility.workarounds.nvidia.NvidiaDriverVersion;
+import org.embeddedt.antimony.impl.gui.console.Console;
+import org.embeddedt.antimony.impl.gui.console.message.MessageLevel;
 import net.minecraft.Util;
 import net.minecraft.network.chat.Component;
-import org.embeddedt.embeddium.impl.compatibility.environment.GLContextInfo;
+import org.embeddedt.antimony.impl.compatibility.environment.GLContextInfo;
 import org.lwjgl.opengl.ARBDebugOutput;
 import org.lwjgl.opengl.GL11;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import static org.embeddedt.embeddium.impl.Embeddium.MODNAME;
+import static org.embeddedt.antimony.impl.Antimony.MODNAME;
 
 /**
  * Performs OpenGL driver validation after the game creates an OpenGL context. This runs immediately after OpenGL

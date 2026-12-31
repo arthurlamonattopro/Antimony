@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.model;
+package org.embeddedt.antimony.impl.mixin.features.render.model;
 
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
 import org.spongepowered.asm.mixin.Final;

@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gl.functions;
+package org.embeddedt.antimony.impl.gl.functions;
 
-import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
+import org.embeddedt.antimony.impl.gl.device.RenderDevice;
 
 public class DeviceFunctions {
     private final BufferStorageFunctions bufferStorageFunctions;

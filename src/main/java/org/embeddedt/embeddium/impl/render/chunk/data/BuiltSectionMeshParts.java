@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.render.chunk.data;
+package org.embeddedt.antimony.impl.render.chunk.data;
 
-import org.embeddedt.embeddium.impl.gl.util.VertexRange;
-import org.embeddedt.embeddium.impl.util.NativeBuffer;
-import org.embeddedt.embeddium.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
+import org.embeddedt.antimony.impl.gl.util.VertexRange;
+import org.embeddedt.antimony.impl.util.NativeBuffer;
+import org.embeddedt.antimony.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
 import org.jetbrains.annotations.Nullable;
 
 public class BuiltSectionMeshParts {

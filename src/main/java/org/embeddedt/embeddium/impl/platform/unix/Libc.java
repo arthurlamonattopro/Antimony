@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.platform.unix;
+package org.embeddedt.antimony.impl.platform.unix;
 
 import java.nio.ByteBuffer;
 import org.jetbrains.annotations.Nullable;

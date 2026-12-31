@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.entity.cull;
+package org.embeddedt.antimony.impl.mixin.features.render.entity.cull;
 
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.world.entity.Entity;

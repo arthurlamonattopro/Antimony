@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gl.buffer;
+package org.embeddedt.antimony.impl.gl.buffer;
 
-import org.embeddedt.embeddium.impl.gl.util.EnumBit;
+import org.embeddedt.antimony.impl.gl.util.EnumBit;
 import org.lwjgl.opengl.GL30C;
 import org.lwjgl.opengl.GL44C;
 

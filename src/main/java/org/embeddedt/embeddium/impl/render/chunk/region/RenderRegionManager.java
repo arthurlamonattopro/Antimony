@@ -1,20 +1,20 @@
-package org.embeddedt.embeddium.impl.render.chunk.region;
+package org.embeddedt.antimony.impl.render.chunk.region;
 
 import it.unimi.dsi.fastutil.longs.Long2ReferenceOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceMap;
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.gl.arena.PendingUpload;
-import org.embeddedt.embeddium.impl.gl.arena.staging.FallbackStagingBuffer;
-import org.embeddedt.embeddium.impl.gl.arena.staging.MappedStagingBuffer;
-import org.embeddedt.embeddium.impl.gl.arena.staging.StagingBuffer;
-import org.embeddedt.embeddium.impl.gl.device.CommandList;
-import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
-import org.embeddedt.embeddium.impl.render.chunk.RenderSection;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildOutput;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionMeshParts;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.gl.arena.PendingUpload;
+import org.embeddedt.antimony.impl.gl.arena.staging.FallbackStagingBuffer;
+import org.embeddedt.antimony.impl.gl.arena.staging.MappedStagingBuffer;
+import org.embeddedt.antimony.impl.gl.arena.staging.StagingBuffer;
+import org.embeddedt.antimony.impl.gl.device.CommandList;
+import org.embeddedt.antimony.impl.gl.device.RenderDevice;
+import org.embeddedt.antimony.impl.render.chunk.RenderSection;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildOutput;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionMeshParts;
+import org.embeddedt.antimony.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -207,7 +207,7 @@ public class RenderRegionManager {
 
 
     private static StagingBuffer createStagingBuffer(CommandList commandList) {
-        if (Embeddium.options().advanced.useAdvancedStagingBuffers && MappedStagingBuffer.isSupported(RenderDevice.INSTANCE)) {
+        if (Antimony.options().advanced.useAdvancedStagingBuffers && MappedStagingBuffer.isSupported(RenderDevice.INSTANCE)) {
             return new MappedStagingBuffer(commandList);
         }
 

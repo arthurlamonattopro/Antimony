@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.terrain.material.parameters;
+package org.embeddedt.antimony.impl.render.chunk.terrain.material.parameters;
 
 public enum AlphaCutoffParameter {
     ZERO, // 0.0f

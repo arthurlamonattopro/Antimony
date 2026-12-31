@@ -1,16 +1,16 @@
-package org.embeddedt.embeddium.impl.mixin;
+package org.embeddedt.antimony.impl.mixin;
 
 import net.neoforged.fml.ModLoadingIssue;
-import org.embeddedt.embeddium.impl.EmbeddiumPreLaunch;
+import org.embeddedt.antimony.impl.AntimonyPreLaunch;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.fml.loading.moddiscovery.ModFile;
 import net.neoforged.fml.loading.moddiscovery.ModFileInfo;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.embeddedt.embeddium.impl.asm.AnnotationProcessingEngine;
-import org.embeddedt.embeddium.impl.config.ConfigMigrator;
-import org.embeddedt.embeddium_integrity.MixinTaintDetector;
+import org.embeddedt.antimony.impl.asm.AnnotationProcessingEngine;
+import org.embeddedt.antimony.impl.config.ConfigMigrator;
+import org.embeddedt.antimony_integrity.MixinTaintDetector;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -25,11 +25,11 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
 
-import static org.embeddedt.embeddium.impl.Embeddium.MODNAME;
+import static org.embeddedt.antimony.impl.Antimony.MODNAME;
 
 @SuppressWarnings("unused")
 public class MixinPlugin implements IMixinConfigPlugin {
-    private static final String MIXIN_PACKAGE_ROOT = "org.embeddedt.embeddium.impl.mixin.";
+    private static final String MIXIN_PACKAGE_ROOT = "org.embeddedt.antimony.impl.mixin.";
 
     private final Logger logger = LogManager.getLogger(MODNAME);
     private MixinConfig config;
@@ -58,7 +58,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
     @Override
     public void onLoad(String mixinPackage) {
         try {
-            this.config = MixinConfig.load(ConfigMigrator.handleConfigMigration("embeddium-mixins.properties").toFile());
+            this.config = MixinConfig.load(ConfigMigrator.handleConfigMigration("antimony-mixins.properties").toFile());
         } catch (Exception e) {
             throw new RuntimeException("Could not load configuration file for " + MODNAME, e);
         }
@@ -66,15 +66,15 @@ public class MixinPlugin implements IMixinConfigPlugin {
         this.logger.info("Loaded configuration file for " + MODNAME + ": {} options available, {} override(s) found",
                 this.config.getOptionCount(), this.config.getOptionOverrideCount());
 
-        EmbeddiumPreLaunch.onPreLaunch();
+        AntimonyPreLaunch.onPreLaunch();
 
         MixinTaintDetector.initialize();
 
         // Detect known bypasses of the taint detector
         try {
             // https://github.com/dima-dencep/NanoLiveConfig/commit/841e17eacca2d3a1e12b025fc490f392d202ea73
-            if(MixinService.getService().getBytecodeProvider().getClassNode("net.caffeinemc.caffeineconfig.AdvancedEmbeddiumHackery") != null) {
-                FMLLoader.getLoadingModList().getModLoadingIssues().add(ModLoadingIssue.error("Rubidium/Embeddium Extra by dima_dencep hacks Embeddium to prevent accurate detection of mods causing game issues, it is not supported"));
+            if(MixinService.getService().getBytecodeProvider().getClassNode("net.caffeinemc.caffeineconfig.AdvancedAntimonyHackery") != null) {
+                FMLLoader.getLoadingModList().getModLoadingIssues().add(ModLoadingIssue.error("Rubidium/Antimony Extra by dima_dencep hacks Antimony to prevent accurate detection of mods causing game issues, it is not supported"));
             }
         } catch (ClassNotFoundException | IOException ignored) {
             // no problem
@@ -143,11 +143,11 @@ public class MixinPlugin implements IMixinConfigPlugin {
             return null;
         }
 
-        ModFileInfo modFileInfo = FMLLoader.getLoadingModList().getModFileById("embeddium");
+        ModFileInfo modFileInfo = FMLLoader.getLoadingModList().getModFileById("antimony");
 
         if (modFileInfo == null) {
             // Probably a load error
-            logger.error("Could not find embeddium mod, there is likely a dependency error. Skipping mixin application.");
+            logger.error("Could not find antimony mod, there is likely a dependency error. Skipping mixin application.");
             return null;
         }
 
@@ -155,7 +155,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
         Set<Path> rootPaths = new HashSet<>();
         // This allows us to see it from multiple sourcesets if need be
         for(String basePackage : new String[] { "core", "modcompat", "fabric" }) {
-            Path mixinPackagePath = modFile.findResource("org", "embeddedt", "embeddium", "impl", "mixin", basePackage);
+            Path mixinPackagePath = modFile.findResource("org", "embeddedt", "antimony", "impl", "mixin", basePackage);
             if(Files.exists(mixinPackagePath)) {
                 rootPaths.add(mixinPackagePath.getParent().toAbsolutePath());
             }
@@ -187,7 +187,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
-        if(targetClassName.startsWith("org.embeddedt.embeddium.") || targetClassName.startsWith("me.jellysquid.mods.sodium.")) {
+        if(targetClassName.startsWith("org.embeddedt.antimony.") || targetClassName.startsWith("me.jellysquid.mods.sodium.")) {
             AnnotationProcessingEngine.processClass(targetClass);
         }
     }

@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.render.viewport;
+package org.embeddedt.antimony.impl.render.viewport;
 
-import org.embeddedt.embeddium.impl.render.viewport.frustum.Frustum;
+import org.embeddedt.antimony.impl.render.viewport.frustum.Frustum;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.phys.AABB;

@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.mixin.features.textures.animations.tracking;
+package org.embeddedt.antimony.impl.mixin.features.textures.animations.tracking;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import org.embeddedt.embeddium.api.render.texture.SpriteUtil;
+import org.embeddedt.antimony.api.render.texture.SpriteUtil;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,7 +21,7 @@ public class SpriteMixin {
      * paths not caught by the other mixins.
      */
     @ModifyReturnValue(method = "getU0", at = @At("RETURN"))
-    private float embeddium$markActive(float f) {
+    private float antimony$markActive(float f) {
         SpriteUtil.markSpriteActive((TextureAtlasSprite)(Object)this);
         return f;
     }
@@ -32,7 +32,7 @@ public class SpriteMixin {
      * paths not caught by the other mixins.
      */
     @ModifyReturnValue(method = "getU", at = @At("RETURN"))
-    private float embeddium$markActiveInterpolated(float f) {
+    private float antimony$markActiveInterpolated(float f) {
         SpriteUtil.markSpriteActive((TextureAtlasSprite)(Object)this);
         return f;
     }

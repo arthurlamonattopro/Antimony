@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.fabric.injectors;
+package org.embeddedt.antimony.fabric.injectors;
 
 import net.minecraft.world.level.ChunkPos;
 import net.neoforged.neoforge.common.world.AuxiliaryLightManager;

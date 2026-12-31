@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile.executor;
+package org.embeddedt.antimony.impl.render.chunk.compile.executor;
 
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildOutput;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildOutput;
 
 import java.util.ArrayList;
 import java.util.List;

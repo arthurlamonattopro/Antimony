@@ -1,9 +1,9 @@
 #version 330 core
 
-#import <embeddium:include/fog.glsl>
-#import <embeddium:include/chunk_vertex.glsl>
-#import <embeddium:include/chunk_matrices.glsl>
-#import <embeddium:include/chunk_material.glsl>
+#import <antimony:include/fog.glsl>
+#import <antimony:include/chunk_vertex.glsl>
+#import <antimony:include/chunk_matrices.glsl>
+#import <antimony:include/chunk_material.glsl>
 
 out vec4 v_Color;
 out vec2 v_TexCoord;

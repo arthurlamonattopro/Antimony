@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.bootstrap;
+package org.embeddedt.antimony.impl.bootstrap;
 
 import cpw.mods.modlauncher.Launcher;
 import cpw.mods.modlauncher.api.IModuleLayerManager;
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.fml.loading.ImmediateWindowHandler;
 import net.neoforged.fml.loading.LoadingModList;
@@ -20,8 +20,8 @@ import java.util.function.IntSupplier;
  * We need to set up the window late to be able to apply various workarounds and have full control of the GL context's
  * setup flags. Otherwise, performance degradation or unexpected behavior may occur.
  */
-public class EmbeddiumEarlyWindowHacks {
-    private static final Logger LOGGER = LoggerFactory.getLogger("Embeddium-FMLEarlyWindow");
+public class AntimonyEarlyWindowHacks {
+    private static final Logger LOGGER = LoggerFactory.getLogger("Antimony-FMLEarlyWindow");
 
     public static void createEarlyLaunchWindow(IntSupplier width, IntSupplier height) {
         // Load the FML early window implementation
@@ -60,9 +60,9 @@ public class EmbeddiumEarlyWindowHacks {
                 "--height", String.valueOf(height.getAsInt())
         });
 
-        var modInfo = LoadingModList.get().getModFileById(Embeddium.MODID);
+        var modInfo = LoadingModList.get().getModFileById(Antimony.MODID);
         String ourVersion = modInfo != null ? modInfo.versionString() : "unknown";
-        StartupNotificationManager.modLoaderConsumer().ifPresent(c -> c.accept("Embeddium " + ourVersion));
+        StartupNotificationManager.modLoaderConsumer().ifPresent(c -> c.accept("Antimony " + ourVersion));
         ImmediateWindowHandler.acceptGameLayer(Launcher.INSTANCE.findLayerManager().orElseThrow().getLayer(IModuleLayerManager.Layer.GAME).orElseThrow());
 
         // Workaround for Forge bug: make sure windowTick is actually populated before continuing

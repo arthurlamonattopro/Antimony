@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.service;
+package org.embeddedt.antimony.api.service;
 
 import java.util.function.Consumer;
 import java.util.function.Function;

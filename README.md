@@ -10,7 +10,7 @@ Despite being forked from Sodium, Antimony is **not supported by CaffeineMC**. D
 
 * All performance improvements from Sodium 0.5.8 and earlier, i.e. a rewritten terrain renderer, various optimizations to the immediate-mode rendering pipeline (used by entities, GUIs, block entities, etc.), and other miscellaneous improvements
 * Available for Minecraft Forge on 1.12.2 forge
-* Integrated Fabric Rendering API support (Indium is no longer required, and will not work with Embeddium)
+* Integrated Fabric Rendering API support (Indium is no longer required, and will not work with Antimony)
 * Frequent patch updates to fix mod compatibility issues soon after being reported & reproduced
 * Additional APIs for mod integration
 * Optional support for translucency sorting (can be enabled in Video Settings)

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.util.task;
+package org.embeddedt.antimony.impl.util.task;
 
 public interface CancellationToken {
     boolean isCancelled();

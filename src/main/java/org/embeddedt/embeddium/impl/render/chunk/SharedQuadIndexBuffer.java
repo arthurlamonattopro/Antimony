@@ -1,13 +1,13 @@
-package org.embeddedt.embeddium.impl.render.chunk;
+package org.embeddedt.antimony.impl.render.chunk;
 
-import org.embeddedt.embeddium.impl.gl.buffer.GlBuffer;
-import org.embeddedt.embeddium.impl.gl.buffer.GlBufferMapFlags;
-import org.embeddedt.embeddium.impl.gl.buffer.GlBufferMapping;
-import org.embeddedt.embeddium.impl.gl.buffer.GlBufferUsage;
-import org.embeddedt.embeddium.impl.gl.buffer.GlMutableBuffer;
-import org.embeddedt.embeddium.impl.gl.device.CommandList;
-import org.embeddedt.embeddium.impl.gl.tessellation.GlIndexType;
-import org.embeddedt.embeddium.impl.gl.util.EnumBitField;
+import org.embeddedt.antimony.impl.gl.buffer.GlBuffer;
+import org.embeddedt.antimony.impl.gl.buffer.GlBufferMapFlags;
+import org.embeddedt.antimony.impl.gl.buffer.GlBufferMapping;
+import org.embeddedt.antimony.impl.gl.buffer.GlBufferUsage;
+import org.embeddedt.antimony.impl.gl.buffer.GlMutableBuffer;
+import org.embeddedt.antimony.impl.gl.device.CommandList;
+import org.embeddedt.antimony.impl.gl.tessellation.GlIndexType;
+import org.embeddedt.antimony.impl.gl.util.EnumBitField;
 import java.nio.ByteBuffer;
 import java.nio.IntBuffer;
 import java.nio.ShortBuffer;

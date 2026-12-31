@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.model.quad.properties;
+package org.embeddedt.antimony.impl.model.quad.properties;
 
 public enum ModelQuadWinding {
     CLOCKWISE(new int[] { 0, 1, 2, 2, 3, 0 }),

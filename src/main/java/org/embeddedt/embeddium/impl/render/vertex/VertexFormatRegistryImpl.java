@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.render.vertex;
+package org.embeddedt.antimony.impl.render.vertex;
 
 import com.mojang.blaze3d.vertex.VertexFormat;
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatDescription;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatRegistry;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatDescription;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatRegistry;
 import java.util.Map;
 import java.util.concurrent.locks.StampedLock;
 

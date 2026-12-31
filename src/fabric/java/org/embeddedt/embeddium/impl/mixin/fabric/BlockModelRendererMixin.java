@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.fabric;
+package org.embeddedt.antimony.impl.mixin.fabric;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

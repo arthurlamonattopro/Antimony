@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.shader;
+package org.embeddedt.antimony.impl.render.chunk.shader;
 
 public enum ChunkShaderTextureSlot {
     BLOCK,

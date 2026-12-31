@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.model.light;
+package org.embeddedt.antimony.impl.model.light;
 
 public enum LightMode {
     SMOOTH,

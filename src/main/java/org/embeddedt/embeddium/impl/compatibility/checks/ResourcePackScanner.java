@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.compatibility.checks;
+package org.embeddedt.antimony.impl.compatibility.checks;
 
 import it.unimi.dsi.fastutil.objects.ReferenceLinkedOpenHashSet;
-import org.embeddedt.embeddium.impl.gui.console.Console;
-import org.embeddedt.embeddium.impl.gui.console.message.MessageLevel;
+import org.embeddedt.antimony.impl.gui.console.Console;
+import org.embeddedt.antimony.impl.gui.console.message.MessageLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -174,7 +174,7 @@ public class ResourcePackScanner {
     }
 
     private static boolean isExternalResourcePack(PackResources pack) {
-        // Embeddium: PathPackResources is used by NeoForge 20.4+, so we will false-detect mods
+        // Antimony: PathPackResources is used by NeoForge 20.4+, so we will false-detect mods
         // if we check it like upstream. TODO: Investigate a way of detecting PathPackResources instances that
         // aren't from mods
         return pack instanceof FilePackResources;

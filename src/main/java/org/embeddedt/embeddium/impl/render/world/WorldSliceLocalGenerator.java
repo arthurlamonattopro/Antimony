@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.render.world;
+package org.embeddedt.antimony.impl.render.world;
 
 import com.google.common.base.Suppliers;
-import org.embeddedt.embeddium.api.render.chunk.EmbeddiumBlockAndTintGetter;
-import org.embeddedt.embeddium.impl.world.WorldSlice;
+import org.embeddedt.antimony.api.render.chunk.AntimonyBlockAndTintGetter;
+import org.embeddedt.antimony.impl.world.WorldSlice;
 import net.minecraft.world.level.BlockAndTintGetter;
 import org.objectweb.asm.*;
 import org.objectweb.asm.util.CheckClassAdapter;
@@ -23,7 +23,7 @@ import java.util.function.Supplier;
 public class WorldSliceLocalGenerator {
     private static final Class<?> WORLD_SLICE_LOCAL_CLASS;
     private static final MethodHandle WORLD_SLICE_LOCAL_CONSTRUCTOR;
-    private static final String WORLD_SLICE_LOCAL_CLASS_NAME = "org/embeddedt/embeddium/impl/render/world/WorldSliceLocal";
+    private static final String WORLD_SLICE_LOCAL_CLASS_NAME = "org/embeddedt/antimony/impl/render/world/WorldSliceLocal";
     private static final String WORLD_SLICE_LOCAL_CLASS_DESC = "L" + WORLD_SLICE_LOCAL_CLASS_NAME + ";";
 
     // DEFINE_CLASS is borrowed from FerriteCore under MIT as a small utility
@@ -57,15 +57,15 @@ public class WorldSliceLocalGenerator {
         WORLD_SLICE_LOCAL_CLASS = createWrapperClass();
         try {
             WORLD_SLICE_LOCAL_CONSTRUCTOR = MethodHandles.publicLookup()
-                    .findConstructor(WORLD_SLICE_LOCAL_CLASS, MethodType.methodType(void.class, EmbeddiumBlockAndTintGetter.class))
-                    .asType(MethodType.methodType(BlockAndTintGetter.class, EmbeddiumBlockAndTintGetter.class));
+                    .findConstructor(WORLD_SLICE_LOCAL_CLASS, MethodType.methodType(void.class, AntimonyBlockAndTintGetter.class))
+                    .asType(MethodType.methodType(BlockAndTintGetter.class, AntimonyBlockAndTintGetter.class));
         } catch (NoSuchMethodException | IllegalAccessException e) {
             throw new RuntimeException(e);
         }
     }
 
     /**
-     * Generate a delegate wrapper around {@link EmbeddiumBlockAndTintGetter}. This delegate is used
+     * Generate a delegate wrapper around {@link AntimonyBlockAndTintGetter}. This delegate is used
      * to provide a unique BlockAndTintGetter for each subchunk, like vanilla does, while avoiding the huge array allocations
      * associated with WorldSlice.
      *
@@ -73,7 +73,7 @@ public class WorldSliceLocalGenerator {
      * @return a unique BlockAndTintGetter guaranteed to be reference-unequal with any other one returned by this
      * method, that points to the given WorldSlice
      */
-    public static BlockAndTintGetter generate(EmbeddiumBlockAndTintGetter originalSlice) {
+    public static BlockAndTintGetter generate(AntimonyBlockAndTintGetter originalSlice) {
         try {
             return (BlockAndTintGetter)WORLD_SLICE_LOCAL_CONSTRUCTOR.invokeExact(originalSlice);
         } catch(Throwable e) {
@@ -84,14 +84,14 @@ public class WorldSliceLocalGenerator {
     private static final boolean VERIFY = false;
 
     private static byte[] createWrapperClassBytecode() {
-        String worldSliceDesc = Type.getDescriptor(EmbeddiumBlockAndTintGetter.class);
+        String worldSliceDesc = Type.getDescriptor(AntimonyBlockAndTintGetter.class);
         ClassWriter classWriter = new ClassWriter(0);
         ClassVisitor classVisitor = VERIFY ? new CheckClassAdapter(classWriter) : classWriter;
 
         FieldVisitor fieldVisitor;
         MethodVisitor methodVisitor;
 
-        Class<?>[] interfaces = new Class[] { EmbeddiumBlockAndTintGetter.class };
+        Class<?>[] interfaces = new Class[] { AntimonyBlockAndTintGetter.class };
 
         classVisitor.visit(MixinEnvironment.getCompatibilityLevel().getClassVersion(), Opcodes.ACC_PUBLIC | Opcodes.ACC_SUPER, WORLD_SLICE_LOCAL_CLASS_NAME, null, "java/lang/Object",
                 Arrays.stream(interfaces).map(Type::getInternalName).toArray(String[]::new));
@@ -120,7 +120,7 @@ public class WorldSliceLocalGenerator {
         methodVisitor.visitEnd();
 
         // Now generate delegates for each method on WorldSlice's interfaces
-        for(Method method : EmbeddiumBlockAndTintGetter.class.getMethods()) {
+        for(Method method : AntimonyBlockAndTintGetter.class.getMethods()) {
             // Only delegate for public, non-static methods implemented by WorldSlice or an interface
             if(Modifier.isPublic(method.getModifiers()) && !Modifier.isStatic(method.getModifiers()) && !method.getDeclaringClass().isAssignableFrom(Object.class)) {
                 int maxStack = 0;

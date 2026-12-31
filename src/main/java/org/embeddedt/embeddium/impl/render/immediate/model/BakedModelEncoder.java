@@ -1,13 +1,13 @@
-package org.embeddedt.embeddium.impl.render.immediate.model;
+package org.embeddedt.antimony.impl.render.immediate.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
-import org.embeddedt.embeddium.impl.util.ModelQuadUtil;
-import org.embeddedt.embeddium.api.math.MatrixHelper;
-import org.embeddedt.embeddium.api.util.ColorABGR;
-import org.embeddedt.embeddium.api.util.ColorU8;
-import org.embeddedt.embeddium.api.vertex.buffer.VertexBufferWriter;
-import org.embeddedt.embeddium.api.vertex.format.common.ModelVertex;
+import org.embeddedt.antimony.impl.model.quad.ModelQuadView;
+import org.embeddedt.antimony.impl.util.ModelQuadUtil;
+import org.embeddedt.antimony.api.math.MatrixHelper;
+import org.embeddedt.antimony.api.util.ColorABGR;
+import org.embeddedt.antimony.api.util.ColorU8;
+import org.embeddedt.antimony.api.vertex.buffer.VertexBufferWriter;
+import org.embeddedt.antimony.api.vertex.format.common.ModelVertex;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.lwjgl.system.MemoryStack;

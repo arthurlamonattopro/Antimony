@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.mixin.core.model;
+package org.embeddedt.antimony.impl.mixin.core.model;
 
 import net.minecraft.client.resources.model.SimpleBakedModel;
-import org.embeddedt.embeddium.impl.model.quad.BakedQuadView;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFlags;
+import org.embeddedt.antimony.impl.model.quad.BakedQuadView;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFlags;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;

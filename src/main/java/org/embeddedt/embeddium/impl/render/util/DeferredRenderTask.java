@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.util;
+package org.embeddedt.antimony.impl.render.util;
 
 import java.util.concurrent.ConcurrentLinkedDeque;
 

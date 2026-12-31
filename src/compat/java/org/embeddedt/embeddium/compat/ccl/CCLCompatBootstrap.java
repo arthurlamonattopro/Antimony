@@ -1,13 +1,13 @@
-package org.embeddedt.embeddium.compat.ccl;
+package org.embeddedt.antimony.compat.ccl;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 
-@EventBusSubscriber(modid = Embeddium.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = Antimony.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public class CCLCompatBootstrap {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {

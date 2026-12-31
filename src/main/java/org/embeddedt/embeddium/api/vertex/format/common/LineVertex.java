@@ -1,11 +1,11 @@
-package org.embeddedt.embeddium.api.vertex.format.common;
+package org.embeddedt.antimony.api.vertex.format.common;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import org.embeddedt.embeddium.api.vertex.attributes.common.ColorAttribute;
-import org.embeddedt.embeddium.api.vertex.attributes.common.NormalAttribute;
-import org.embeddedt.embeddium.api.vertex.attributes.common.PositionAttribute;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatDescription;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatRegistry;
+import org.embeddedt.antimony.api.vertex.attributes.common.ColorAttribute;
+import org.embeddedt.antimony.api.vertex.attributes.common.NormalAttribute;
+import org.embeddedt.antimony.api.vertex.attributes.common.PositionAttribute;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatDescription;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatRegistry;
 
 public final class LineVertex  {
     public static final VertexFormatDescription FORMAT = VertexFormatRegistry.instance()

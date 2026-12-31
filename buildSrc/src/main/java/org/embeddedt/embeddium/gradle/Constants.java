@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.gradle;
+package org.embeddedt.antimony.gradle;
 
 import java.util.List;
 

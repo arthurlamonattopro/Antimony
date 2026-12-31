@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.gl.shader;
+package org.embeddedt.antimony.impl.gl.shader;
 
 import com.mojang.blaze3d.platform.GlStateManager;
-import org.embeddedt.embeddium.impl.gl.GlObject;
-import org.embeddedt.embeddium.impl.gl.shader.uniform.GlUniform;
-import org.embeddedt.embeddium.impl.gl.shader.uniform.GlUniformBlock;
-import org.embeddedt.embeddium.impl.render.chunk.shader.ShaderBindingContext;
+import org.embeddedt.antimony.impl.gl.GlObject;
+import org.embeddedt.antimony.impl.gl.shader.uniform.GlUniform;
+import org.embeddedt.antimony.impl.gl.shader.uniform.GlUniformBlock;
+import org.embeddedt.antimony.impl.render.chunk.shader.ShaderBindingContext;
 import net.minecraft.resources.ResourceLocation;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile.executor;
+package org.embeddedt.antimony.impl.render.chunk.compile.executor;
 
 import org.apache.commons.lang3.Validate;
 import org.jetbrains.annotations.Nullable;

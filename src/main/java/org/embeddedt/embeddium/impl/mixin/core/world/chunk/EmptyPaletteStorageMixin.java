@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.mixin.core.world.chunk;
+package org.embeddedt.antimony.impl.mixin.core.world.chunk;
 
-import org.embeddedt.embeddium.impl.world.PaletteStorageExtended;
+import org.embeddedt.antimony.impl.world.PaletteStorageExtended;
 import net.minecraft.util.ZeroBitStorage;
 import net.minecraft.world.level.chunk.Palette;
 import org.spongepowered.asm.mixin.Final;

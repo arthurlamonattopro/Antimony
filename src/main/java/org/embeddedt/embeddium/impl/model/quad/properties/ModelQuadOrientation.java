@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.model.quad.properties;
+package org.embeddedt.antimony.impl.model.quad.properties;
 
 /**
  * Defines the orientation of vertices in a model quad. This information be used to re-orient the quad's vertices to a

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.asm;
+package org.embeddedt.antimony.impl.asm;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.api;
+package org.embeddedt.antimony.api;
 
-import org.embeddedt.embeddium.api.options.structure.OptionGroup;
+import org.embeddedt.antimony.api.options.structure.OptionGroup;
 import net.minecraft.network.chat.Component;
-import org.embeddedt.embeddium.api.eventbus.EmbeddiumEvent;
-import org.embeddedt.embeddium.api.eventbus.EventHandlerRegistrar;
-import org.embeddedt.embeddium.api.options.OptionIdentifier;
+import org.embeddedt.antimony.api.eventbus.AntimonyEvent;
+import org.embeddedt.antimony.api.eventbus.EventHandlerRegistrar;
+import org.embeddedt.antimony.api.options.OptionIdentifier;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * Fired when an option page is created, to allow adding additional {@link OptionGroup} entries at the end of the page.
  */
-public class OptionPageConstructionEvent extends EmbeddiumEvent {
+public class OptionPageConstructionEvent extends AntimonyEvent {
     public static final EventHandlerRegistrar<OptionPageConstructionEvent> BUS = new EventHandlerRegistrar<>();
 
     private final OptionIdentifier<Void> id;

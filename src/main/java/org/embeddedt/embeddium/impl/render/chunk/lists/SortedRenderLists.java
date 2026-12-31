@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.render.chunk.lists;
+package org.embeddedt.antimony.impl.render.chunk.lists;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import org.embeddedt.embeddium.impl.render.chunk.RenderSection;
-import org.embeddedt.embeddium.impl.util.iterator.ReversibleObjectArrayIterator;
-import org.embeddedt.embeddium.impl.render.chunk.region.RenderRegion;
+import org.embeddedt.antimony.impl.render.chunk.RenderSection;
+import org.embeddedt.antimony.impl.util.iterator.ReversibleObjectArrayIterator;
+import org.embeddedt.antimony.impl.render.chunk.region.RenderRegion;
 
 public class SortedRenderLists implements ChunkRenderListIterable {
     private static final SortedRenderLists EMPTY = new SortedRenderLists(ObjectArrayList.of());

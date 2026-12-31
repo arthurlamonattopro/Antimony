@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.vertex.format;
+package org.embeddedt.antimony.impl.render.chunk.vertex.format;
 
 public enum ChunkMeshAttribute {
     POSITION_MATERIAL_MESH,

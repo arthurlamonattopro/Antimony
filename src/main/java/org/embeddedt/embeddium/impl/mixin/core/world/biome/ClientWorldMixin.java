@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.mixin.core.world.biome;
+package org.embeddedt.antimony.impl.mixin.core.world.biome;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import org.embeddedt.embeddium.impl.world.BiomeSeedProvider;
+import org.embeddedt.antimony.impl.world.BiomeSeedProvider;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.renderer.LevelRenderer;

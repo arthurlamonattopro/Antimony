@@ -1,13 +1,13 @@
-package org.embeddedt.embeddium.api.render.chunk;
+package org.embeddedt.antimony.api.render.chunk;
 
-import org.embeddedt.embeddium.api.eventbus.EmbeddiumEvent;
-import org.embeddedt.embeddium.api.eventbus.EventHandlerRegistrar;
+import org.embeddedt.antimony.api.eventbus.AntimonyEvent;
+import org.embeddedt.antimony.api.eventbus.EventHandlerRegistrar;
 
 /**
  * Fired to allow mods to adjust the function used for culling sections outside of render distance.
  * The event is currently only fired once for performance reasons.
  */
-public class RenderSectionDistanceFilterEvent extends EmbeddiumEvent {
+public class RenderSectionDistanceFilterEvent extends AntimonyEvent {
     public static final EventHandlerRegistrar<RenderSectionDistanceFilterEvent> BUS = new EventHandlerRegistrar<>();
 
     private RenderSectionDistanceFilter filter = RenderSectionDistanceFilter.DEFAULT;

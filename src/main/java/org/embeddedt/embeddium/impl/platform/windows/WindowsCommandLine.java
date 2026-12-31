@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.platform.windows;
+package org.embeddedt.antimony.impl.platform.windows;
 
-import org.embeddedt.embeddium.impl.platform.windows.api.Kernel32;
+import org.embeddedt.antimony.impl.platform.windows.api.Kernel32;
 import org.lwjgl.system.MemoryUtil;
 import java.nio.BufferOverflowException;
 import java.nio.ByteBuffer;

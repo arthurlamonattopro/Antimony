@@ -1,5 +1,5 @@
-package org.embeddedt.embeddium.impl.model;
+package org.embeddedt.antimony.impl.model;
 
 public interface EpsilonizableBlockElement {
-    void embeddium$epsilonize();
+    void antimony$epsilonize();
 }

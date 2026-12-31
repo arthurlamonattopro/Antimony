@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.compatibility.workarounds;
+package org.embeddedt.antimony.impl.compatibility.workarounds;
 
-import org.embeddedt.embeddium.impl.compatibility.environment.OSInfo;
-import org.embeddedt.embeddium.impl.compatibility.environment.probe.GraphicsAdapterInfo;
-import org.embeddedt.embeddium.impl.compatibility.environment.probe.GraphicsAdapterProbe;
-import org.embeddedt.embeddium.impl.compatibility.environment.probe.GraphicsAdapterVendor;
+import org.embeddedt.antimony.impl.compatibility.environment.OSInfo;
+import org.embeddedt.antimony.impl.compatibility.environment.probe.GraphicsAdapterInfo;
+import org.embeddedt.antimony.impl.compatibility.environment.probe.GraphicsAdapterProbe;
+import org.embeddedt.antimony.impl.compatibility.environment.probe.GraphicsAdapterVendor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -11,7 +11,7 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
-import static org.embeddedt.embeddium.impl.Embeddium.MODNAME;
+import static org.embeddedt.antimony.impl.Antimony.MODNAME;
 
 public class Workarounds {
     private static final Logger LOGGER = LoggerFactory.getLogger(MODNAME + "-Workarounds");
@@ -22,7 +22,7 @@ public class Workarounds {
         var workarounds = findNecessaryWorkarounds();
 
         if (!workarounds.isEmpty()) {
-            LOGGER.warn("Embeddium has attempted to apply one or more workarounds to prevent crashes or other issues on your system: [{}]",
+            LOGGER.warn("Antimony has attempted to apply one or more workarounds to prevent crashes or other issues on your system: [{}]",
                     workarounds.stream()
                             .map(Enum::name)
                             .collect(Collectors.joining(", ")));

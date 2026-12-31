@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile;
+package org.embeddedt.antimony.impl.render.chunk.compile;
 
-import org.embeddedt.embeddium.impl.render.chunk.RenderSection;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionMeshParts;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionInfo;
+import org.embeddedt.antimony.impl.render.chunk.RenderSection;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionMeshParts;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionInfo;
 
 import java.util.Map;
 

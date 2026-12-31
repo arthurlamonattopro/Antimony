@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.gradle.fabric.remapper;
+package org.embeddedt.antimony.gradle.fabric.remapper;
 
 import org.gradle.api.Plugin;
 import org.gradle.api.Project;
@@ -16,7 +16,7 @@ import java.io.IOException;
  * Entry point of our plugin that should be applied in the root project.
  */
 public class RemapperPlugin implements Plugin<Project> {
-    private static final Attribute<Boolean> DEV_COMPATIBLE = Attribute.of("isEmbeddiumDevCompatibleMod", Boolean.class);
+    private static final Attribute<Boolean> DEV_COMPATIBLE = Attribute.of("isAntimonyDevCompatibleMod", Boolean.class);
 
     @Override
     public void apply(Project project) {
@@ -26,7 +26,7 @@ public class RemapperPlugin implements Plugin<Project> {
 
     private Configuration createRemapConfig(Project project, String name, Configuration parent) {
         var config = project.getConfigurations().create(name, spec -> {
-            // Require isEmbeddiumDevCompatibleMod
+            // Require isAntimonyDevCompatibleMod
             spec.attributes(attr -> attr.attribute(DEV_COMPATIBLE, true));
 
             // Magic borrowed from MDG
@@ -59,7 +59,7 @@ public class RemapperPlugin implements Plugin<Project> {
     private void configureTransform(Project project) {
         Attribute<String> artifactType = Attribute.of("artifactType", String.class);
 
-        var intermediaryConfig = project.getConfigurations().create("embeddiumFabricIntermediary");
+        var intermediaryConfig = project.getConfigurations().create("antimonyFabricIntermediary");
         var minecraftVersion = (String)project.getProperties().get("minecraft_version");
 
         project.getDependencies().add(intermediaryConfig.getName(), "net.fabricmc:intermediary:" + minecraftVersion + ":v2");
@@ -69,7 +69,7 @@ public class RemapperPlugin implements Plugin<Project> {
         // Make sure the build directory exists
         project.getLayout().getBuildDirectory().get().getAsFile().mkdirs();
 
-        var mappingsFile = project.getLayout().getBuildDirectory().file("embeddium_mappings_" + minecraftVersion + ".txt").get().getAsFile();
+        var mappingsFile = project.getLayout().getBuildDirectory().file("antimony_mappings_" + minecraftVersion + ".txt").get().getAsFile();
 
         if(!mappingsFile.exists()) {
             try {
@@ -81,11 +81,11 @@ public class RemapperPlugin implements Plugin<Project> {
 
         createRemapConfig(project, "fabricCompileOnly", project.getConfigurations().getByName("compileOnly"));
 
-        // all Jars have a isEmbeddiumDevCompatibleMod=false attribute by default; the transform also recognizes non-Fabric mods and returns them without modification
+        // all Jars have a isAntimonyDevCompatibleMod=false attribute by default; the transform also recognizes non-Fabric mods and returns them without modification
         project.getDependencies().attributesSchema(schema -> schema.attribute(DEV_COMPATIBLE));
         project.getDependencies().getArtifactTypes().named("jar", t -> t.getAttributes().attribute(DEV_COMPATIBLE, false));
 
-        // register the transform for Jars and "isEmbeddiumDevCompatibleMod=false -> isEmbeddiumDevCompatibleMod=true"; the plugin extension object fills the input parameter
+        // register the transform for Jars and "isAntimonyDevCompatibleMod=false -> isAntimonyDevCompatibleMod=true"; the plugin extension object fills the input parameter
         project.getDependencies().registerTransform(RemapperTransform.class, t -> {
             t.parameters(params -> {
                 params.getMinecraftVersion().set(minecraftVersion);
@@ -97,7 +97,7 @@ public class RemapperPlugin implements Plugin<Project> {
                     return deps.iterator().next();
                 }));
                 params.getMojangMappings().set(mappingsFile);
-                params.getRemappingCache().set(project.getLayout().getBuildDirectory().dir("embeddium_remap_cache").get().getAsFile().getAbsolutePath());
+                params.getRemappingCache().set(project.getLayout().getBuildDirectory().dir("antimony_remap_cache").get().getAsFile().getAbsolutePath());
             });
             t.getFrom().attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, ArtifactTypeDefinition.JAR_TYPE).attribute(DEV_COMPATIBLE, false);
             t.getTo().attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, ArtifactTypeDefinition.JAR_TYPE).attribute(DEV_COMPATIBLE, true);

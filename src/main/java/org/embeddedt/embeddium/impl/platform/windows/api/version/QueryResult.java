@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.platform.windows.api.version;
+package org.embeddedt.antimony.impl.platform.windows.api.version;
 
 public record QueryResult(long address, int length) {
 }

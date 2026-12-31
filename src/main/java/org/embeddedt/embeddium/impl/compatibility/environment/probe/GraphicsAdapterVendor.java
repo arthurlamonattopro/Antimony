@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.compatibility.environment.probe;
+package org.embeddedt.antimony.impl.compatibility.environment.probe;
 
 import org.jetbrains.annotations.NotNull;
 

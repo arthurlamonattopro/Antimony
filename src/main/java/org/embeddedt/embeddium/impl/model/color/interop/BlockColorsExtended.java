@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.model.color.interop;
+package org.embeddedt.antimony.impl.model.color.interop;
 
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceMap;
 import it.unimi.dsi.fastutil.objects.ReferenceSet;

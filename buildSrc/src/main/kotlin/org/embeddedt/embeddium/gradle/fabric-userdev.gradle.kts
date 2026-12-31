@@ -1,10 +1,10 @@
 import gradle.kotlin.dsl.accessors._e054d9723d982fdb55b1e388b8ab0cbf.sourceSets
 import net.fabricmc.loom.configuration.accesstransformer.AccessTransformerJarProcessor
-import org.embeddedt.embeddium.gradle.Constants
-import org.embeddedt.embeddium.gradle.GenerateAWFromATTask
+import org.embeddedt.antimony.gradle.Constants
+import org.embeddedt.antimony.gradle.GenerateAWFromATTask
 
 plugins {
-    id("embeddium-common")
+    id("antimony-common")
     id("dev.architectury.loom")
 }
 
@@ -39,7 +39,7 @@ loom {
 
 loom {
     mods {
-        create("embeddium") {
+        create("antimony") {
             sourceSet(sourceSets["main"])
             sourceSet(sourceSets["fabric"])
             Constants.EXTRA_SOURCE_SETS.forEach {
@@ -57,7 +57,7 @@ configurations {
 }
 
 tasks.create<GenerateAWFromATTask>("convertTransformerToWidener") {
-    accessWidenerPath = file("src/main/resources/embeddium.accesswidener")
+    accessWidenerPath = file("src/main/resources/antimony.accesswidener")
     accessTransformerPath = file("src/main/resources/META-INF/accesstransformer.cfg")
     overwriteAccessWidener = true
 }

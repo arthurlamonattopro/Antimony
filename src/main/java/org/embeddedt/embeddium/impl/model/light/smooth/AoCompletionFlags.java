@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.model.light.smooth;
+package org.embeddedt.antimony.impl.model.light.smooth;
 
 /**
  * Bit flags to indicate which light properties have been computed for a given face.

@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gl.device;
+package org.embeddedt.antimony.impl.gl.device;
 
-import org.embeddedt.embeddium.impl.gl.tessellation.GlIndexType;
+import org.embeddedt.antimony.impl.gl.tessellation.GlIndexType;
 
 public interface DrawCommandList extends AutoCloseable {
     void multiDrawElementsBaseVertex(MultiDrawBatch batch, GlIndexType indexType);

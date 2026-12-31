@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile.executor;
+package org.embeddedt.antimony.impl.render.chunk.compile.executor;
 
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildContext;
-import org.embeddedt.embeddium.impl.render.chunk.compile.tasks.ChunkBuilderTask;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildContext;
+import org.embeddedt.antimony.impl.render.chunk.compile.tasks.ChunkBuilderTask;
 
 import java.util.function.Consumer;
 

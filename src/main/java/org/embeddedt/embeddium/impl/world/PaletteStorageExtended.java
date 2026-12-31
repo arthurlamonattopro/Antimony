@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.world;
+package org.embeddedt.antimony.impl.world;
 
 import net.minecraft.world.level.chunk.Palette;
 

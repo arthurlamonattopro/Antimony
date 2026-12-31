@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.model.block;
+package org.embeddedt.antimony.impl.mixin.features.render.model.block;
 
-import org.embeddedt.embeddium.impl.model.quad.BakedQuadView;
-import org.embeddedt.embeddium.impl.render.immediate.model.BakedModelEncoder;
-import org.embeddedt.embeddium.api.render.texture.SpriteUtil;
-import org.embeddedt.embeddium.impl.render.vertex.VertexConsumerUtils;
-import org.embeddedt.embeddium.impl.util.DirectionUtil;
-import org.embeddedt.embeddium.api.util.ColorABGR;
-import org.embeddedt.embeddium.api.vertex.buffer.VertexBufferWriter;
+import org.embeddedt.antimony.impl.model.quad.BakedQuadView;
+import org.embeddedt.antimony.impl.render.immediate.model.BakedModelEncoder;
+import org.embeddedt.antimony.api.render.texture.SpriteUtil;
+import org.embeddedt.antimony.impl.render.vertex.VertexConsumerUtils;
+import org.embeddedt.antimony.impl.util.DirectionUtil;
+import org.embeddedt.antimony.api.util.ColorABGR;
+import org.embeddedt.antimony.api.vertex.buffer.VertexBufferWriter;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.ModelBlockRenderer;
 import net.minecraft.client.renderer.block.model.BakedQuad;

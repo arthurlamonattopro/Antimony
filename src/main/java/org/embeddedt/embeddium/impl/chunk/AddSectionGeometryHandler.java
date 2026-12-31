@@ -1,15 +1,15 @@
-package org.embeddedt.embeddium.impl.chunk;
+package org.embeddedt.antimony.impl.chunk;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.AddSectionGeometryEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import org.embeddedt.embeddium.api.ChunkMeshEvent;
+import org.embeddedt.antimony.api.ChunkMeshEvent;
 
-@EventBusSubscriber(modid = Embeddium.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = Antimony.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
 public class AddSectionGeometryHandler {
     private static final ThreadLocal<PoseStack> DUMMY_POSE_STACK = ThreadLocal.withInitial(PoseStack::new);
 

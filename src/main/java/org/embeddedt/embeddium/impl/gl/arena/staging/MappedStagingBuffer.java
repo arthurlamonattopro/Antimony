@@ -1,14 +1,14 @@
-package org.embeddedt.embeddium.impl.gl.arena.staging;
+package org.embeddedt.antimony.impl.gl.arena.staging;
 
 import it.unimi.dsi.fastutil.PriorityQueue;
 import it.unimi.dsi.fastutil.objects.ObjectArrayFIFOQueue;
-import org.embeddedt.embeddium.impl.gl.buffer.*;
-import org.embeddedt.embeddium.impl.gl.device.CommandList;
-import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
-import org.embeddedt.embeddium.impl.gl.functions.BufferStorageFunctions;
-import org.embeddedt.embeddium.impl.gl.sync.GlFence;
-import org.embeddedt.embeddium.impl.gl.util.EnumBitField;
-import org.embeddedt.embeddium.impl.util.MathUtil;
+import org.embeddedt.antimony.impl.gl.buffer.*;
+import org.embeddedt.antimony.impl.gl.device.CommandList;
+import org.embeddedt.antimony.impl.gl.device.RenderDevice;
+import org.embeddedt.antimony.impl.gl.functions.BufferStorageFunctions;
+import org.embeddedt.antimony.impl.gl.sync.GlFence;
+import org.embeddedt.antimony.impl.gl.util.EnumBitField;
+import org.embeddedt.antimony.impl.util.MathUtil;
 
 import java.nio.ByteBuffer;
 import java.util.ArrayList;

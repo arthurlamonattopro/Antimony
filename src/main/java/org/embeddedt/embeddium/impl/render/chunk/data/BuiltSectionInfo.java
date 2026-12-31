@@ -1,17 +1,17 @@
-package org.embeddedt.embeddium.impl.render.chunk.data;
+package org.embeddedt.antimony.impl.render.chunk.data;
 
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
-import org.embeddedt.embeddium.api.render.chunk.SectionInfoBuilder;
-import org.embeddedt.embeddium.impl.render.chunk.RenderSectionFlags;
-import org.embeddedt.embeddium.impl.render.chunk.occlusion.VisibilityEncoding;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.api.render.texture.SpriteUtil;
+import org.embeddedt.antimony.api.render.chunk.SectionInfoBuilder;
+import org.embeddedt.antimony.impl.render.chunk.RenderSectionFlags;
+import org.embeddedt.antimony.impl.render.chunk.occlusion.VisibilityEncoding;
+import org.embeddedt.antimony.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.api.render.texture.SpriteUtil;
 import net.minecraft.client.renderer.chunk.VisibilitySet;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import org.embeddedt.embeddium.api.render.chunk.SectionInfoBuilder;
+import org.embeddedt.antimony.api.render.chunk.SectionInfoBuilder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

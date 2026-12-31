@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.api.options.control;
+package org.embeddedt.antimony.api.options.control;
 
-import org.embeddedt.embeddium.api.options.structure.Option;
-import org.embeddedt.embeddium.api.options.structure.OptionControlElement;
-import org.embeddedt.embeddium.impl.gui.widgets.AbstractWidget;
-import org.embeddedt.embeddium.impl.gui.widgets.FlatButtonWidget;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.api.options.structure.Option;
+import org.embeddedt.antimony.api.options.structure.OptionControlElement;
+import org.embeddedt.antimony.impl.gui.widgets.AbstractWidget;
+import org.embeddedt.antimony.impl.gui.widgets.FlatButtonWidget;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphics;

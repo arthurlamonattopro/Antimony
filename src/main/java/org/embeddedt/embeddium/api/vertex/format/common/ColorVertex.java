@@ -1,11 +1,11 @@
-package org.embeddedt.embeddium.api.vertex.format.common;
+package org.embeddedt.antimony.api.vertex.format.common;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import org.embeddedt.embeddium.api.math.MatrixHelper;
-import org.embeddedt.embeddium.api.vertex.attributes.common.ColorAttribute;
-import org.embeddedt.embeddium.api.vertex.attributes.common.PositionAttribute;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatDescription;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatRegistry;
+import org.embeddedt.antimony.api.math.MatrixHelper;
+import org.embeddedt.antimony.api.vertex.attributes.common.ColorAttribute;
+import org.embeddedt.antimony.api.vertex.attributes.common.PositionAttribute;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatDescription;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatRegistry;
 import org.joml.Matrix4f;
 
 public final class ColorVertex {

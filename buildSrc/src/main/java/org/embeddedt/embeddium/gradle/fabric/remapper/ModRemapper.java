@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.gradle.fabric.remapper;
+package org.embeddedt.antimony.gradle.fabric.remapper;
 
 import com.google.common.io.ByteStreams;
 import org.objectweb.asm.ClassReader;

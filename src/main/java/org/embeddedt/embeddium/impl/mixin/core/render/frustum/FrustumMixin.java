@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.mixin.core.render.frustum;
+package org.embeddedt.antimony.impl.mixin.core.render.frustum;
 
-import org.embeddedt.embeddium.impl.render.viewport.frustum.SimpleFrustum;
+import org.embeddedt.antimony.impl.render.viewport.frustum.SimpleFrustum;
 import net.minecraft.client.renderer.culling.Frustum;
-import org.embeddedt.embeddium.impl.render.viewport.Viewport;
-import org.embeddedt.embeddium.impl.render.viewport.ViewportProvider;
+import org.embeddedt.antimony.impl.render.viewport.Viewport;
+import org.embeddedt.antimony.impl.render.viewport.ViewportProvider;
 import org.joml.FrustumIntersection;
 import org.joml.Vector3d;
 import org.spongepowered.asm.mixin.Final;

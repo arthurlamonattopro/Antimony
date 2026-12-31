@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gametest.util;
+package org.embeddedt.antimony.impl.gametest.util;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
@@ -10,7 +10,7 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.embeddedt.embeddium.impl.gametest.network.SyncS2CPacket;
+import org.embeddedt.antimony.impl.gametest.network.SyncS2CPacket;
 import org.slf4j.Logger;
 
 import java.io.File;

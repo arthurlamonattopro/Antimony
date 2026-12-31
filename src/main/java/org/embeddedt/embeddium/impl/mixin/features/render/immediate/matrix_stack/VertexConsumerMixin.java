@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.immediate.matrix_stack;
+package org.embeddedt.antimony.impl.mixin.features.render.immediate.matrix_stack;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import org.embeddedt.embeddium.api.math.MatrixHelper;
+import org.embeddedt.antimony.api.math.MatrixHelper;
 import org.joml.Math;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.gradle.fabric.remapper;
+package org.embeddedt.antimony.gradle.fabric.remapper;
 
 import net.fabricmc.mappingio.MappingReader;
 import net.fabricmc.mappingio.MappingUtil;
@@ -60,7 +60,7 @@ abstract public class RemapperTransform implements TransformAction<RemapperTrans
 
         if(isFabricMod(originalJar)) {
             try {
-                remapToMojmap(originalJar, outputs.file("embeddium_deobf_" + originalJarName));
+                remapToMojmap(originalJar, outputs.file("antimony_deobf_" + originalJarName));
             } catch(IOException | RuntimeException e) {
                 e.printStackTrace();
                 throw new RuntimeException("Exception remapping file: " + originalJar, e);

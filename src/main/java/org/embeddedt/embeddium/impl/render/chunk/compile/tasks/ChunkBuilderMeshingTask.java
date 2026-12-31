@@ -1,20 +1,20 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile.tasks;
+package org.embeddedt.antimony.impl.render.chunk.compile.tasks;
 
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
-import org.embeddedt.embeddium.impl.render.chunk.RenderSection;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBufferSorter;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildBuffers;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildContext;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildOutput;
-import org.embeddedt.embeddium.impl.render.chunk.compile.pipeline.BlockRenderCache;
-import org.embeddedt.embeddium.api.render.chunk.BlockRenderContext;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionInfo;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionMeshParts;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.util.task.CancellationToken;
-import org.embeddedt.embeddium.impl.world.WorldSlice;
-import org.embeddedt.embeddium.impl.world.cloned.ChunkRenderContext;
+import org.embeddedt.antimony.impl.render.chunk.RenderSection;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBufferSorter;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildBuffers;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildContext;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildOutput;
+import org.embeddedt.antimony.impl.render.chunk.compile.pipeline.BlockRenderCache;
+import org.embeddedt.antimony.api.render.chunk.BlockRenderContext;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionInfo;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionMeshParts;
+import org.embeddedt.antimony.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.util.task.CancellationToken;
+import org.embeddedt.antimony.impl.world.WorldSlice;
+import org.embeddedt.antimony.impl.world.cloned.ChunkRenderContext;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
 import net.minecraft.ReportedException;
@@ -32,9 +32,9 @@ import net.minecraft.world.level.levelgen.SingleThreadedRandomSource;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import org.embeddedt.embeddium.api.ChunkDataBuiltEvent;
-import org.embeddedt.embeddium.impl.chunk.MeshAppenderRenderer;
-import org.embeddedt.embeddium.impl.model.UnwrappableBakedModel;
+import org.embeddedt.antimony.api.ChunkDataBuiltEvent;
+import org.embeddedt.antimony.impl.chunk.MeshAppenderRenderer;
+import org.embeddedt.antimony.impl.model.UnwrappableBakedModel;
 
 import java.util.Map;
 import java.util.Objects;
@@ -121,7 +121,7 @@ public class ChunkBuilderMeshingTask extends ChunkBuilderTask<ChunkBuildOutput> 
                             long seed = blockState.getSeed(blockPos);
                             random.setSeed(seed);
 
-                            // Embeddium: Ideally we'd do this before the call to getModelData, but that requires an
+                            // Antimony: Ideally we'd do this before the call to getModelData, but that requires an
                             // LVT reordering to move "long seed" further up. We will have to do this in 21.
                             model = UnwrappableBakedModel.unwrapIfPossible(model, random);
 

@@ -1,27 +1,27 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile.pipeline;
+package org.embeddedt.antimony.impl.render.chunk.compile.pipeline;
 
-import org.embeddedt.embeddium.api.util.ColorMixer;
-import org.embeddedt.embeddium.impl.model.light.LightMode;
-import org.embeddedt.embeddium.impl.model.light.LightPipeline;
-import org.embeddedt.embeddium.impl.model.light.LightPipelineProvider;
-import org.embeddedt.embeddium.impl.model.light.data.QuadLightData;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuad;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuadViewMutable;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFacing;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFlags;
-import org.embeddedt.embeddium.impl.model.color.ColorProviderRegistry;
-import org.embeddedt.embeddium.impl.model.color.ColorProvider;
-import org.embeddedt.embeddium.impl.model.color.DefaultColorProviders;
-import org.embeddedt.embeddium.impl.render.ShaderModBridge;
-import org.embeddedt.embeddium.impl.render.chunk.ChunkColorWriter;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildBuffers;
-import org.embeddedt.embeddium.impl.render.chunk.compile.buffers.ChunkModelBuilder;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.DefaultMaterials;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexEncoder;
-import org.embeddedt.embeddium.impl.world.WorldSlice;
-import org.embeddedt.embeddium.impl.util.DirectionUtil;
+import org.embeddedt.antimony.api.util.ColorMixer;
+import org.embeddedt.antimony.impl.model.light.LightMode;
+import org.embeddedt.antimony.impl.model.light.LightPipeline;
+import org.embeddedt.antimony.impl.model.light.LightPipelineProvider;
+import org.embeddedt.antimony.impl.model.light.data.QuadLightData;
+import org.embeddedt.antimony.impl.model.quad.ModelQuad;
+import org.embeddedt.antimony.impl.model.quad.ModelQuadView;
+import org.embeddedt.antimony.impl.model.quad.ModelQuadViewMutable;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFacing;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFlags;
+import org.embeddedt.antimony.impl.model.color.ColorProviderRegistry;
+import org.embeddedt.antimony.impl.model.color.ColorProvider;
+import org.embeddedt.antimony.impl.model.color.DefaultColorProviders;
+import org.embeddedt.antimony.impl.render.ShaderModBridge;
+import org.embeddedt.antimony.impl.render.chunk.ChunkColorWriter;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildBuffers;
+import org.embeddedt.antimony.impl.render.chunk.compile.buffers.ChunkModelBuilder;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.DefaultMaterials;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.Material;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexEncoder;
+import org.embeddedt.antimony.impl.world.WorldSlice;
+import org.embeddedt.antimony.impl.util.DirectionUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
@@ -40,13 +40,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import org.apache.commons.lang3.mutable.MutableFloat;
 import org.apache.commons.lang3.mutable.MutableInt;
-import org.embeddedt.embeddium.impl.render.chunk.compile.GlobalChunkBuildContext;
-import org.embeddedt.embeddium.impl.render.fluid.EmbeddiumFluidSpriteCache;
+import org.embeddedt.antimony.impl.render.chunk.compile.GlobalChunkBuildContext;
+import org.embeddedt.antimony.impl.render.fluid.AntimonyFluidSpriteCache;
 
 import java.util.Objects;
 
 /**
- * The Embeddium equivalent to vanilla's ModelBlockRenderer. It is the complement of {@link BlockRenderer} for
+ * The Antimony equivalent to vanilla's ModelBlockRenderer. It is the complement of {@link BlockRenderer} for
  * emitting fluid geometry.
  * <p>
  * This class does not need to be thread-safe, as a separate instance is allocated per meshing thread.
@@ -71,7 +71,7 @@ public class FluidRenderer {
     private final ChunkVertexEncoder.Vertex[] vertices = ChunkVertexEncoder.Vertex.uninitializedQuad();
     private final ColorProviderRegistry colorProviderRegistry;
 
-    private final EmbeddiumFluidSpriteCache fluidSpriteCache = new EmbeddiumFluidSpriteCache();
+    private final AntimonyFluidSpriteCache fluidSpriteCache = new AntimonyFluidSpriteCache();
 
     private final ChunkColorWriter colorEncoder = ChunkColorWriter.get();
 
@@ -153,7 +153,7 @@ public class FluidRenderer {
         var material = DefaultMaterials.forFluidState(fluidState);
         var meshBuilder = buffers.get(material);
 
-        // Embeddium: Apply Forge's hook for fluid rendering
+        // Antimony: Apply Forge's hook for fluid rendering
         var context = Objects.requireNonNull(GlobalChunkBuildContext.get());
         context.setCaptureAdditionalSprites(true);
 

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.model.light.data;
+package org.embeddedt.antimony.impl.model.light.data;
 
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;

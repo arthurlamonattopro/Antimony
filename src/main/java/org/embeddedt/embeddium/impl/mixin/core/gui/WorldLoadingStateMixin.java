@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.core.gui;
+package org.embeddedt.antimony.impl.mixin.core.gui;
 
 import net.minecraft.client.multiplayer.LevelLoadStatusManager;
 import net.minecraft.client.player.LocalPlayer;

@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.gui.screen;
+package org.embeddedt.antimony.impl.gui.screen;
 
-import org.embeddedt.embeddium.impl.gui.widgets.AbstractWidget;
-import org.embeddedt.embeddium.impl.gui.widgets.FlatButtonWidget;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.impl.gui.widgets.AbstractWidget;
+import org.embeddedt.antimony.impl.gui.widgets.FlatButtonWidget;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;

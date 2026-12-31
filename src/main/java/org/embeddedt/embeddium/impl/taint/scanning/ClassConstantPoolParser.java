@@ -20,7 +20,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.embeddedt.embeddium.impl.taint.scanning;
+package org.embeddedt.antimony.impl.taint.scanning;
 
 import org.objectweb.asm.Opcodes;
 

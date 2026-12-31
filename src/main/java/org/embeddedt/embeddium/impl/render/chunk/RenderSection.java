@@ -1,18 +1,18 @@
-package org.embeddedt.embeddium.impl.render.chunk;
+package org.embeddedt.antimony.impl.render.chunk;
 
 import lombok.Getter;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionInfo;
-import org.embeddedt.embeddium.impl.render.chunk.occlusion.GraphDirection;
-import org.embeddedt.embeddium.impl.render.chunk.occlusion.GraphDirectionSet;
-import org.embeddedt.embeddium.impl.render.chunk.occlusion.VisibilityEncoding;
-import org.embeddedt.embeddium.impl.render.chunk.region.RenderRegion;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.util.task.CancellationToken;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionInfo;
+import org.embeddedt.antimony.impl.render.chunk.occlusion.GraphDirection;
+import org.embeddedt.antimony.impl.render.chunk.occlusion.GraphDirectionSet;
+import org.embeddedt.antimony.impl.render.chunk.occlusion.VisibilityEncoding;
+import org.embeddedt.antimony.impl.render.chunk.region.RenderRegion;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.util.task.CancellationToken;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import org.embeddedt.embeddium.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
+import org.embeddedt.antimony.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.frapi;
+package org.embeddedt.antimony.impl.render.frapi;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -15,11 +15,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import org.embeddedt.embeddium.impl.model.light.data.LightDataAccess;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildBuffers;
-import org.embeddedt.embeddium.impl.render.chunk.compile.buffers.ChunkModelVertexConsumer;
-import org.embeddedt.embeddium.impl.render.chunk.compile.pipeline.BlockOcclusionCache;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.DefaultMaterials;
+import org.embeddedt.antimony.impl.model.light.data.LightDataAccess;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildBuffers;
+import org.embeddedt.antimony.impl.render.chunk.compile.buffers.ChunkModelVertexConsumer;
+import org.embeddedt.antimony.impl.render.chunk.compile.pipeline.BlockOcclusionCache;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.DefaultMaterials;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.invoke.MethodHandle;
@@ -30,7 +30,7 @@ import java.lang.invoke.MethodType;
  * Adaptation of Indigo's {@link BlockRenderContext} that delegates back to the Sodium renderer.
  */
 public class IndigoBlockRenderContext extends BlockRenderContext implements FRAPIRenderHandler {
-    private org.embeddedt.embeddium.api.render.chunk.BlockRenderContext currentContext;
+    private org.embeddedt.antimony.api.render.chunk.BlockRenderContext currentContext;
     private ChunkBuildBuffers currentBuffers;
     private final BlockOcclusionCache occlusionCache;
     private final LightDataAccess lightDataAccess;
@@ -91,7 +91,7 @@ public class IndigoBlockRenderContext extends BlockRenderContext implements FRAP
     protected VertexConsumer getVertexConsumer(RenderType layer) {
         var material = DefaultMaterials.forRenderLayer(layer);
         var consumer = currentBuffers.get(material).asVertexConsumer(material);
-        consumer.embeddium$setOffset(currentContext.origin());
+        consumer.antimony$setOffset(currentContext.origin());
         return consumer;
     }
 
@@ -116,7 +116,7 @@ public class IndigoBlockRenderContext extends BlockRenderContext implements FRAP
         }
     }
 
-    public void renderEmbeddium(org.embeddedt.embeddium.api.render.chunk.BlockRenderContext ctx,
+    public void renderAntimony(org.embeddedt.antimony.api.render.chunk.BlockRenderContext ctx,
                                 ChunkBuildBuffers buffers,
                                 PoseStack mStack,
                                 RandomSource random) {

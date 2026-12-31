@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.model.quad;
+package org.embeddedt.antimony.impl.model.quad;
 
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFlags;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFlags;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 

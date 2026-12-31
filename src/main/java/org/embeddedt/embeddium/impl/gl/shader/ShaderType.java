@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gl.shader;
+package org.embeddedt.antimony.impl.gl.shader;
 
 import org.lwjgl.opengl.GL20C;
 import org.lwjgl.opengl.GL32C;

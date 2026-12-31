@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile.buffers;
+package org.embeddedt.antimony.impl.render.chunk.compile.buffers;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import org.joml.Vector3fc;
@@ -9,5 +9,5 @@ public interface ChunkModelVertexConsumer extends VertexConsumer, AutoCloseable 
      */
     void close();
 
-    void embeddium$setOffset(Vector3fc offset);
+    void antimony$setOffset(Vector3fc offset);
 }

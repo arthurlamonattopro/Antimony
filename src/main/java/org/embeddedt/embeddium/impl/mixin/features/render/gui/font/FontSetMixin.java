@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.gui.font;
+package org.embeddedt.antimony.impl.mixin.features.render.gui.font;
 
 import net.minecraft.client.gui.font.CodepointMap;
 import net.minecraft.client.gui.font.FontSet;

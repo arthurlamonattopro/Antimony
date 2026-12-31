@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.world.biome;
+package org.embeddedt.antimony.impl.world.biome;
 
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
-import org.embeddedt.embeddium.impl.util.color.BoxBlur;
-import org.embeddedt.embeddium.impl.util.color.BoxBlur.ColorBuffer;
-import org.embeddedt.embeddium.impl.world.cloned.ChunkRenderContext;
+import org.embeddedt.antimony.impl.util.color.BoxBlur;
+import org.embeddedt.antimony.impl.util.color.BoxBlur.ColorBuffer;
+import org.embeddedt.antimony.impl.world.cloned.ChunkRenderContext;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ColorResolver;

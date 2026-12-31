@@ -1,15 +1,15 @@
-package org.embeddedt.embeddium.impl.gui.options;
+package org.embeddedt.antimony.impl.gui.options;
 
 import com.mojang.blaze3d.platform.Monitor;
 import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.ModList;
-import org.embeddedt.embeddium.api.options.control.ControlValueFormatter;
-import org.embeddedt.embeddium.api.options.control.SliderControl;
-import org.embeddedt.embeddium.api.options.storage.MinecraftOptionsStorage;
-import org.embeddedt.embeddium.api.options.structure.OptionImpl;
-import org.embeddedt.embeddium.api.options.structure.StandardOptions;
+import org.embeddedt.antimony.api.options.control.ControlValueFormatter;
+import org.embeddedt.antimony.api.options.control.SliderControl;
+import org.embeddedt.antimony.api.options.storage.MinecraftOptionsStorage;
+import org.embeddedt.antimony.api.options.structure.OptionImpl;
+import org.embeddedt.antimony.api.options.structure.StandardOptions;
 
 import java.util.Optional;
 
@@ -18,7 +18,7 @@ import java.util.Optional;
  */
 public class FullscreenResolutionHelper {
     public static boolean isFullscreenResAlreadyAdded() {
-        return ModList.get().isLoaded("embeddium_extra") || ModList.get().isLoaded("rubidium_extra");
+        return ModList.get().isLoaded("antimony_extra") || ModList.get().isLoaded("rubidium_extra");
     }
 
     public static OptionImpl<?, ?> createFullScreenResolutionOption() {
@@ -42,7 +42,7 @@ public class FullscreenResolutionHelper {
         return OptionImpl.createBuilder(int.class, MinecraftOptionsStorage.INSTANCE)
                 .setId(StandardOptions.Option.FULLSCREEN_RESOLUTION)
                 .setName(Component.translatable("options.fullscreen.resolution"))
-                .setTooltip(Component.translatable("embeddium.options.fullscreen.resolution.tooltip"))
+                .setTooltip(Component.translatable("antimony.options.fullscreen.resolution.tooltip"))
                 .setControl(option -> new SliderControl(option, -1, maxMode, 1, formatter))
                 .setBinding((opts, value) -> {
                     if (monitor != null) {

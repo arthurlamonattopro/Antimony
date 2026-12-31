@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.options.control;
+package org.embeddedt.antimony.api.options.control;
 
 import net.minecraft.network.chat.Component;
 

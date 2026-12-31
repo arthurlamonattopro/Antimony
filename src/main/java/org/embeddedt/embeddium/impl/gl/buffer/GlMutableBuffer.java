@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gl.buffer;
+package org.embeddedt.antimony.impl.gl.buffer;
 
 /**
  * A mutable buffer type which is supported with OpenGL 1.5+. The buffer's storage can be reallocated at any time

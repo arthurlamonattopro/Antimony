@@ -1,11 +1,11 @@
-package org.embeddedt.embeddium.api.options.structure;
+package org.embeddedt.antimony.api.options.structure;
 
-import org.embeddedt.embeddium.api.options.binding.GenericBinding;
-import org.embeddedt.embeddium.api.options.control.Control;
+import org.embeddedt.antimony.api.options.binding.GenericBinding;
+import org.embeddedt.antimony.api.options.control.Control;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.apache.commons.lang3.Validate;
-import org.embeddedt.embeddium.api.options.OptionIdentifier;
+import org.embeddedt.antimony.api.options.OptionIdentifier;
 
 import java.util.Collection;
 import java.util.Collections;

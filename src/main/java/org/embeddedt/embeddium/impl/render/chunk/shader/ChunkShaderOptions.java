@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.render.chunk.shader;
+package org.embeddedt.antimony.impl.render.chunk.shader;
 
-import org.embeddedt.embeddium.impl.gl.shader.ShaderConstants;
-import org.embeddedt.embeddium.impl.render.ShaderModBridge;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkMeshFormats;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexType;
+import org.embeddedt.antimony.impl.gl.shader.ShaderConstants;
+import org.embeddedt.antimony.impl.render.ShaderModBridge;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkMeshFormats;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexType;
 
 public record ChunkShaderOptions(ChunkFogMode fog, TerrainRenderPass pass, ChunkVertexType vertexType) {
     public ShaderConstants constants() {
@@ -15,7 +15,7 @@ public record ChunkShaderOptions(ChunkFogMode fog, TerrainRenderPass pass, Chunk
             constants.add("USE_FRAGMENT_DISCARD");
         }
 
-        // Embeddium: indicate whether compact vertex format is disabled to shaders
+        // Antimony: indicate whether compact vertex format is disabled to shaders
         if(this.vertexType != ChunkMeshFormats.VANILLA_LIKE) {
             constants.add("USE_VERTEX_COMPRESSION");
         }

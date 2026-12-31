@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.model.quad.properties;
+package org.embeddedt.antimony.impl.model.quad.properties;
 
 import net.minecraft.core.Direction;
 

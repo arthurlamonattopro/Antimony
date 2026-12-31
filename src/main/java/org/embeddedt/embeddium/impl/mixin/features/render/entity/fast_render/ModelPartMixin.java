@@ -1,13 +1,13 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.entity.fast_render;
+package org.embeddedt.antimony.impl.mixin.features.render.entity.fast_render;
 
-import org.embeddedt.embeddium.impl.model.ModelCuboidAccessor;
-import org.embeddedt.embeddium.impl.render.immediate.model.EntityRenderer;
-import org.embeddedt.embeddium.impl.render.immediate.model.ModelCuboid;
-import org.embeddedt.embeddium.impl.render.immediate.model.ModelPartData;
-import org.embeddedt.embeddium.impl.render.matrix_stack.CachingPoseStack;
-import org.embeddedt.embeddium.api.math.MatrixHelper;
-import org.embeddedt.embeddium.api.util.ColorARGB;
-import org.embeddedt.embeddium.api.vertex.buffer.VertexBufferWriter;
+import org.embeddedt.antimony.impl.model.ModelCuboidAccessor;
+import org.embeddedt.antimony.impl.render.immediate.model.EntityRenderer;
+import org.embeddedt.antimony.impl.render.immediate.model.ModelCuboid;
+import org.embeddedt.antimony.impl.render.immediate.model.ModelPartData;
+import org.embeddedt.antimony.impl.render.matrix_stack.CachingPoseStack;
+import org.embeddedt.antimony.api.math.MatrixHelper;
+import org.embeddedt.antimony.api.util.ColorARGB;
+import org.embeddedt.antimony.api.vertex.buffer.VertexBufferWriter;
 import net.minecraft.client.model.geom.ModelPart;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -75,14 +75,14 @@ public class ModelPartMixin implements ModelPartData {
 
     @Redirect(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V"))
     private void enableCachingBeforePush(PoseStack stack) {
-        ((CachingPoseStack)stack).embeddium$setCachingEnabled(true);
+        ((CachingPoseStack)stack).antimony$setCachingEnabled(true);
         stack.pushPose();
     }
 
     @Redirect(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;popPose()V"))
     private void disableCachingAfterPop(PoseStack stack) {
         stack.popPose();
-        ((CachingPoseStack)stack).embeddium$setCachingEnabled(false);
+        ((CachingPoseStack)stack).antimony$setCachingEnabled(false);
     }
 
     /**
@@ -108,7 +108,7 @@ public class ModelPartMixin implements ModelPartData {
         //noinspection ForLoopReplaceableByForEach
         for(int i = 0; i < cubes.size(); i++) {
             var cube = cubes.get(i);
-            var simpleCuboid = ((ModelCuboidAccessor)cube).embeddium$getSimpleCuboid();
+            var simpleCuboid = ((ModelCuboidAccessor)cube).antimony$getSimpleCuboid();
             if(simpleCuboid != null) {
                 EntityRenderer.renderCuboidFast(matrixPose, writer, simpleCuboid, light, overlay, swappedColor);
             } else {

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gl.shader.uniform;
+package org.embeddedt.antimony.impl.gl.shader.uniform;
 
 import org.lwjgl.opengl.GL30C;
 

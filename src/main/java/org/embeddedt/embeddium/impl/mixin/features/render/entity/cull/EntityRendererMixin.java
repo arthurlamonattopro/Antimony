@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.entity.cull;
+package org.embeddedt.antimony.impl.mixin.features.render.entity.cull;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.world.entity.Leashable;
-import org.embeddedt.embeddium.impl.render.EmbeddiumWorldRenderer;
+import org.embeddedt.antimony.impl.render.AntimonyWorldRenderer;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.world.entity.Entity;
@@ -29,7 +29,7 @@ public abstract class EntityRendererMixin<T extends Entity> {
 
         // Check if the entity is in a visible chunk section
 
-        var renderer = EmbeddiumWorldRenderer.instanceNullable();
+        var renderer = AntimonyWorldRenderer.instanceNullable();
 
         return renderer == null || renderer.isEntityVisible(entity, (EntityRenderer)(Object)this);
     }
@@ -42,7 +42,7 @@ public abstract class EntityRendererMixin<T extends Entity> {
 
         // Check if the entity is in a visible chunk section
 
-        var renderer = EmbeddiumWorldRenderer.instanceNullable();
+        var renderer = AntimonyWorldRenderer.instanceNullable();
         //noinspection DataFlowIssue - Vanilla has already checked getLeashHolder is non-null.
         var leashHolderRenderer = this.entityRenderDispatcher.getRenderer(leashable.getLeashHolder());
 

@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl.mixin.core.world.map;
+package org.embeddedt.antimony.impl.mixin.core.world.map;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.apache.commons.lang3.Validate;
-import org.embeddedt.embeddium.impl.render.chunk.map.ChunkStatus;
-import org.embeddedt.embeddium.impl.render.chunk.map.ChunkTracker;
-import org.embeddedt.embeddium.impl.render.chunk.map.ChunkTrackerHolder;
+import org.embeddedt.antimony.impl.render.chunk.map.ChunkStatus;
+import org.embeddedt.antimony.impl.render.chunk.map.ChunkTracker;
+import org.embeddedt.antimony.impl.render.chunk.map.ChunkTrackerHolder;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;

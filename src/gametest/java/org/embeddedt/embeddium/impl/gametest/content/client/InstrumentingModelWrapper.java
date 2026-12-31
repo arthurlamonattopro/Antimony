@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gametest.content.client;
+package org.embeddedt.antimony.impl.gametest.content.client;
 
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;

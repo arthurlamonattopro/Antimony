@@ -1,15 +1,15 @@
-package org.embeddedt.embeddium.impl.render.chunk;
+package org.embeddedt.antimony.impl.render.chunk;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.gl.attribute.GlVertexFormat;
-import org.embeddedt.embeddium.impl.gl.device.CommandList;
-import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
-import org.embeddedt.embeddium.impl.gl.shader.*;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.render.chunk.shader.*;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkMeshAttribute;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexType;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.gl.attribute.GlVertexFormat;
+import org.embeddedt.antimony.impl.gl.device.CommandList;
+import org.embeddedt.antimony.impl.gl.device.RenderDevice;
+import org.embeddedt.antimony.impl.gl.shader.*;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.render.chunk.shader.*;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkMeshAttribute;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexType;
 import net.minecraft.resources.ResourceLocation;
 import java.util.Map;
 
@@ -43,13 +43,13 @@ public abstract class ShaderChunkRenderer implements ChunkRenderer {
         ShaderConstants constants = options.constants();
 
         GlShader vertShader = ShaderLoader.loadShader(ShaderType.VERTEX,
-                ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, path + ".vsh"), constants);
+                ResourceLocation.fromNamespaceAndPath(Antimony.MODID, path + ".vsh"), constants);
         
         GlShader fragShader = ShaderLoader.loadShader(ShaderType.FRAGMENT,
-                ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, path + ".fsh"), constants);
+                ResourceLocation.fromNamespaceAndPath(Antimony.MODID, path + ".fsh"), constants);
 
         try {
-            return GlProgram.builder(ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "chunk_shader"))
+            return GlProgram.builder(ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "chunk_shader"))
                     .attachShader(vertShader)
                     .attachShader(fragShader)
                     .bindAttribute("a_PosId", ChunkShaderBindingPoints.ATTRIBUTE_POSITION_ID)

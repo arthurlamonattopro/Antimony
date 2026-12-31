@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.mixin.core.model.colors;
+package org.embeddedt.antimony.impl.mixin.core.model.colors;
 
 import it.unimi.dsi.fastutil.objects.*;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.model.color.interop.BlockColorsExtended;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.model.color.interop.BlockColorsExtended;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,7 +33,7 @@ public class BlockColorsMixin implements BlockColorsExtended {
                     // it means a mod is using custom logic and we need to disable per-vertex coloring
                     if (this.blocksToColor.put(block, provider) != null) {
                         this.overridenBlocks.add(block);
-                        Embeddium.logger().info("Block {} had its color provider replaced and will not use per-vertex coloring", BuiltInRegistries.BLOCK.getKey(block));
+                        Antimony.logger().info("Block {} had its color provider replaced and will not use per-vertex coloring", BuiltInRegistries.BLOCK.getKey(block));
                     }
                 }
             }

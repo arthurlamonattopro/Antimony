@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.compat.ccl;
+package org.embeddedt.antimony.compat.ccl;
 
 import codechicken.lib.render.block.BlockRenderingRegistry;
 import codechicken.lib.render.block.ICCBlockRenderer;
@@ -9,7 +9,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import org.embeddedt.embeddium.api.BlockRendererRegistry;
+import org.embeddedt.antimony.api.BlockRendererRegistry;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class CCLCompat {
-    private static final Logger LOGGER = LoggerFactory.getLogger("Embeddium-CCL");
+    private static final Logger LOGGER = LoggerFactory.getLogger("Antimony-CCL");
 	private static Map<Holder<Block>, ICCBlockRenderer> customBlockRenderers;
     private static Map<Holder<Fluid>, ICCBlockRenderer> customFluidRenderers;
     private static List<ICCBlockRenderer> customGlobalRenderers;
@@ -30,7 +30,7 @@ public class CCLCompat {
     private static final ThreadLocal<PoseStack> STACK_THREAD_LOCAL = ThreadLocal.withInitial(PoseStack::new);
 
     /**
-     * Wrap a CodeChickenLib renderer in Embeddium's API.
+     * Wrap a CodeChickenLib renderer in Antimony's API.
      */
     private static BlockRendererRegistry.Renderer createBridge(ICCBlockRenderer r) {
         return ccRendererToSodium.computeIfAbsent(r, ccRenderer -> (ctx, random, consumer) -> {

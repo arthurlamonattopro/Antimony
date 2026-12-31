@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gl.array;
+package org.embeddedt.antimony.impl.gl.array;
 
-import org.embeddedt.embeddium.impl.gl.GlObject;
+import org.embeddedt.antimony.impl.gl.GlObject;
 import org.lwjgl.opengl.GL30C;
 
 /**

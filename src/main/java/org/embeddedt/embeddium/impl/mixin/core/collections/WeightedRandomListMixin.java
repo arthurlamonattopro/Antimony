@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.mixin.core.collections;
+package org.embeddedt.antimony.impl.mixin.core.collections;
 
 import com.google.common.collect.ImmutableList;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedEntry;
 import net.minecraft.util.random.WeightedRandomList;
-import org.embeddedt.embeddium.impl.util.collections.WeightedRandomListExtended;
+import org.embeddedt.antimony.impl.util.collections.WeightedRandomListExtended;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,7 +25,7 @@ public class WeightedRandomListMixin<E extends WeightedEntry> implements Weighte
 
     @Override
     @Nullable
-    public E embeddium$getRandomItem(RandomSource random) {
+    public E antimony$getRandomItem(RandomSource random) {
         return getAt(this.items, random.nextInt(this.totalWeight));
     }
 

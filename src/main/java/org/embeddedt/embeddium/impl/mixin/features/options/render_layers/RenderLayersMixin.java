@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.mixin.features.options.render_layers;
+package org.embeddedt.antimony.impl.mixin.features.options.render_layers;
 
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import net.minecraft.client.GraphicsStatus;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,6 +24,6 @@ public class RenderLayersMixin {
 
     @Inject(method = "setFancy", at = @At("RETURN"))
     private static void onSetFancyGraphicsOrBetter(boolean fancyGraphicsOrBetter, CallbackInfo ci) {
-        leavesFancy = Embeddium.options().quality.leavesQuality.isFancy(fancyGraphicsOrBetter ? GraphicsStatus.FANCY : GraphicsStatus.FAST);
+        leavesFancy = Antimony.options().quality.leavesQuality.isFancy(fancyGraphicsOrBetter ? GraphicsStatus.FANCY : GraphicsStatus.FAST);
     }
 }

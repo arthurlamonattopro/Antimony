@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl.gl.device;
+package org.embeddedt.antimony.impl.gl.device;
 
-import org.embeddedt.embeddium.impl.gl.array.GlVertexArray;
-import org.embeddedt.embeddium.impl.gl.buffer.*;
-import org.embeddedt.embeddium.impl.gl.sync.GlFence;
-import org.embeddedt.embeddium.impl.gl.tessellation.GlPrimitiveType;
-import org.embeddedt.embeddium.impl.gl.tessellation.GlTessellation;
-import org.embeddedt.embeddium.impl.gl.tessellation.TessellationBinding;
-import org.embeddedt.embeddium.impl.gl.util.EnumBitField;
+import org.embeddedt.antimony.impl.gl.array.GlVertexArray;
+import org.embeddedt.antimony.impl.gl.buffer.*;
+import org.embeddedt.antimony.impl.gl.sync.GlFence;
+import org.embeddedt.antimony.impl.gl.tessellation.GlPrimitiveType;
+import org.embeddedt.antimony.impl.gl.tessellation.GlTessellation;
+import org.embeddedt.antimony.impl.gl.tessellation.TessellationBinding;
+import org.embeddedt.antimony.impl.gl.util.EnumBitField;
 
 import java.nio.ByteBuffer;
 

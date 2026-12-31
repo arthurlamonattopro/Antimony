@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.util.collections;
+package org.embeddedt.antimony.impl.util.collections;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.compatibility.environment.probe;
+package org.embeddedt.antimony.impl.compatibility.environment.probe;
 
-import org.embeddedt.embeddium.impl.compatibility.environment.OSInfo;
+import org.embeddedt.antimony.impl.compatibility.environment.OSInfo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import oshi.SystemInfo;
@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import static org.embeddedt.embeddium.impl.Embeddium.MODNAME;
+import static org.embeddedt.antimony.impl.Antimony.MODNAME;
 
 public class GraphicsAdapterProbe {
     private static final Logger LOGGER = LoggerFactory.getLogger(MODNAME + "-GraphicsAdapterProbe");

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk;
+package org.embeddedt.antimony.impl.render.chunk;
 
 /**
  * Represents the type of chunk update task.

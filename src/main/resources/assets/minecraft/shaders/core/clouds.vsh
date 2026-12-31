@@ -1,5 +1,5 @@
 #version 150
-#moj_import <embeddium:fog.glsl>
+#moj_import <antimony:fog.glsl>
 
 in vec3 Position;
 in vec4 Color;

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin;
+package org.embeddedt.antimony.impl.mixin;
 
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.fml.loading.LoadingModList;
@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.regex.Pattern;
 
-import static org.embeddedt.embeddium.impl.Embeddium.MODNAME;
+import static org.embeddedt.antimony.impl.Antimony.MODNAME;
 
 /**
  * <a href="https://github.com/CaffeineMC/sodium-fabric/wiki/Configuration-File">Documentation of these options...</a>
@@ -21,7 +21,7 @@ import static org.embeddedt.embeddium.impl.Embeddium.MODNAME;
 public class MixinConfig {
     private static final Logger LOGGER = LogManager.getLogger(MODNAME + "Config");
 
-    private static final String JSON_KEY_SODIUM_OPTIONS = "embeddium:options";
+    private static final String JSON_KEY_SODIUM_OPTIONS = "antimony:options";
 
     private final Map<String, MixinOption> options = new HashMap<>();
 

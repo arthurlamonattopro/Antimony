@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.gradle.fabric.remapper;
+package org.embeddedt.antimony.gradle.fabric.remapper;
 
 import java.io.*;
 import java.net.URL;

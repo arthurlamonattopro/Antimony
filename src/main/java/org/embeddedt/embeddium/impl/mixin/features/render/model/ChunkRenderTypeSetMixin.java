@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.model;
+package org.embeddedt.antimony.impl.mixin.features.render.model;
 
 import com.google.common.collect.ImmutableList;
 import net.minecraft.Util;
@@ -26,7 +26,7 @@ public class ChunkRenderTypeSetMixin {
     @Shadow
     @Final
     private static RenderType[] CHUNK_RENDER_TYPES;
-    private ImmutableList<RenderType> embeddium$containedTypes;
+    private ImmutableList<RenderType> antimony$containedTypes;
     private int mask;
 
     private static final int POSSIBLE_RENDER_TYPE_COMBINATIONS = (1 << CHUNK_RENDER_TYPES.length);
@@ -38,13 +38,13 @@ public class ChunkRenderTypeSetMixin {
         }
         array[0] = ChunkRenderTypeSet.none();
         for (int i = 1; i < (array.length - 1); i++) {
-            array[i] = embeddium$construct(BitSet.valueOf(new long[] { i }));
+            array[i] = antimony$construct(BitSet.valueOf(new long[] { i }));
         }
         array[MASK_ALL] = ChunkRenderTypeSet.all();
     });
 
     @Invoker("<init>")
-    static ChunkRenderTypeSet embeddium$construct(BitSet bitSet) {
+    static ChunkRenderTypeSet antimony$construct(BitSet bitSet) {
         throw new AssertionError();
     }
 
@@ -58,7 +58,7 @@ public class ChunkRenderTypeSetMixin {
             mask &= ~(1 << nextId);
             builder.add(CHUNK_RENDER_TYPES[nextId]);
         }
-        this.embeddium$containedTypes = builder.build();
+        this.antimony$containedTypes = builder.build();
     }
 
     /**
@@ -67,7 +67,7 @@ public class ChunkRenderTypeSetMixin {
      */
     @Overwrite
     public Iterator<RenderType> iterator() {
-        return this.embeddium$containedTypes.iterator();
+        return this.antimony$containedTypes.iterator();
     }
 
     /**
@@ -95,7 +95,7 @@ public class ChunkRenderTypeSetMixin {
      */
     @Overwrite
     public List<RenderType> asList() {
-        return this.embeddium$containedTypes;
+        return this.antimony$containedTypes;
     }
 
     /**

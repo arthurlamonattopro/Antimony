@@ -1,11 +1,11 @@
-package org.embeddedt.embeddium.impl.model.light.smooth;
+package org.embeddedt.antimony.impl.model.light.smooth;
 
-import org.embeddedt.embeddium.impl.model.light.data.LightDataAccess;
+import org.embeddedt.antimony.impl.model.light.data.LightDataAccess;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
-import static org.embeddedt.embeddium.impl.model.light.data.ArrayLightDataCache.*;
+import static org.embeddedt.antimony.impl.model.light.data.ArrayLightDataCache.*;
 
 class AoFaceData {
     public final int[] lm = new int[4];

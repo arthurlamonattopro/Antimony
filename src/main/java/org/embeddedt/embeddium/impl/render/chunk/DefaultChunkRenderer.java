@@ -1,30 +1,30 @@
-package org.embeddedt.embeddium.impl.render.chunk;
+package org.embeddedt.antimony.impl.render.chunk;
 
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.gl.attribute.GlVertexAttributeBinding;
-import org.embeddedt.embeddium.impl.gl.attribute.GlVertexFormat;
-import org.embeddedt.embeddium.impl.gl.device.CommandList;
-import org.embeddedt.embeddium.impl.gl.device.DrawCommandList;
-import org.embeddedt.embeddium.impl.gl.device.MultiDrawBatch;
-import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
-import org.embeddedt.embeddium.impl.gl.tessellation.GlIndexType;
-import org.embeddedt.embeddium.impl.gl.tessellation.GlPrimitiveType;
-import org.embeddedt.embeddium.impl.gl.tessellation.GlTessellation;
-import org.embeddedt.embeddium.impl.gl.tessellation.TessellationBinding;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFacing;
-import org.embeddedt.embeddium.impl.render.chunk.data.SectionRenderDataStorage;
-import org.embeddedt.embeddium.impl.render.chunk.data.SectionRenderDataUnsafe;
-import org.embeddedt.embeddium.impl.render.chunk.lists.ChunkRenderListIterable;
-import org.embeddedt.embeddium.impl.render.chunk.lists.ChunkRenderList;
-import org.embeddedt.embeddium.impl.render.chunk.region.RenderRegion;
-import org.embeddedt.embeddium.impl.render.chunk.shader.ChunkShaderBindingPoints;
-import org.embeddedt.embeddium.impl.render.chunk.shader.ChunkShaderInterface;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkMeshAttribute;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkMeshFormats;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexType;
-import org.embeddedt.embeddium.impl.render.viewport.CameraTransform;
-import org.embeddedt.embeddium.impl.util.BitwiseMath;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.gl.attribute.GlVertexAttributeBinding;
+import org.embeddedt.antimony.impl.gl.attribute.GlVertexFormat;
+import org.embeddedt.antimony.impl.gl.device.CommandList;
+import org.embeddedt.antimony.impl.gl.device.DrawCommandList;
+import org.embeddedt.antimony.impl.gl.device.MultiDrawBatch;
+import org.embeddedt.antimony.impl.gl.device.RenderDevice;
+import org.embeddedt.antimony.impl.gl.tessellation.GlIndexType;
+import org.embeddedt.antimony.impl.gl.tessellation.GlPrimitiveType;
+import org.embeddedt.antimony.impl.gl.tessellation.GlTessellation;
+import org.embeddedt.antimony.impl.gl.tessellation.TessellationBinding;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFacing;
+import org.embeddedt.antimony.impl.render.chunk.data.SectionRenderDataStorage;
+import org.embeddedt.antimony.impl.render.chunk.data.SectionRenderDataUnsafe;
+import org.embeddedt.antimony.impl.render.chunk.lists.ChunkRenderListIterable;
+import org.embeddedt.antimony.impl.render.chunk.lists.ChunkRenderList;
+import org.embeddedt.antimony.impl.render.chunk.region.RenderRegion;
+import org.embeddedt.antimony.impl.render.chunk.shader.ChunkShaderBindingPoints;
+import org.embeddedt.antimony.impl.render.chunk.shader.ChunkShaderInterface;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkMeshAttribute;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkMeshFormats;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexType;
+import org.embeddedt.antimony.impl.render.viewport.CameraTransform;
+import org.embeddedt.antimony.impl.util.BitwiseMath;
 import org.lwjgl.system.MemoryUtil;
 import java.util.Iterator;
 
@@ -54,7 +54,7 @@ public class DefaultChunkRenderer extends ShaderChunkRenderer {
                        CameraTransform camera) {
         super.begin(renderPass);
 
-        boolean useBlockFaceCulling = Embeddium.options().performance.useBlockFaceCulling;
+        boolean useBlockFaceCulling = Antimony.options().performance.useBlockFaceCulling;
 
         ChunkShaderInterface shader = this.activeProgram.getInterface();
         shader.setProjectionMatrix(matrices.projection());

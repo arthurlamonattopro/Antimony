@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.compatibility.environment;
+package org.embeddedt.antimony.impl.compatibility.environment;
 
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.opengl.GL11C;

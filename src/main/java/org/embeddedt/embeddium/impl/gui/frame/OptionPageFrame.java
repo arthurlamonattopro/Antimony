@@ -1,14 +1,14 @@
-package org.embeddedt.embeddium.impl.gui.frame;
+package org.embeddedt.antimony.impl.gui.frame;
 
 import com.google.common.base.Predicates;
-import org.embeddedt.embeddium.api.options.OptionIdentifier;
-import org.embeddedt.embeddium.api.options.structure.Option;
-import org.embeddedt.embeddium.api.options.structure.OptionGroup;
-import org.embeddedt.embeddium.api.options.structure.OptionImpact;
-import org.embeddedt.embeddium.api.options.structure.OptionPage;
-import org.embeddedt.embeddium.api.options.control.Control;
-import org.embeddedt.embeddium.api.options.control.ControlElement;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.api.options.OptionIdentifier;
+import org.embeddedt.antimony.api.options.structure.Option;
+import org.embeddedt.antimony.api.options.structure.OptionGroup;
+import org.embeddedt.antimony.api.options.structure.OptionImpact;
+import org.embeddedt.antimony.api.options.structure.OptionPage;
+import org.embeddedt.antimony.api.options.control.Control;
+import org.embeddedt.antimony.api.options.control.ControlElement;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
@@ -18,8 +18,8 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import org.apache.commons.lang3.Validate;
-import org.embeddedt.embeddium.impl.gui.theme.DefaultColors;
-import org.embeddedt.embeddium.impl.util.PlatformUtil;
+import org.embeddedt.antimony.impl.gui.theme.DefaultColors;
+import org.embeddedt.antimony.impl.util.PlatformUtil;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -129,7 +129,7 @@ public class OptionPageFrame extends AbstractFrame {
             return null;
         } else {
             return switch(mod) {
-                case "minecraft" -> "embeddium";
+                case "minecraft" -> "antimony";
                 default -> mod;
             };
         }
@@ -161,7 +161,7 @@ public class OptionPageFrame extends AbstractFrame {
         var id = option.getId();
 
         if (OptionIdentifier.isPresent(page.getId()) && OptionIdentifier.isPresent(id) && !Objects.equals(normalizeModForTooltip(page.getId().getModId()), normalizeModForTooltip(id.getModId()))) {
-            tooltip.add(Language.getInstance().getVisualOrder(Component.translatable("embeddium.options.added_by_mod_string", Component.literal(PlatformUtil.getModName(id.getModId())).withStyle(ChatFormatting.WHITE)).withStyle(ChatFormatting.GRAY)));
+            tooltip.add(Language.getInstance().getVisualOrder(Component.translatable("antimony.options.added_by_mod_string", Component.literal(PlatformUtil.getModName(id.getModId())).withStyle(ChatFormatting.WHITE)).withStyle(ChatFormatting.GRAY)));
         }
 
         int boxHeight = (tooltip.size() * 12) + boxPadding;

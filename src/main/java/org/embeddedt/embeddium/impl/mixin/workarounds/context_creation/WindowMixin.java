@@ -1,14 +1,14 @@
-package org.embeddedt.embeddium.impl.mixin.workarounds.context_creation;
+package org.embeddedt.antimony.impl.mixin.workarounds.context_creation;
 
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.compatibility.checks.ModuleScanner;
-import org.embeddedt.embeddium.impl.compatibility.checks.LateDriverScanner;
-import org.embeddedt.embeddium.impl.compatibility.workarounds.Workarounds;
-import org.embeddedt.embeddium.impl.compatibility.workarounds.nvidia.NvidiaWorkarounds;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.compatibility.checks.ModuleScanner;
+import org.embeddedt.antimony.impl.compatibility.checks.LateDriverScanner;
+import org.embeddedt.antimony.impl.compatibility.workarounds.Workarounds;
+import org.embeddedt.antimony.impl.compatibility.workarounds.nvidia.NvidiaWorkarounds;
 import net.minecraft.Util;
 import net.neoforged.fml.loading.FMLConfig;
 import net.neoforged.fml.loading.ImmediateWindowHandler;
-import org.embeddedt.embeddium.impl.bootstrap.EmbeddiumEarlyWindowHacks;
+import org.embeddedt.antimony.impl.bootstrap.AntimonyEarlyWindowHacks;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GLCapabilities;
@@ -53,15 +53,15 @@ public class WindowMixin {
          * @author Asek3
          * Was taken from mixin.core due to impossibility of injecting into constructors on Forge
          */
-        if (Embeddium.options().performance.useNoErrorGLContext &&
+        if (Antimony.options().performance.useNoErrorGLContext &&
                 !Workarounds.isWorkaroundEnabled(Workarounds.Reference.NO_ERROR_CONTEXT_UNSUPPORTED)) {
             GLFW.glfwWindowHint(GLFW.GLFW_CONTEXT_NO_ERROR, GLFW.GLFW_TRUE);
         }
 
         // If the user has opted to delegate creation of the early window to us (needed for the above calls to have an
         // effect) create it now.
-        if (FMLConfig.getBoolConfigValue(FMLConfig.ConfigValue.EARLY_WINDOW_CONTROL) && Objects.equals(FMLConfig.getConfigValue(FMLConfig.ConfigValue.EARLY_WINDOW_PROVIDER), "embeddium")) {
-            EmbeddiumEarlyWindowHacks.createEarlyLaunchWindow(width, height);
+        if (FMLConfig.getBoolConfigValue(FMLConfig.ConfigValue.EARLY_WINDOW_CONTROL) && Objects.equals(FMLConfig.getConfigValue(FMLConfig.ConfigValue.EARLY_WINDOW_PROVIDER), "antimony")) {
+            AntimonyEarlyWindowHacks.createEarlyLaunchWindow(width, height);
         }
 
         try {

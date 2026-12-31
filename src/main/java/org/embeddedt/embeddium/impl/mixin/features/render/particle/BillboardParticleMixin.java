@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.particle;
+package org.embeddedt.antimony.impl.mixin.features.render.particle;
 
-import org.embeddedt.embeddium.api.vertex.format.common.ParticleVertex;
-import org.embeddedt.embeddium.api.vertex.buffer.VertexBufferWriter;
+import org.embeddedt.antimony.api.vertex.format.common.ParticleVertex;
+import org.embeddedt.antimony.api.vertex.buffer.VertexBufferWriter;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import org.embeddedt.embeddium.api.util.ColorABGR;
+import org.embeddedt.antimony.api.util.ColorABGR;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SingleQuadParticle;
@@ -32,7 +32,7 @@ public abstract class BillboardParticleMixin extends Particle {
     @Shadow
     protected abstract float getV1();
 
-    private final Quaternionf embeddium$rotation = new Quaternionf();
+    private final Quaternionf antimony$rotation = new Quaternionf();
 
     protected BillboardParticleMixin(ClientLevel world, double x, double y, double z) {
         super(world, x, y, z);
@@ -44,7 +44,7 @@ public abstract class BillboardParticleMixin extends Particle {
      */
     @Redirect(method = "render", at = @At(value = "NEW", target = "()Lorg/joml/Quaternionf;"))
     private Quaternionf useCachedQuaternion() {
-        return embeddium$rotation;
+        return antimony$rotation;
     }
 
     @Inject(method = "renderRotatedQuad(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lorg/joml/Quaternionf;FFFF)V", at = @At("HEAD"), cancellable = true)

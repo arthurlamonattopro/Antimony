@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin;
+package org.embeddedt.antimony.impl.mixin;
 
 import java.util.Collection;
 import java.util.Collections;

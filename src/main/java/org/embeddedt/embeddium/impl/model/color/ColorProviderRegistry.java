@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.model.color;
+package org.embeddedt.antimony.impl.model.color;
 
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceMap;
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ReferenceSet;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
-import org.embeddedt.embeddium.impl.model.color.interop.BlockColorsExtended;
+import org.embeddedt.antimony.impl.model.color.interop.BlockColorsExtended;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.world.level.block.Block;

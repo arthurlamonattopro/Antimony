@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.gl.functions;
+package org.embeddedt.antimony.impl.gl.functions;
 
-import org.embeddedt.embeddium.impl.gl.buffer.GlBufferStorageFlags;
-import org.embeddedt.embeddium.impl.gl.buffer.GlBufferTarget;
-import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
-import org.embeddedt.embeddium.impl.gl.util.EnumBitField;
+import org.embeddedt.antimony.impl.gl.buffer.GlBufferStorageFlags;
+import org.embeddedt.antimony.impl.gl.buffer.GlBufferTarget;
+import org.embeddedt.antimony.impl.gl.device.RenderDevice;
+import org.embeddedt.antimony.impl.gl.util.EnumBitField;
 import org.lwjgl.opengl.ARBBufferStorage;
 import org.lwjgl.opengl.GL44C;
 import org.lwjgl.opengl.GLCapabilities;

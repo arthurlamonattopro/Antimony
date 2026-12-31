@@ -1,31 +1,31 @@
-package org.embeddedt.embeddium.impl.gui.options.storage;
+package org.embeddedt.antimony.impl.gui.options.storage;
 
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.api.options.structure.OptionStorage;
-import org.embeddedt.embeddium.impl.gui.EmbeddiumOptions;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.api.options.structure.OptionStorage;
+import org.embeddedt.antimony.impl.gui.AntimonyOptions;
 
 import java.io.IOException;
 
-public class EmbeddiumOptionsStorage implements OptionStorage<EmbeddiumOptions> {
-    private final EmbeddiumOptions options;
+public class AntimonyOptionsStorage implements OptionStorage<AntimonyOptions> {
+    private final AntimonyOptions options;
 
-    public EmbeddiumOptionsStorage() {
-        this.options = Embeddium.options();
+    public AntimonyOptionsStorage() {
+        this.options = Antimony.options();
     }
 
     @Override
-    public EmbeddiumOptions getData() {
+    public AntimonyOptions getData() {
         return this.options;
     }
 
     @Override
     public void save() {
         try {
-            EmbeddiumOptions.writeToDisk(this.options);
+            AntimonyOptions.writeToDisk(this.options);
         } catch (IOException e) {
             throw new RuntimeException("Couldn't save configuration changes", e);
         }
 
-        Embeddium.logger().info("Flushed changes to Embeddium configuration");
+        Antimony.logger().info("Flushed changes to Antimony configuration");
     }
 }

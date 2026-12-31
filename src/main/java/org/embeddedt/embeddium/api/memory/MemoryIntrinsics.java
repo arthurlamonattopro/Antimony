@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.memory;
+package org.embeddedt.antimony.api.memory;
 
 import sun.misc.Unsafe;
 

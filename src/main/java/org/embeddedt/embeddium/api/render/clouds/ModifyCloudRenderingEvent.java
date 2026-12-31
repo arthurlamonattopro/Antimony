@@ -1,16 +1,16 @@
-package org.embeddedt.embeddium.api.render.clouds;
+package org.embeddedt.antimony.api.render.clouds;
 
 import net.minecraft.client.Options;
-import org.embeddedt.embeddium.api.eventbus.EmbeddiumEvent;
-import org.embeddedt.embeddium.api.eventbus.EventHandlerRegistrar;
+import org.embeddedt.antimony.api.eventbus.AntimonyEvent;
+import org.embeddedt.antimony.api.eventbus.EventHandlerRegistrar;
 import org.jetbrains.annotations.ApiStatus;
 
 /**
- * Fired to allow some control over the portions of the optimized cloud renderer Embeddium uses that do not
+ * Fired to allow some control over the portions of the optimized cloud renderer Antimony uses that do not
  * delegate to vanilla logic. Other properties like cloud color may be controlled with a mixin targeting the appropriate
  * vanilla function, or an existing modloader API.
  */
-public class ModifyCloudRenderingEvent extends EmbeddiumEvent {
+public class ModifyCloudRenderingEvent extends AntimonyEvent {
     public static final EventHandlerRegistrar<ModifyCloudRenderingEvent> BUS = new EventHandlerRegistrar<>();
 
     private int cloudRenderDistance;

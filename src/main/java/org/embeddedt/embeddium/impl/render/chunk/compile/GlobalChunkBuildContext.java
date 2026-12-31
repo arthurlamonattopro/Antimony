@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile;
+package org.embeddedt.antimony.impl.render.chunk.compile;
 
 import net.minecraft.client.Minecraft;
-import org.embeddedt.embeddium.impl.mixin.core.render.MinecraftAccessor;
+import org.embeddedt.antimony.impl.mixin.core.render.MinecraftAccessor;
 import org.jetbrains.annotations.Nullable;
 
 public final class GlobalChunkBuildContext {
     private static ChunkBuildContext mainThreadContext;
-    private static final Thread mainThread = ((MinecraftAccessor) Minecraft.getInstance()).embeddium$getGameThread();
+    private static final Thread mainThread = ((MinecraftAccessor) Minecraft.getInstance()).antimony$getGameThread();
 
     private GlobalChunkBuildContext() {}
 
@@ -23,7 +23,7 @@ public final class GlobalChunkBuildContext {
         if(thread == mainThread) {
             return mainThreadContext;
         } else if(thread instanceof Holder holder) {
-            return holder.embeddium$getGlobalContext();
+            return holder.antimony$getGlobalContext();
         } else {
             return null;
         }
@@ -34,6 +34,6 @@ public final class GlobalChunkBuildContext {
     }
 
     public interface Holder {
-        ChunkBuildContext embeddium$getGlobalContext();
+        ChunkBuildContext antimony$getGlobalContext();
     }
 }

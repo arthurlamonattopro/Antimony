@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.gradle.versioning;
+package org.embeddedt.antimony.gradle.versioning;
 
 import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.api.errors.GitAPIException;

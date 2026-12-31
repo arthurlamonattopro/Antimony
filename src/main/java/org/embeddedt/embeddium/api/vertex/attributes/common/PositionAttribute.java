@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.vertex.attributes.common;
+package org.embeddedt.antimony.api.vertex.attributes.common;
 
 import org.lwjgl.system.MemoryUtil;
 

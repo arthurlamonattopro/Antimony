@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.render.chunk.shader;
+package org.embeddedt.antimony.impl.render.chunk.shader;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import org.embeddedt.embeddium.impl.gl.shader.uniform.GlUniformFloat;
-import org.embeddedt.embeddium.impl.gl.shader.uniform.GlUniformFloat4v;
-import org.embeddedt.embeddium.impl.gl.shader.uniform.GlUniformInt;
+import org.embeddedt.antimony.impl.gl.shader.uniform.GlUniformFloat;
+import org.embeddedt.antimony.impl.gl.shader.uniform.GlUniformFloat4v;
+import org.embeddedt.antimony.impl.gl.shader.uniform.GlUniformInt;
 
 /**
  * These shader implementations try to remain compatible with the deprecated fixed function pipeline by manually

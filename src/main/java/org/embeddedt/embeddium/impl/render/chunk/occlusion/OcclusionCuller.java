@@ -1,17 +1,17 @@
-package org.embeddedt.embeddium.impl.render.chunk.occlusion;
+package org.embeddedt.antimony.impl.render.chunk.occlusion;
 
 import it.unimi.dsi.fastutil.longs.Long2ReferenceMap;
-import org.embeddedt.embeddium.impl.render.chunk.RenderSection;
-import org.embeddedt.embeddium.impl.render.viewport.CameraTransform;
-import org.embeddedt.embeddium.impl.render.viewport.Viewport;
-import org.embeddedt.embeddium.impl.util.collections.DoubleBufferedQueue;
-import org.embeddedt.embeddium.impl.util.collections.ReadQueue;
-import org.embeddedt.embeddium.impl.util.collections.WriteQueue;
+import org.embeddedt.antimony.impl.render.chunk.RenderSection;
+import org.embeddedt.antimony.impl.render.viewport.CameraTransform;
+import org.embeddedt.antimony.impl.render.viewport.Viewport;
+import org.embeddedt.antimony.impl.util.collections.DoubleBufferedQueue;
+import org.embeddedt.antimony.impl.util.collections.ReadQueue;
+import org.embeddedt.antimony.impl.util.collections.WriteQueue;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
-import org.embeddedt.embeddium.api.render.chunk.RenderSectionDistanceFilter;
-import org.embeddedt.embeddium.api.render.chunk.RenderSectionDistanceFilterEvent;
+import org.embeddedt.antimony.api.render.chunk.RenderSectionDistanceFilter;
+import org.embeddedt.antimony.api.render.chunk.RenderSectionDistanceFilterEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;

@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.gl.arena.staging;
+package org.embeddedt.antimony.impl.gl.arena.staging;
 
-import org.embeddedt.embeddium.impl.gl.buffer.GlBuffer;
-import org.embeddedt.embeddium.impl.gl.buffer.GlBufferUsage;
-import org.embeddedt.embeddium.impl.gl.buffer.GlMutableBuffer;
-import org.embeddedt.embeddium.impl.gl.device.CommandList;
+import org.embeddedt.antimony.impl.gl.buffer.GlBuffer;
+import org.embeddedt.antimony.impl.gl.buffer.GlBufferUsage;
+import org.embeddedt.antimony.impl.gl.buffer.GlMutableBuffer;
+import org.embeddedt.antimony.impl.gl.device.CommandList;
 
 import java.nio.ByteBuffer;
 

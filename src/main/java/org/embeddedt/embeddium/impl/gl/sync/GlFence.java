@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gl.sync;
+package org.embeddedt.antimony.impl.gl.sync;
 
 import org.lwjgl.opengl.GL32C;
 import org.lwjgl.system.MemoryStack;

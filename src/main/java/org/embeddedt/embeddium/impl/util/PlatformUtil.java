@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.util;
+package org.embeddedt.antimony.impl.util;
 
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;

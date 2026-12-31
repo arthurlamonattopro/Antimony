@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.gui.font;
+package org.embeddedt.antimony.impl.mixin.features.render.gui.font;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import org.embeddedt.embeddium.api.util.ColorARGB;
-import org.embeddedt.embeddium.api.vertex.format.common.GlyphVertex;
+import org.embeddedt.antimony.api.util.ColorARGB;
+import org.embeddedt.antimony.api.vertex.format.common.GlyphVertex;
 import net.minecraft.client.gui.font.glyphs.BakedGlyph;
-import org.embeddedt.embeddium.api.vertex.buffer.VertexBufferWriter;
-import org.embeddedt.embeddium.api.util.ColorABGR;
-import org.embeddedt.embeddium.api.math.MatrixHelper;
+import org.embeddedt.antimony.api.vertex.buffer.VertexBufferWriter;
+import org.embeddedt.antimony.api.util.ColorABGR;
+import org.embeddedt.antimony.api.math.MatrixHelper;
 import org.joml.Matrix4f;
 import org.lwjgl.system.MemoryStack;
 import org.spongepowered.asm.mixin.*;

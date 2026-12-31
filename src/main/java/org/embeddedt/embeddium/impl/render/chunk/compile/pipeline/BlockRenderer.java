@@ -1,29 +1,29 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile.pipeline;
+package org.embeddedt.antimony.impl.render.chunk.compile.pipeline;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import org.embeddedt.embeddium.api.render.chunk.BlockRenderContext;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.model.color.ColorProvider;
-import org.embeddedt.embeddium.impl.model.color.ColorProviderRegistry;
-import org.embeddedt.embeddium.impl.model.light.LightMode;
-import org.embeddedt.embeddium.impl.model.light.LightPipeline;
-import org.embeddedt.embeddium.impl.model.light.LightPipelineProvider;
-import org.embeddedt.embeddium.impl.model.light.data.QuadLightData;
-import org.embeddedt.embeddium.impl.model.quad.BakedQuadView;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFacing;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFlags;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadOrientation;
-import org.embeddedt.embeddium.impl.render.ShaderModBridge;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildBuffers;
-import org.embeddedt.embeddium.impl.render.chunk.compile.buffers.ChunkModelBuilder;
-import org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevel;
-import org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevelHolder;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.DefaultMaterials;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexEncoder;
-import org.embeddedt.embeddium.impl.util.DirectionUtil;
-import org.embeddedt.embeddium.impl.util.ModelQuadUtil;
+import org.embeddedt.antimony.api.render.chunk.BlockRenderContext;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.model.color.ColorProvider;
+import org.embeddedt.antimony.impl.model.color.ColorProviderRegistry;
+import org.embeddedt.antimony.impl.model.light.LightMode;
+import org.embeddedt.antimony.impl.model.light.LightPipeline;
+import org.embeddedt.antimony.impl.model.light.LightPipelineProvider;
+import org.embeddedt.antimony.impl.model.light.data.QuadLightData;
+import org.embeddedt.antimony.impl.model.quad.BakedQuadView;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFacing;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFlags;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadOrientation;
+import org.embeddedt.antimony.impl.render.ShaderModBridge;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildBuffers;
+import org.embeddedt.antimony.impl.render.chunk.compile.buffers.ChunkModelBuilder;
+import org.embeddedt.antimony.impl.render.chunk.sprite.SpriteTransparencyLevel;
+import org.embeddedt.antimony.impl.render.chunk.sprite.SpriteTransparencyLevelHolder;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.DefaultMaterials;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.Material;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexEncoder;
+import org.embeddedt.antimony.impl.util.DirectionUtil;
+import org.embeddedt.antimony.impl.util.ModelQuadUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -32,17 +32,17 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.SingleThreadedRandomSource;
 import net.minecraft.world.phys.Vec3;
-import org.embeddedt.embeddium.api.BlockRendererRegistry;
-import org.embeddedt.embeddium.impl.render.chunk.ChunkColorWriter;
-import org.embeddedt.embeddium.impl.render.frapi.FRAPIModelUtils;
-import org.embeddedt.embeddium.impl.render.frapi.FRAPIRenderHandler;
-import org.embeddedt.embeddium.impl.render.frapi.IndigoBlockRenderContext;
+import org.embeddedt.antimony.api.BlockRendererRegistry;
+import org.embeddedt.antimony.impl.render.chunk.ChunkColorWriter;
+import org.embeddedt.antimony.impl.render.frapi.FRAPIModelUtils;
+import org.embeddedt.antimony.impl.render.frapi.FRAPIRenderHandler;
+import org.embeddedt.antimony.impl.render.frapi.IndigoBlockRenderContext;
 
 import java.util.Arrays;
 import java.util.List;
 
 /**
- * The Embeddium equivalent to vanilla's ModelBlockRenderer. This is the primary component of the chunk meshing logic;
+ * The Antimony equivalent to vanilla's ModelBlockRenderer. This is the primary component of the chunk meshing logic;
  * it is responsible for accepting {@link BlockRenderContext} and generating the appropriate geometry.
  * <p>
  * This class does not need to be thread-safe, as a separate instance is allocated per meshing thread.
@@ -113,7 +113,7 @@ public class BlockRenderer {
         this.occlusionCache = new BlockOcclusionCache();
         this.useAmbientOcclusion = Minecraft.useAmbientOcclusion();
         this.fabricModelRenderingHandler = FRAPIRenderHandler.INDIGO_PRESENT ? new IndigoBlockRenderContext(this.occlusionCache, lighters.getLightData()) : null;
-        this.enableRenderPassOptimization = Embeddium.options().performance.useRenderPassOptimization && !ShaderModBridge.areShadersEnabled();
+        this.enableRenderPassOptimization = Antimony.options().performance.useRenderPassOptimization && !ShaderModBridge.areShadersEnabled();
     }
 
     /**
@@ -144,7 +144,7 @@ public class BlockRenderer {
         if(!customRenderers.isEmpty()) {
             for (BlockRendererRegistry.Renderer customRenderer : customRenderers) {
                 try(var consumer = meshBuilder.asVertexConsumer(material)) {
-                    consumer.embeddium$setOffset(ctx.origin());
+                    consumer.antimony$setOffset(ctx.origin());
                     BlockRendererRegistry.RenderResult result = customRenderer.renderBlock(ctx, random, consumer);
                     if (result == BlockRendererRegistry.RenderResult.OVERRIDE) {
                         return;
@@ -156,7 +156,7 @@ public class BlockRenderer {
         // Delegate FRAPI models to their pipeline
         if (FRAPIModelUtils.isFRAPIModel(ctx.model())) {
             this.fabricModelRenderingHandler.reset();
-            this.fabricModelRenderingHandler.renderEmbeddium(ctx, buffers, ctx.stack(), random);
+            this.fabricModelRenderingHandler.renderAntimony(ctx, buffers, ctx.stack(), random);
             return;
         }
 

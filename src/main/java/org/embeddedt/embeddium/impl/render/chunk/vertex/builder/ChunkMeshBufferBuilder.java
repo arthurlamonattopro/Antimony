@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.render.chunk.vertex.builder;
+package org.embeddedt.antimony.impl.render.chunk.vertex.builder;
 
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexEncoder;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexType;
-import org.embeddedt.embeddium.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.Material;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexEncoder;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexType;
+import org.embeddedt.antimony.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.system.MemoryUtil;
 import java.nio.ByteBuffer;

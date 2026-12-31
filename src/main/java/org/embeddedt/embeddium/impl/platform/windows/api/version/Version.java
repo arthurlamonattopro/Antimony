@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.platform.windows.api.version;
+package org.embeddedt.antimony.impl.platform.windows.api.version;
 
-import org.embeddedt.embeddium.impl.platform.windows.api.Kernel32;
+import org.embeddedt.antimony.impl.platform.windows.api.Kernel32;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.system.*;

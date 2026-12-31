@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gl;
+package org.embeddedt.antimony.impl.gl;
 
 /**
  * An abstract object used to represent objects in OpenGL code safely. This class hides the direct handle to a OpenGL

@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.gui.frame.components;
+package org.embeddedt.antimony.impl.gui.frame.components;
 
-import org.embeddedt.embeddium.api.options.structure.OptionPage;
-import org.embeddedt.embeddium.impl.gui.widgets.AbstractWidget;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.api.options.structure.OptionPage;
+import org.embeddedt.antimony.impl.gui.widgets.AbstractWidget;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.Font;
@@ -43,7 +43,7 @@ public class SearchTextFieldComponent extends AbstractWidget {
             return;
         }
         if (this.model.text.isEmpty()) {
-            this.drawString(context, Component.translatable("embeddium.search_bar_empty"), this.dim.x() + 6, this.dim.y() + 6, 0xFFAAAAAA);
+            this.drawString(context, Component.translatable("antimony.search_bar_empty"), this.dim.x() + 6, this.dim.y() + 6, 0xFFAAAAAA);
         }
 
         this.drawRect(context, this.dim.x(), this.dim.y(), this.dim.getLimitX(), this.dim.getLimitY(), this.isFocused() ? 0xE0000000 : 0x90000000);

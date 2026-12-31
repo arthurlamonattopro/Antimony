@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.render.chunk;
+package org.embeddedt.antimony.api.render.chunk;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.RenderType;
@@ -7,8 +7,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import org.embeddedt.embeddium.impl.render.matrix_stack.CachingPoseStack;
-import org.embeddedt.embeddium.impl.render.world.WorldSliceLocalGenerator;
+import org.embeddedt.antimony.impl.render.matrix_stack.CachingPoseStack;
+import org.embeddedt.antimony.impl.render.world.WorldSliceLocalGenerator;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
@@ -17,7 +17,7 @@ import org.joml.Vector3fc;
  * being freshly constructed for each block to avoid allocations.
  */
 public class BlockRenderContext {
-    private final EmbeddiumBlockAndTintGetter world;
+    private final AntimonyBlockAndTintGetter world;
     private final BlockAndTintGetter localSlice;
 
     private final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -35,10 +35,10 @@ public class BlockRenderContext {
     private RenderType renderLayer;
 
 
-    public BlockRenderContext(EmbeddiumBlockAndTintGetter world) {
+    public BlockRenderContext(AntimonyBlockAndTintGetter world) {
         this.world = world;
         this.localSlice = WorldSliceLocalGenerator.generate(world);
-        ((CachingPoseStack)this.stack).embeddium$setCachingEnabled(true);
+        ((CachingPoseStack)this.stack).antimony$setCachingEnabled(true);
     }
 
     public void update(BlockPos pos, BlockPos origin, BlockState state, BakedModel model, long seed, ModelData modelData, RenderType renderLayer) {
@@ -64,7 +64,7 @@ public class BlockRenderContext {
     /**
      * @return The world which the block is being rendered from
      */
-    public EmbeddiumBlockAndTintGetter world() {
+    public AntimonyBlockAndTintGetter world() {
         return this.world;
     }
 

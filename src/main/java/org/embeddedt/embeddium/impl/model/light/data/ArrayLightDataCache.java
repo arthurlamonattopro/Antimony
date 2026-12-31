@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.model.light.data;
+package org.embeddedt.antimony.impl.model.light.data;
 
-import org.embeddedt.embeddium.impl.world.WorldSlice;
+import org.embeddedt.antimony.impl.world.WorldSlice;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.BlockAndTintGetter;
 import java.util.Arrays;

@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.mixin.core.world.chunk;
+package org.embeddedt.antimony.impl.mixin.core.world.chunk;
 
-import org.embeddedt.embeddium.impl.world.PaletteStorageExtended;
-import org.embeddedt.embeddium.impl.world.ReadableContainerExtended;
+import org.embeddedt.antimony.impl.world.PaletteStorageExtended;
+import org.embeddedt.antimony.impl.world.ReadableContainerExtended;
 import net.minecraft.util.BitStorage;
 import net.minecraft.world.level.chunk.Palette;
 import net.minecraft.world.level.chunk.PalettedContainer;

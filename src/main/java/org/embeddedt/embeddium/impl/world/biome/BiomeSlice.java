@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.world.biome;
+package org.embeddedt.antimony.impl.world.biome;
 
-import org.embeddedt.embeddium.impl.world.BiomeSeedProvider;
-import org.embeddedt.embeddium.impl.world.WorldSlice;
-import org.embeddedt.embeddium.impl.world.cloned.ChunkRenderContext;
-import org.embeddedt.embeddium.impl.world.cloned.ClonedChunkSection;
+import org.embeddedt.antimony.impl.world.BiomeSeedProvider;
+import org.embeddedt.antimony.impl.world.WorldSlice;
+import org.embeddedt.antimony.impl.world.cloned.ChunkRenderContext;
+import org.embeddedt.antimony.impl.world.cloned.ClonedChunkSection;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Holder.Reference;

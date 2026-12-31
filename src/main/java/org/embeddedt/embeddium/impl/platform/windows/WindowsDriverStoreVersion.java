@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.platform.windows;
+package org.embeddedt.antimony.impl.platform.windows;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

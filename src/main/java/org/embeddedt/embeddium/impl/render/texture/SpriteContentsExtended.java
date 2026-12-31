@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.texture;
+package org.embeddedt.antimony.impl.render.texture;
 
 public interface SpriteContentsExtended {
     void sodium$setActive(boolean value);

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.eventbus;
+package org.embeddedt.antimony.api.eventbus;
 
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -8,7 +8,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 /**
  * Holds a list of event handlers and handles event dispatching.
  */
-public class EventHandlerRegistrar<T extends EmbeddiumEvent> {
+public class EventHandlerRegistrar<T extends AntimonyEvent> {
     private final List<Handler<T>> handlerList = new CopyOnWriteArrayList<>();
 
     public EventHandlerRegistrar() {}
@@ -41,13 +41,13 @@ public class EventHandlerRegistrar<T extends EmbeddiumEvent> {
         return canceled;
     }
 
-    private static <T extends EmbeddiumEvent> boolean postPlatformSpecificEvent(T event) {
+    private static <T extends AntimonyEvent> boolean postPlatformSpecificEvent(T event) {
         NeoForge.EVENT_BUS.post(event);
         return event.isCanceled();
     }
 
     @FunctionalInterface
-    public interface Handler<T extends EmbeddiumEvent> {
+    public interface Handler<T extends AntimonyEvent> {
         void acceptEvent(T event);
     }
 }

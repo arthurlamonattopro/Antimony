@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gl.buffer;
+package org.embeddedt.antimony.impl.gl.buffer;
 
-import org.embeddedt.embeddium.impl.gl.GlObject;
+import org.embeddedt.antimony.impl.gl.GlObject;
 import org.lwjgl.opengl.GL20C;
 
 public abstract class GlBuffer extends GlObject {

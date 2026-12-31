@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.workarounds.event_loop;
+package org.embeddedt.antimony.impl.mixin.workarounds.event_loop;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import org.spongepowered.asm.mixin.Mixin;

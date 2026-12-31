@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gl.buffer;
+package org.embeddedt.antimony.impl.gl.buffer;
 
-import org.embeddedt.embeddium.impl.gl.util.EnumBitField;
+import org.embeddedt.antimony.impl.gl.util.EnumBitField;
 
 public class GlImmutableBuffer extends GlBuffer {
     private final EnumBitField<GlBufferStorageFlags> flags;

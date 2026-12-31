@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.shader.uniform;
+package org.embeddedt.antimony.impl.mixin.features.shader.uniform;
 
 import com.mojang.blaze3d.shaders.Uniform;
 import org.spongepowered.asm.mixin.Final;

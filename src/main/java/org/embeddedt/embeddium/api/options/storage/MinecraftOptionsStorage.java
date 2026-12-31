@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.api.options.storage;
+package org.embeddedt.antimony.api.options.storage;
 
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
-import org.embeddedt.embeddium.api.options.structure.OptionStorage;
+import org.embeddedt.antimony.api.options.structure.OptionStorage;
 
 public class MinecraftOptionsStorage implements OptionStorage<Options> {
     public static final MinecraftOptionsStorage INSTANCE = new MinecraftOptionsStorage();
@@ -23,6 +23,6 @@ public class MinecraftOptionsStorage implements OptionStorage<Options> {
     public void save() {
         this.getData().save();
 
-        Embeddium.logger().info("Flushed changes to Minecraft configuration");
+        Antimony.logger().info("Flushed changes to Minecraft configuration");
     }
 }

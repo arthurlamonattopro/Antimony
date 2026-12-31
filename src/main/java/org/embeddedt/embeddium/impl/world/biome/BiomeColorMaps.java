@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.world.biome;
+package org.embeddedt.antimony.impl.world.biome;
 
 import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.GrassColor;

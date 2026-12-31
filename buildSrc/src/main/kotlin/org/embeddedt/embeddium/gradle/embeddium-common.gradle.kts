@@ -1,4 +1,4 @@
-import org.embeddedt.embeddium.gradle.Constants
+import org.embeddedt.antimony.gradle.Constants
 
 plugins {
     id("java-library")

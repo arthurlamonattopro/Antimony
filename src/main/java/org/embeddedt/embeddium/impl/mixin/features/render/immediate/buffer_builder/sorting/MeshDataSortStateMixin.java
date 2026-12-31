@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.immediate.buffer_builder.sorting;
+package org.embeddedt.antimony.impl.mixin.features.render.immediate.buffer_builder.sorting;
 
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.MeshData;

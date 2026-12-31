@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.textures.animations.upload;
+package org.embeddedt.antimony.impl.mixin.features.textures.animations.upload;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;

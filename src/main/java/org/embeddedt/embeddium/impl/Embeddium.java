@@ -1,41 +1,41 @@
-package org.embeddedt.embeddium.impl;
+package org.embeddedt.antimony.impl;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import org.embeddedt.embeddium.api.EmbeddiumConstants;
-import org.embeddedt.embeddium.impl.data.fingerprint.FingerprintMeasure;
-import org.embeddedt.embeddium.impl.data.fingerprint.HashedFingerprint;
-import org.embeddedt.embeddium.impl.gui.EmbeddiumOptions;
-import org.embeddedt.embeddium.impl.gui.EmbeddiumVideoOptionsScreen;
-import org.embeddedt.embeddium.impl.render.ShaderModBridge;
-import org.embeddedt.embeddium.impl.sodium.FlawlessFrames;
+import org.embeddedt.antimony.api.AntimonyConstants;
+import org.embeddedt.antimony.impl.data.fingerprint.FingerprintMeasure;
+import org.embeddedt.antimony.impl.data.fingerprint.HashedFingerprint;
+import org.embeddedt.antimony.impl.gui.AntimonyOptions;
+import org.embeddedt.antimony.impl.gui.AntimonyVideoOptionsScreen;
+import org.embeddedt.antimony.impl.render.ShaderModBridge;
+import org.embeddedt.antimony.impl.sodium.FlawlessFrames;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 import java.io.IOException;
 
-@Mod(value = Embeddium.MODID, dist = Dist.CLIENT)
-public class Embeddium {
-    public static final String MODID = EmbeddiumConstants.MODID;
-    public static final String MODNAME = EmbeddiumConstants.MODNAME;
+@Mod(value = Antimony.MODID, dist = Dist.CLIENT)
+public class Antimony {
+    public static final String MODID = AntimonyConstants.MODID;
+    public static final String MODNAME = AntimonyConstants.MODNAME;
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MODNAME);
-    private static EmbeddiumOptions CONFIG = loadConfig();
+    private static AntimonyOptions CONFIG = loadConfig();
 
     private static String MOD_VERSION;
 
-    public Embeddium(IEventBus modEventBus) {
+    public Antimony(IEventBus modEventBus) {
         var modContainer = ModList.get().getModContainerById(MODID).orElseThrow();
         MOD_VERSION = modContainer.getModInfo().getVersion().toString();
-        modContainer.registerExtensionPoint(IConfigScreenFactory.class, (mc, screen) -> new EmbeddiumVideoOptionsScreen(screen, EmbeddiumVideoOptionsScreen.makePages()));
+        modContainer.registerExtensionPoint(IConfigScreenFactory.class, (mc, screen) -> new AntimonyVideoOptionsScreen(screen, AntimonyVideoOptionsScreen.makePages()));
 
-        if("true".equals(System.getProperty("embeddium.enableGameTest"))) {
+        if("true".equals(System.getProperty("antimony.enableGameTest"))) {
             try {
-                modEventBus.register(Class.forName("org.embeddedt.embeddium.impl.gametest.content.TestRegistry"));
+                modEventBus.register(Class.forName("org.embeddedt.antimony.impl.gametest.content.TestRegistry"));
             } catch (ClassNotFoundException e) {
                 throw new RuntimeException(e);
             }
@@ -54,7 +54,7 @@ public class Embeddium {
         FlawlessFrames.onClientInitialization();
     }
 
-    public static EmbeddiumOptions options() {
+    public static AntimonyOptions options() {
         if (CONFIG == null) {
             throw new IllegalStateException("Config not yet available");
         }
@@ -70,14 +70,14 @@ public class Embeddium {
         return LOGGER;
     }
 
-    private static EmbeddiumOptions loadConfig() {
+    private static AntimonyOptions loadConfig() {
         try {
-            return EmbeddiumOptions.load();
+            return AntimonyOptions.load();
         } catch (Exception e) {
             LOGGER.error("Failed to load configuration file", e);
             LOGGER.error("Using default configuration file in read-only mode");
 
-            var config = new EmbeddiumOptions();
+            var config = new AntimonyOptions();
             config.setReadOnly();
 
             return config;
@@ -85,10 +85,10 @@ public class Embeddium {
     }
 
     public static void restoreDefaultOptions() {
-        CONFIG = EmbeddiumOptions.defaults();
+        CONFIG = AntimonyOptions.defaults();
 
         try {
-            EmbeddiumOptions.writeToDisk(CONFIG);
+            AntimonyOptions.writeToDisk(CONFIG);
         } catch (IOException e) {
             throw new RuntimeException("Failed to write config file", e);
         }
@@ -124,7 +124,7 @@ public class Embeddium {
             CONFIG.notifications.hasClearedDonationButton = false;
 
             try {
-                EmbeddiumOptions.writeToDisk(CONFIG);
+                AntimonyOptions.writeToDisk(CONFIG);
             } catch (IOException e) {
                 LOGGER.error("Failed to update config file", e);
             }
@@ -132,10 +132,10 @@ public class Embeddium {
     }
 
     public static boolean canUseVanillaVertices() {
-        return !Embeddium.options().performance.useCompactVertexFormat && !ShaderModBridge.areShadersEnabled();
+        return !Antimony.options().performance.useCompactVertexFormat && !ShaderModBridge.areShadersEnabled();
     }
 
     public static boolean canApplyTranslucencySorting() {
-        return Embeddium.options().performance.useTranslucentFaceSorting && !ShaderModBridge.isNvidiumEnabled();
+        return Antimony.options().performance.useTranslucentFaceSorting && !ShaderModBridge.isNvidiumEnabled();
     }
 }

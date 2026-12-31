@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile;
+package org.embeddedt.antimony.impl.render.chunk.compile;
 
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexType;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import org.embeddedt.embeddium.impl.render.chunk.compile.pipeline.BlockRenderCache;
+import org.embeddedt.antimony.impl.render.chunk.compile.pipeline.BlockRenderCache;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 
 import java.util.Collections;

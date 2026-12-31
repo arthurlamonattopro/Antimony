@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.api;
+package org.embeddedt.antimony.api;
 
-public class EmbeddiumConstants {
-    public static final String MODID = "embeddium";
-    public static final String MODNAME = "Embeddium";
+public class AntimonyConstants {
+    public static final String MODID = "antimony";
+    public static final String MODNAME = "Antimony";
 }

@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.util;
+package org.embeddedt.antimony.impl.util;
 
-import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFacing;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexEncoder;
-import org.embeddedt.embeddium.api.util.ColorARGB;
-import org.embeddedt.embeddium.api.util.NormI8;
+import org.embeddedt.antimony.impl.model.quad.ModelQuadView;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFacing;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexEncoder;
+import org.embeddedt.antimony.api.util.ColorARGB;
+import org.embeddedt.antimony.api.util.NormI8;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;

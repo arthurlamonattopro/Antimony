@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.fabric.injectors;
+package org.embeddedt.antimony.fabric.injectors;
 
 public interface RenderTypeInjector {
     default int getChunkLayerId() {

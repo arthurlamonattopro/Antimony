@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.api.options.structure;
+package org.embeddedt.antimony.api.options.structure;
 
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import net.minecraft.resources.ResourceLocation;
-import org.embeddedt.embeddium.api.options.OptionIdentifier;
+import org.embeddedt.antimony.api.options.OptionIdentifier;
 
 public final class StandardOptions {
     public static class Group {
@@ -12,18 +12,18 @@ public final class StandardOptions {
         public static final ResourceLocation GRAPHICS = ResourceLocation.fromNamespaceAndPath("minecraft", "graphics");
         public static final ResourceLocation MIPMAPS = ResourceLocation.fromNamespaceAndPath("minecraft", "mipmaps");
         public static final ResourceLocation DETAILS = ResourceLocation.fromNamespaceAndPath("minecraft", "details");
-        public static final ResourceLocation CHUNK_UPDATES = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "chunk_updates");
-        public static final ResourceLocation RENDERING_CULLING = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "rendering_culling");
-        public static final ResourceLocation CPU_SAVING = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "cpu_saving");
-        public static final ResourceLocation SORTING = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "sorting");
-        public static final ResourceLocation LIGHTING = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "lighting");
+        public static final ResourceLocation CHUNK_UPDATES = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "chunk_updates");
+        public static final ResourceLocation RENDERING_CULLING = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "rendering_culling");
+        public static final ResourceLocation CPU_SAVING = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "cpu_saving");
+        public static final ResourceLocation SORTING = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "sorting");
+        public static final ResourceLocation LIGHTING = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "lighting");
     }
 
     public static class Pages {
-        public static final OptionIdentifier<Void> GENERAL = OptionIdentifier.create(Embeddium.MODID, "general");
-        public static final OptionIdentifier<Void> QUALITY = OptionIdentifier.create(Embeddium.MODID, "quality");
-        public static final OptionIdentifier<Void> PERFORMANCE = OptionIdentifier.create(Embeddium.MODID, "performance");
-        public static final OptionIdentifier<Void> ADVANCED = OptionIdentifier.create(Embeddium.MODID, "advanced");
+        public static final OptionIdentifier<Void> GENERAL = OptionIdentifier.create(Antimony.MODID, "general");
+        public static final OptionIdentifier<Void> QUALITY = OptionIdentifier.create(Antimony.MODID, "quality");
+        public static final OptionIdentifier<Void> PERFORMANCE = OptionIdentifier.create(Antimony.MODID, "performance");
+        public static final OptionIdentifier<Void> ADVANCED = OptionIdentifier.create(Antimony.MODID, "advanced");
     }
 
     public static class Option {
@@ -49,18 +49,18 @@ public final class StandardOptions {
         public static final ResourceLocation ENTITY_SHADOWS = ResourceLocation.fromNamespaceAndPath("minecraft", "entity_shadows");
         public static final ResourceLocation VIGNETTE = ResourceLocation.fromNamespaceAndPath("minecraft", "vignette");
         public static final ResourceLocation MIPMAP_LEVEL = ResourceLocation.fromNamespaceAndPath("minecraft", "mipmap_levels");
-        public static final ResourceLocation CHUNK_UPDATE_THREADS = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "chunk_update_threads");
-        public static final ResourceLocation DEFFER_CHUNK_UPDATES = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "defer_chunk_updates");
-        public static final ResourceLocation BLOCK_FACE_CULLING = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "block_face_culling");
-        public static final ResourceLocation COMPACT_VERTEX_FORMAT = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "compact_vertex_format");
-        public static final ResourceLocation FOG_OCCLUSION = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "fog_occlusion");
-        public static final ResourceLocation ENTITY_CULLING = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "entity_culling");
-        public static final ResourceLocation ANIMATE_VISIBLE_TEXTURES = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "animate_only_visible_textures");
-        public static final ResourceLocation NO_ERROR_CONTEXT = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "no_error_context");
-        public static final ResourceLocation PERSISTENT_MAPPING = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "persistent_mapping");
-        public static final ResourceLocation CPU_FRAMES_AHEAD = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "cpu_render_ahead_limit");
-        public static final ResourceLocation TRANSLUCENT_FACE_SORTING = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "translucent_face_sorting");
-        public static final ResourceLocation USE_QUAD_NORMALS_FOR_LIGHTING = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "use_quad_normals_for_lighting");
-        public static final ResourceLocation RENDER_PASS_OPTIMIZATION = ResourceLocation.fromNamespaceAndPath(Embeddium.MODID, "render_pass_optimization");
+        public static final ResourceLocation CHUNK_UPDATE_THREADS = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "chunk_update_threads");
+        public static final ResourceLocation DEFFER_CHUNK_UPDATES = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "defer_chunk_updates");
+        public static final ResourceLocation BLOCK_FACE_CULLING = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "block_face_culling");
+        public static final ResourceLocation COMPACT_VERTEX_FORMAT = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "compact_vertex_format");
+        public static final ResourceLocation FOG_OCCLUSION = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "fog_occlusion");
+        public static final ResourceLocation ENTITY_CULLING = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "entity_culling");
+        public static final ResourceLocation ANIMATE_VISIBLE_TEXTURES = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "animate_only_visible_textures");
+        public static final ResourceLocation NO_ERROR_CONTEXT = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "no_error_context");
+        public static final ResourceLocation PERSISTENT_MAPPING = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "persistent_mapping");
+        public static final ResourceLocation CPU_FRAMES_AHEAD = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "cpu_render_ahead_limit");
+        public static final ResourceLocation TRANSLUCENT_FACE_SORTING = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "translucent_face_sorting");
+        public static final ResourceLocation USE_QUAD_NORMALS_FOR_LIGHTING = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "use_quad_normals_for_lighting");
+        public static final ResourceLocation RENDER_PASS_OPTIMIZATION = ResourceLocation.fromNamespaceAndPath(Antimony.MODID, "render_pass_optimization");
     }
 }

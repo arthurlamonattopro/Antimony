@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.map;
+package org.embeddedt.antimony.impl.render.chunk.map;
 
 public class ChunkStatus {
     public static final int FLAG_HAS_BLOCK_DATA = 1;

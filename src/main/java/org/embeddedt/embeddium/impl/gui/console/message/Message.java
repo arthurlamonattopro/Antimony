@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gui.console.message;
+package org.embeddedt.antimony.impl.gui.console.message;
 
 import net.minecraft.network.chat.Component;
 

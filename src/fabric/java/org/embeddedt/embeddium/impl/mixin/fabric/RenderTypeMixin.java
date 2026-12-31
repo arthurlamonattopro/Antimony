@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.mixin.fabric;
+package org.embeddedt.antimony.impl.mixin.fabric;
 
 import net.minecraft.client.renderer.RenderType;
-import org.embeddedt.embeddium.fabric.injectors.RenderTypeInjector;
+import org.embeddedt.antimony.fabric.injectors.RenderTypeInjector;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;

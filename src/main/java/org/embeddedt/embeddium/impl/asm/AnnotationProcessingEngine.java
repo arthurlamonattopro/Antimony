@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.asm;
+package org.embeddedt.antimony.impl.asm;
 
 import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.ClassNode;

@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.mixin.features.world.biome;
+package org.embeddedt.antimony.impl.mixin.features.world.biome;
 
-import org.embeddedt.embeddium.impl.world.biome.BiomeColorMaps;
+import org.embeddedt.antimony.impl.world.biome.BiomeColorMaps;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;

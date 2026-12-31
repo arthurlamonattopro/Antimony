@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.api;
+package org.embeddedt.antimony.api;
 
-import org.embeddedt.embeddium.api.options.structure.OptionPage;
-import org.embeddedt.embeddium.api.eventbus.EmbeddiumEvent;
-import org.embeddedt.embeddium.api.eventbus.EventHandlerRegistrar;
+import org.embeddedt.antimony.api.options.structure.OptionPage;
+import org.embeddedt.antimony.api.eventbus.AntimonyEvent;
+import org.embeddedt.antimony.api.eventbus.EventHandlerRegistrar;
 
 import java.util.List;
 
@@ -10,7 +10,7 @@ import java.util.List;
  * Fired during creation of the main options GUI, to allow adding additional pages. You receive the full list
  * of existing pages as context, so you can insert your page where desired.
  */
-public class OptionGUIConstructionEvent extends EmbeddiumEvent {
+public class OptionGUIConstructionEvent extends AntimonyEvent {
     public static final EventHandlerRegistrar<OptionGUIConstructionEvent> BUS = new EventHandlerRegistrar<>();
 
     private final List<OptionPage> pages;

@@ -29,9 +29,9 @@ repositories {
 gradlePlugin {
     plugins {
         // here we register our plugin with an ID
-        register("embeddium-fabric-remapper") {
-            id = "embeddium-fabric-remapper"
-            implementationClass = "org.embeddedt.embeddium.gradle.fabric.remapper.RemapperPlugin"
+        register("antimony-fabric-remapper") {
+            id = "antimony-fabric-remapper"
+            implementationClass = "org.embeddedt.antimony.gradle.fabric.remapper.RemapperPlugin"
         }
     }
 }

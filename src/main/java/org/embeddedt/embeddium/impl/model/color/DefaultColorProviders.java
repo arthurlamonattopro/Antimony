@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.model.color;
+package org.embeddedt.antimony.impl.model.color;
 
-import org.embeddedt.embeddium.api.render.chunk.EmbeddiumBlockAndTintGetter;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
-import org.embeddedt.embeddium.impl.model.quad.blender.BlendedColorProvider;
-import org.embeddedt.embeddium.api.util.ColorARGB;
+import org.embeddedt.antimony.api.render.chunk.AntimonyBlockAndTintGetter;
+import org.embeddedt.antimony.impl.model.quad.ModelQuadView;
+import org.embeddedt.antimony.impl.model.quad.blender.BlendedColorProvider;
+import org.embeddedt.antimony.api.util.ColorARGB;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -35,7 +35,7 @@ public class DefaultColorProviders {
         }
 
         @Override
-        protected int getColor(EmbeddiumBlockAndTintGetter world, BlockPos pos) {
+        protected int getColor(AntimonyBlockAndTintGetter world, BlockPos pos) {
             return vanillaGetter.getAverageColor(world, pos);
         }
     }
@@ -48,14 +48,14 @@ public class DefaultColorProviders {
         }
 
         @Override
-        public void getColors(EmbeddiumBlockAndTintGetter view, BlockPos pos, BlockState state, ModelQuadView quad, int[] output) {
+        public void getColors(AntimonyBlockAndTintGetter view, BlockPos pos, BlockState state, ModelQuadView quad, int[] output) {
             Arrays.fill(output, ColorARGB.toABGR(this.provider.getColor(state, view, pos, quad.getColorIndex())));
         }
     }
 
     private static class ForgeFluidAdapter implements ColorProvider<FluidState> {
         @Override
-        public void getColors(EmbeddiumBlockAndTintGetter view, BlockPos pos, FluidState state, ModelQuadView quad, int[] output) {
+        public void getColors(AntimonyBlockAndTintGetter view, BlockPos pos, FluidState state, ModelQuadView quad, int[] output) {
             if (view == null || state == null) {
                 Arrays.fill(output, -1);
                 return;

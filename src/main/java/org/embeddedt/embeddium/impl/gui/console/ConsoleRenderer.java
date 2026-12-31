@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.gui.console;
+package org.embeddedt.antimony.impl.gui.console;
 
-import org.embeddedt.embeddium.impl.gui.console.message.Message;
-import org.embeddedt.embeddium.impl.gui.console.message.MessageLevel;
-import org.embeddedt.embeddium.api.util.ColorARGB;
-import org.embeddedt.embeddium.api.util.ColorU8;
+import org.embeddedt.antimony.impl.gui.console.message.Message;
+import org.embeddedt.antimony.impl.gui.console.message.MessageLevel;
+import org.embeddedt.antimony.api.util.ColorARGB;
+import org.embeddedt.antimony.api.util.ColorU8;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.GuiGraphics;

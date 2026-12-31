@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gametest.tests;
+package org.embeddedt.antimony.impl.gametest.tests;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -7,12 +7,12 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import org.embeddedt.embeddium.impl.gametest.content.TestRegistry;
-import org.embeddedt.embeddium.impl.gametest.content.client.InstrumentingModelWrapper;
-import org.embeddedt.embeddium.impl.gametest.util.TestUtils;
-import org.embeddedt.embeddium.impl.render.chunk.compile.pipeline.BlockOcclusionCache;
+import org.embeddedt.antimony.impl.gametest.content.TestRegistry;
+import org.embeddedt.antimony.impl.gametest.content.client.InstrumentingModelWrapper;
+import org.embeddedt.antimony.impl.gametest.util.TestUtils;
+import org.embeddedt.antimony.impl.render.chunk.compile.pipeline.BlockOcclusionCache;
 
-public class EmbeddiumGameTests {
+public class AntimonyGameTests {
     /**
      * Test that the hidesNeighborFace Forge extension is used correctly.
      */

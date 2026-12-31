@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gui.widgets;
+package org.embeddedt.antimony.impl.gui.widgets;
 
 import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;

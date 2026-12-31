@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gametest.content.client;
+package org.embeddedt.antimony.impl.gametest.content.client;
 
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -11,7 +11,7 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.data.ModelProperty;
-import org.embeddedt.embeddium.impl.gametest.content.TestBlockEntity;
+import org.embeddedt.antimony.impl.gametest.content.TestBlockEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

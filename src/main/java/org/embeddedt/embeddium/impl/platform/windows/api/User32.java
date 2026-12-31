@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.platform.windows.api;
+package org.embeddedt.antimony.impl.platform.windows.api;
 
-import org.embeddedt.embeddium.impl.platform.windows.api.msgbox.MsgBoxParamSw;
+import org.embeddedt.antimony.impl.platform.windows.api.msgbox.MsgBoxParamSw;
 import org.lwjgl.system.APIUtil;
 import org.lwjgl.system.JNI;
 import org.lwjgl.system.Library;

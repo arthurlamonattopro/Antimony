@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.model.light;
+package org.embeddedt.antimony.impl.model.light;
 
-import org.embeddedt.embeddium.impl.model.light.data.QuadLightData;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
+import org.embeddedt.antimony.impl.model.light.data.QuadLightData;
+import org.embeddedt.antimony.impl.model.quad.ModelQuadView;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 

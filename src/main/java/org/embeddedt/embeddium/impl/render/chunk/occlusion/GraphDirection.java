@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.occlusion;
+package org.embeddedt.antimony.impl.render.chunk.occlusion;
 
 import net.minecraft.core.Direction;
 

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.fabric;
+package org.embeddedt.antimony.impl.mixin.fabric;
 
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.culling.Frustum;

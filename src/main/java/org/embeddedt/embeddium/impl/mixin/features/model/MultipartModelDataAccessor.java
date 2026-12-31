@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.model;
+package org.embeddedt.antimony.impl.mixin.features.model;
 
 import net.minecraft.client.resources.model.BakedModel;
 import net.neoforged.neoforge.client.model.data.ModelData;

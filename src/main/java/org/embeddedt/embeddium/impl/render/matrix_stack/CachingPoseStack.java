@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.matrix_stack;
+package org.embeddedt.antimony.impl.render.matrix_stack;
 
 public interface CachingPoseStack {
     /**
@@ -6,5 +6,5 @@ public interface CachingPoseStack {
      * matrix objects returned become invalid after a call to popPose().
      * @param flag whether caching should be enabled
      */
-    void embeddium$setCachingEnabled(boolean flag);
+    void antimony$setCachingEnabled(boolean flag);
 }

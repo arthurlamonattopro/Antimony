@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl.render.chunk.terrain;
+package org.embeddedt.antimony.impl.render.chunk.terrain;
 
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.experimental.Accessors;
 import net.minecraft.client.renderer.RenderType;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.Material;
 
 /**
  * A terrain render pass corresponds to a draw call to render some subset of terrain geometry. Passes are generally
@@ -54,7 +54,7 @@ public class TerrainRenderPass {
 
 
     public boolean isSorted() {
-        return this.useTranslucencySorting && Embeddium.canApplyTranslucencySorting();
+        return this.useTranslucencySorting && Antimony.canApplyTranslucencySorting();
     }
 
     public void startDrawing() {

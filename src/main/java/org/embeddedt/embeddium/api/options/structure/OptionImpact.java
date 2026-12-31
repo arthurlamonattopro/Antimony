@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.api.options.structure;
+package org.embeddedt.antimony.api.options.structure;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import org.embeddedt.embeddium.impl.gui.options.TextProvider;
+import org.embeddedt.antimony.impl.gui.options.TextProvider;
 
 public enum OptionImpact implements TextProvider {
     LOW(ChatFormatting.GREEN, "sodium.option_impact.low"),

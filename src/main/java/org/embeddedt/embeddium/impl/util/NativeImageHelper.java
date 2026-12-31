@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.util;
+package org.embeddedt.antimony.impl.util;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import org.embeddedt.embeddium.impl.mixin.features.textures.NativeImageAccessor;
+import org.embeddedt.antimony.impl.mixin.features.textures.NativeImageAccessor;
 
 import java.util.Locale;
 

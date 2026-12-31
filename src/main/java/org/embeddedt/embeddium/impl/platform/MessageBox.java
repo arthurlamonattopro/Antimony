@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.platform;
+package org.embeddedt.antimony.impl.platform;
 
-import org.embeddedt.embeddium.impl.compatibility.environment.OSInfo;
-import org.embeddedt.embeddium.impl.platform.windows.api.msgbox.MsgBoxParamSw;
-import org.embeddedt.embeddium.impl.platform.windows.api.msgbox.MsgBoxCallback;
-import org.embeddedt.embeddium.impl.platform.windows.api.User32;
+import org.embeddedt.antimony.impl.compatibility.environment.OSInfo;
+import org.embeddedt.antimony.impl.platform.windows.api.msgbox.MsgBoxParamSw;
+import org.embeddedt.antimony.impl.platform.windows.api.msgbox.MsgBoxCallback;
+import org.embeddedt.antimony.impl.platform.windows.api.User32;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFWNativeWin32;
 import org.lwjgl.system.MemoryStack;

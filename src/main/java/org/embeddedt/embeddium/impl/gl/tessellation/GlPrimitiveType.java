@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gl.tessellation;
+package org.embeddedt.antimony.impl.gl.tessellation;
 
 import org.lwjgl.opengl.GL20C;
 

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gl.arena;
+package org.embeddedt.antimony.impl.gl.arena;
 
 public class GlBufferSegment {
     private final GlBufferArena arena;

@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.gui.frame.components;
+package org.embeddedt.antimony.impl.gui.frame.components;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import org.embeddedt.embeddium.impl.gui.widgets.AbstractWidget;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.impl.gui.widgets.AbstractWidget;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.util.Mth;

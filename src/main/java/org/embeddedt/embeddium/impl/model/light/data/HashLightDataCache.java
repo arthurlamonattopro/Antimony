@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.model.light.data;
+package org.embeddedt.antimony.impl.model.light.data;
 
 import it.unimi.dsi.fastutil.longs.Long2IntLinkedOpenHashMap;
 import net.minecraft.core.BlockPos;

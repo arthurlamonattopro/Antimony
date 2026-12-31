@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gl.buffer;
+package org.embeddedt.antimony.impl.gl.buffer;
 
 import org.lwjgl.opengl.GL20C;
 

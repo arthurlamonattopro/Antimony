@@ -1,15 +1,15 @@
-package org.embeddedt.embeddium.impl.mixin.core.render.world;
+package org.embeddedt.antimony.impl.mixin.core.render.world;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import net.minecraft.client.renderer.*;
 import net.neoforged.neoforge.client.ClientHooks;
-import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
-import org.embeddedt.embeddium.impl.render.EmbeddiumWorldRenderer;
-import org.embeddedt.embeddium.impl.render.viewport.ViewportProvider;
-import org.embeddedt.embeddium.impl.sodium.FlawlessFrames;
-import org.embeddedt.embeddium.impl.world.WorldRendererExtended;
+import org.embeddedt.antimony.impl.gl.device.RenderDevice;
+import org.embeddedt.antimony.impl.render.AntimonyWorldRenderer;
+import org.embeddedt.antimony.impl.render.viewport.ViewportProvider;
+import org.embeddedt.antimony.impl.sodium.FlawlessFrames;
+import org.embeddedt.antimony.impl.world.WorldRendererExtended;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -49,7 +49,7 @@ public abstract class WorldRendererMixin implements WorldRendererExtended {
     private Minecraft minecraft;
 
     @Unique
-    private EmbeddiumWorldRenderer renderer;
+    private AntimonyWorldRenderer renderer;
 
     @Unique
     private int frame;
@@ -64,12 +64,12 @@ public abstract class WorldRendererMixin implements WorldRendererExtended {
     private Frustum cullingFrustum;
 
     @Unique
-    private Frustum embeddium$getCurrentFrustum() {
+    private Frustum antimony$getCurrentFrustum() {
         return this.capturedFrustum != null ? this.capturedFrustum : this.cullingFrustum;
     }
 
     @Override
-    public EmbeddiumWorldRenderer sodium$getWorldRenderer() {
+    public AntimonyWorldRenderer sodium$getWorldRenderer() {
         return this.renderer;
     }
 
@@ -83,7 +83,7 @@ public abstract class WorldRendererMixin implements WorldRendererExtended {
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void init(CallbackInfo ci, @Local(ordinal = 0, argsOnly = true) Minecraft client) {
-        this.renderer = new EmbeddiumWorldRenderer(client);
+        this.renderer = new AntimonyWorldRenderer(client);
     }
 
     @Inject(method = "setLevel", at = @At("RETURN"))
@@ -136,7 +136,7 @@ public abstract class WorldRendererMixin implements WorldRendererExtended {
 
         // TODO: Avoid setting up and clearing the state a second time
         renderLayer.setupRenderState();
-        ClientHooks.dispatchRenderStage(renderLayer, (LevelRenderer)(Object)this, pose, matrix, this.ticks, this.minecraft.gameRenderer.getMainCamera(), this.embeddium$getCurrentFrustum());
+        ClientHooks.dispatchRenderStage(renderLayer, (LevelRenderer)(Object)this, pose, matrix, this.ticks, this.minecraft.gameRenderer.getMainCamera(), this.antimony$getCurrentFrustum());
         renderLayer.clearRenderState();
     }
 

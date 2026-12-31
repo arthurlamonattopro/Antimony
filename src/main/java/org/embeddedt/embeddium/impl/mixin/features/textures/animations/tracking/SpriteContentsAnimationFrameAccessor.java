@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.textures.animations.tracking;
+package org.embeddedt.antimony.impl.mixin.features.textures.animations.tracking;
 
 import net.minecraft.client.renderer.texture.SpriteContents;
 import org.spongepowered.asm.mixin.Mixin;

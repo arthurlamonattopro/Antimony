@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.render.frapi;
+package org.embeddedt.antimony.impl.render.frapi;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.util.RandomSource;
-import org.embeddedt.embeddium.api.render.chunk.BlockRenderContext;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildBuffers;
+import org.embeddedt.antimony.api.render.chunk.BlockRenderContext;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildBuffers;
 
 public interface FRAPIRenderHandler {
     boolean INDIGO_PRESENT = isIndigoPresent();
@@ -19,5 +19,5 @@ public interface FRAPIRenderHandler {
 
     void reset();
 
-    void renderEmbeddium(BlockRenderContext ctx, ChunkBuildBuffers buffers, PoseStack mStack, RandomSource random);
+    void renderAntimony(BlockRenderContext ctx, ChunkBuildBuffers buffers, PoseStack mStack, RandomSource random);
 }

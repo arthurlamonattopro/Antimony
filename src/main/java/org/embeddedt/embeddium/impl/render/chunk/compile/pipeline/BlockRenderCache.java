@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile.pipeline;
+package org.embeddedt.antimony.impl.render.chunk.compile.pipeline;
 
-import org.embeddedt.embeddium.impl.model.color.ColorProviderRegistry;
-import org.embeddedt.embeddium.impl.model.light.LightPipelineProvider;
-import org.embeddedt.embeddium.impl.model.light.data.ArrayLightDataCache;
-import org.embeddedt.embeddium.impl.world.WorldSlice;
-import org.embeddedt.embeddium.impl.world.cloned.ChunkRenderContext;
+import org.embeddedt.antimony.impl.model.color.ColorProviderRegistry;
+import org.embeddedt.antimony.impl.model.light.LightPipelineProvider;
+import org.embeddedt.antimony.impl.model.light.data.ArrayLightDataCache;
+import org.embeddedt.antimony.impl.world.WorldSlice;
+import org.embeddedt.antimony.impl.world.cloned.ChunkRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.BlockModelShaper;

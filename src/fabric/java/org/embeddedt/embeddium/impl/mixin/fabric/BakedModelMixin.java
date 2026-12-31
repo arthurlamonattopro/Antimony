@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.fabric;
+package org.embeddedt.antimony.impl.mixin.fabric;
 
 import net.minecraft.client.resources.model.BakedModel;
 import net.neoforged.neoforge.client.extensions.IBakedModelExtension;

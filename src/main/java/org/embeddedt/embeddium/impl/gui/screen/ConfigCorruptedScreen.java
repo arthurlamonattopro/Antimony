@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gui.screen;
+package org.embeddedt.antimony.impl.gui.screen;
 
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -44,7 +44,7 @@ public class ConfigCorruptedScreen extends Screen {
         super.init();
 
         this.addRenderableWidget(Button.builder(TEXT_BUTTON_RESTORE_DEFAULTS, (btn) -> {
-            Embeddium.restoreDefaultOptions();
+            Antimony.restoreDefaultOptions();
             Minecraft.getInstance().setScreen(this.child.get());
         }).bounds(32, this.height - 40, 174, 20).build());
 

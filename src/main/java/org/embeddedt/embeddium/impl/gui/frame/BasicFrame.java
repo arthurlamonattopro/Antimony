@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.gui.frame;
+package org.embeddedt.antimony.impl.gui.frame;
 
-import org.embeddedt.embeddium.impl.gui.widgets.AbstractWidget;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.impl.gui.widgets.AbstractWidget;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.client.gui.GuiGraphics;
 import org.apache.commons.lang3.Validate;
 

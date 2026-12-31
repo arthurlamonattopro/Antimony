@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.viewport;
+package org.embeddedt.antimony.impl.render.viewport;
 
 public interface ViewportProvider {
     Viewport sodium$createViewport();

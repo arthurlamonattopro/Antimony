@@ -1,13 +1,13 @@
-package org.embeddedt.embeddium.impl.compatibility.workarounds.nvidia;
+package org.embeddedt.antimony.impl.compatibility.workarounds.nvidia;
 
-import org.embeddedt.embeddium.impl.compatibility.environment.OSInfo;
-import org.embeddedt.embeddium.impl.platform.unix.Libc;
-import org.embeddedt.embeddium.impl.platform.windows.api.Kernel32;
-import org.embeddedt.embeddium.impl.platform.windows.WindowsCommandLine;
+import org.embeddedt.antimony.impl.compatibility.environment.OSInfo;
+import org.embeddedt.antimony.impl.platform.unix.Libc;
+import org.embeddedt.antimony.impl.platform.windows.api.Kernel32;
+import org.embeddedt.antimony.impl.platform.windows.WindowsCommandLine;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import static org.embeddedt.embeddium.impl.Embeddium.MODNAME;
+import static org.embeddedt.antimony.impl.Antimony.MODNAME;
 
 public class NvidiaWorkarounds {
     private static final Logger LOGGER = LoggerFactory.getLogger(MODNAME + "-NvidiaWorkarounds");

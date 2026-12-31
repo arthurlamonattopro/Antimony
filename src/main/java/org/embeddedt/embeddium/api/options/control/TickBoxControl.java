@@ -1,11 +1,11 @@
-package org.embeddedt.embeddium.api.options.control;
+package org.embeddedt.antimony.api.options.control;
 
-import org.embeddedt.embeddium.api.options.structure.Option;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.api.options.structure.Option;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.navigation.CommonInputs;
 import net.minecraft.client.renderer.Rect2i;
-import org.embeddedt.embeddium.impl.gui.theme.DefaultColors;
+import org.embeddedt.antimony.impl.gui.theme.DefaultColors;
 
 public class TickBoxControl implements Control<Boolean> {
     private final Option<Boolean> option;

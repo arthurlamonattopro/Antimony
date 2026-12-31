@@ -1,11 +1,11 @@
-package org.embeddedt.embeddium.api.vertex.serializer;
+package org.embeddedt.antimony.api.vertex.serializer;
 
-import org.embeddedt.embeddium.api.internal.DependencyInjection;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatDescription;
+import org.embeddedt.antimony.api.internal.DependencyInjection;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatDescription;
 
 public interface VertexSerializerRegistry {
     VertexSerializerRegistry INSTANCE = DependencyInjection.load(VertexSerializerRegistry.class,
-            "org.embeddedt.embeddium.impl.render.vertex.serializers.VertexSerializerRegistryImpl");
+            "org.embeddedt.antimony.impl.render.vertex.serializers.VertexSerializerRegistryImpl");
 
     static VertexSerializerRegistry instance() {
         return INSTANCE;

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.util.sorting;
+package org.embeddedt.antimony.impl.util.sorting;
 
 import com.mojang.blaze3d.vertex.VertexSorting;
 import org.joml.Vector3f;

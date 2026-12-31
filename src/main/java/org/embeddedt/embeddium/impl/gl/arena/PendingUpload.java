@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gl.arena;
+package org.embeddedt.antimony.impl.gl.arena;
 
-import org.embeddedt.embeddium.impl.util.NativeBuffer;
+import org.embeddedt.antimony.impl.util.NativeBuffer;
 
 public class PendingUpload {
     private final NativeBuffer data;

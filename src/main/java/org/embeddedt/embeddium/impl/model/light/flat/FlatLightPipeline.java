@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl.model.light.flat;
+package org.embeddedt.antimony.impl.model.light.flat;
 
-import org.embeddedt.embeddium.api.util.NormI8;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.model.light.LightPipeline;
-import org.embeddedt.embeddium.impl.model.light.data.LightDataAccess;
-import org.embeddedt.embeddium.impl.model.light.data.QuadLightData;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFlags;
+import org.embeddedt.antimony.api.util.NormI8;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.model.light.LightPipeline;
+import org.embeddedt.antimony.impl.model.light.data.LightDataAccess;
+import org.embeddedt.antimony.impl.model.light.data.QuadLightData;
+import org.embeddedt.antimony.impl.model.quad.ModelQuadView;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFlags;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.core.BlockPos;
@@ -15,7 +15,7 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.Arrays;
 
-import static org.embeddedt.embeddium.impl.model.light.data.LightDataAccess.*;
+import static org.embeddedt.antimony.impl.model.light.data.LightDataAccess.*;
 
 /**
  * A light pipeline which implements "classic-style" lighting through simply using the light value of the adjacent
@@ -34,7 +34,7 @@ public class FlatLightPipeline implements LightPipeline {
 
     public FlatLightPipeline(LightDataAccess lightCache) {
         this.lightCache = lightCache;
-        this.useQuadNormalsForShading = Embeddium.options().quality.useQuadNormalsForShading;
+        this.useQuadNormalsForShading = Antimony.options().quality.useQuadNormalsForShading;
     }
 
     @Override

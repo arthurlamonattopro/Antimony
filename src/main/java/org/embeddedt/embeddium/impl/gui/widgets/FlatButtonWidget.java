@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gui.widgets;
+package org.embeddedt.antimony.impl.gui.widgets;
 
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
@@ -8,7 +8,7 @@ import net.minecraft.client.gui.navigation.CommonInputs;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.Component;
-import org.embeddedt.embeddium.impl.gui.theme.DefaultColors;
+import org.embeddedt.antimony.impl.gui.theme.DefaultColors;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.util;
+package org.embeddedt.antimony.impl.util;
 
 public class BitwiseMath {
     // returns (1) if (a < b), otherwise (0)

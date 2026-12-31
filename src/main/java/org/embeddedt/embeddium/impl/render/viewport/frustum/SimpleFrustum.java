@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.viewport.frustum;
+package org.embeddedt.antimony.impl.render.viewport.frustum;
 
 import org.joml.FrustumIntersection;
 

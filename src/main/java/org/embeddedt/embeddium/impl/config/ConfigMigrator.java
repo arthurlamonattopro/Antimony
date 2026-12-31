@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.config;
+package org.embeddedt.antimony.impl.config;
 
 import net.neoforged.fml.loading.FMLPaths;
 import org.apache.logging.log4j.LogManager;
@@ -9,16 +9,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class ConfigMigrator {
-    public static Logger LOGGER = LogManager.getLogger("Embeddium");
+    public static Logger LOGGER = LogManager.getLogger("Antimony");
 
     /**
-     * Tries to migrate the equivalent config file from Rubidium to the Embeddium name if possible.
+     * Tries to migrate the equivalent config file from Rubidium to the Antimony name if possible.
      */
     public static Path handleConfigMigration(String fileName) {
         Path mainPath = FMLPaths.CONFIGDIR.get().resolve(fileName);
         try {
             if(Files.notExists(mainPath)) {
-                String legacyName = fileName.replace("embeddium", "rubidium");
+                String legacyName = fileName.replace("antimony", "rubidium");
                 Path legacyPath = FMLPaths.CONFIGDIR.get().resolve(legacyName);
                 if(Files.exists(legacyPath)) {
                     Files.move(legacyPath, mainPath);

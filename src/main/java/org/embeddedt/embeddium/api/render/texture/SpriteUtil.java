@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.api.render.texture;
+package org.embeddedt.antimony.api.render.texture;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import org.embeddedt.embeddium.impl.render.chunk.compile.GlobalChunkBuildContext;
-import org.embeddedt.embeddium.impl.render.texture.SpriteContentsExtended;
+import org.embeddedt.antimony.impl.render.chunk.compile.GlobalChunkBuildContext;
+import org.embeddedt.antimony.impl.render.texture.SpriteContentsExtended;
 import org.jetbrains.annotations.Nullable;
 
 public class SpriteUtil {

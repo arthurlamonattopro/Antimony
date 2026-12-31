@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.mixin.core.render.world;
+package org.embeddedt.antimony.impl.mixin.core.render.world;
 
-import org.embeddedt.embeddium.impl.render.chunk.NonStoringBuilderPool;
+import org.embeddedt.antimony.impl.render.chunk.NonStoringBuilderPool;
 import net.minecraft.client.renderer.RenderBuffers;
 import net.minecraft.client.renderer.SectionBufferBuilderPool;
 import org.spongepowered.asm.mixin.Mixin;

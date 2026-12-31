@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gui;
+package org.embeddedt.antimony.impl.gui;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.pipeline.RenderTarget;
@@ -7,29 +7,29 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.server.level.ParticleStatus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForgeConfig;
-import org.embeddedt.embeddium.api.options.structure.OptionFlag;
-import org.embeddedt.embeddium.api.options.structure.OptionGroup;
-import org.embeddedt.embeddium.api.options.structure.OptionImpact;
-import org.embeddedt.embeddium.api.options.structure.OptionImpl;
-import org.embeddedt.embeddium.api.options.structure.OptionPage;
-import org.embeddedt.embeddium.impl.compat.modernui.MuiGuiScaleHook;
-import org.embeddedt.embeddium.impl.compatibility.workarounds.Workarounds;
-import org.embeddedt.embeddium.impl.gl.arena.staging.MappedStagingBuffer;
-import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
-import org.embeddedt.embeddium.api.options.binding.compat.VanillaBooleanOptionBinding;
-import org.embeddedt.embeddium.api.options.control.ControlValueFormatter;
-import org.embeddedt.embeddium.api.options.control.CyclingControl;
-import org.embeddedt.embeddium.api.options.control.SliderControl;
-import org.embeddedt.embeddium.api.options.control.TickBoxControl;
-import org.embeddedt.embeddium.api.options.storage.MinecraftOptionsStorage;
-import org.embeddedt.embeddium.api.options.structure.OptionStorage;
-import org.embeddedt.embeddium.impl.gui.options.FullscreenResolutionHelper;
-import org.embeddedt.embeddium.impl.gui.options.storage.EmbeddiumOptionsStorage;
-import org.embeddedt.embeddium.impl.render.chunk.compile.executor.ChunkBuilder;
+import org.embeddedt.antimony.api.options.structure.OptionFlag;
+import org.embeddedt.antimony.api.options.structure.OptionGroup;
+import org.embeddedt.antimony.api.options.structure.OptionImpact;
+import org.embeddedt.antimony.api.options.structure.OptionImpl;
+import org.embeddedt.antimony.api.options.structure.OptionPage;
+import org.embeddedt.antimony.impl.compat.modernui.MuiGuiScaleHook;
+import org.embeddedt.antimony.impl.compatibility.workarounds.Workarounds;
+import org.embeddedt.antimony.impl.gl.arena.staging.MappedStagingBuffer;
+import org.embeddedt.antimony.impl.gl.device.RenderDevice;
+import org.embeddedt.antimony.api.options.binding.compat.VanillaBooleanOptionBinding;
+import org.embeddedt.antimony.api.options.control.ControlValueFormatter;
+import org.embeddedt.antimony.api.options.control.CyclingControl;
+import org.embeddedt.antimony.api.options.control.SliderControl;
+import org.embeddedt.antimony.api.options.control.TickBoxControl;
+import org.embeddedt.antimony.api.options.storage.MinecraftOptionsStorage;
+import org.embeddedt.antimony.api.options.structure.OptionStorage;
+import org.embeddedt.antimony.impl.gui.options.FullscreenResolutionHelper;
+import org.embeddedt.antimony.impl.gui.options.storage.AntimonyOptionsStorage;
+import org.embeddedt.antimony.impl.render.chunk.compile.executor.ChunkBuilder;
 import net.minecraft.client.*;
 import net.minecraft.network.chat.Component;
-import org.embeddedt.embeddium.api.options.structure.StandardOptions;
-import org.embeddedt.embeddium.impl.render.ShaderModBridge;
+import org.embeddedt.antimony.api.options.structure.StandardOptions;
+import org.embeddedt.antimony.impl.render.ShaderModBridge;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GLCapabilities;
 import org.slf4j.Logger;
@@ -38,10 +38,10 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EmbeddiumGameOptionPages {
-    private static final Logger LOGGER = LoggerFactory.getLogger(EmbeddiumGameOptionPages.class);
+public class AntimonyGameOptionPages {
+    private static final Logger LOGGER = LoggerFactory.getLogger(AntimonyGameOptionPages.class);
 
-    private static final EmbeddiumOptionsStorage sodiumOpts = new EmbeddiumOptionsStorage();
+    private static final AntimonyOptionsStorage sodiumOpts = new AntimonyOptionsStorage();
     private static final MinecraftOptionsStorage vanillaOpts = MinecraftOptionsStorage.INSTANCE;
 
     private static int computeMaxRangeForRenderDistance(@SuppressWarnings("SameParameterValue") int injectedRenderDistance) {
@@ -203,19 +203,19 @@ public class EmbeddiumGameOptionPages {
                         }, opts -> opts.cloudStatus().get())
                         .setImpact(OptionImpact.LOW)
                         .build())
-                .add(OptionImpl.createBuilder(EmbeddiumOptions.GraphicsQuality.class, sodiumOpts)
+                .add(OptionImpl.createBuilder(AntimonyOptions.GraphicsQuality.class, sodiumOpts)
                         .setId(StandardOptions.Option.WEATHER)
                         .setName(Component.translatable("soundCategory.weather"))
                         .setTooltip(Component.translatable("sodium.options.weather_quality.tooltip"))
-                        .setControl(option -> new CyclingControl<>(option, EmbeddiumOptions.GraphicsQuality.class))
+                        .setControl(option -> new CyclingControl<>(option, AntimonyOptions.GraphicsQuality.class))
                         .setBinding((opts, value) -> opts.quality.weatherQuality = value, opts -> opts.quality.weatherQuality)
                         .setImpact(OptionImpact.MEDIUM)
                         .build())
-                .add(OptionImpl.createBuilder(EmbeddiumOptions.GraphicsQuality.class, sodiumOpts)
+                .add(OptionImpl.createBuilder(AntimonyOptions.GraphicsQuality.class, sodiumOpts)
                         .setId(StandardOptions.Option.LEAVES)
                         .setName(Component.translatable("sodium.options.leaves_quality.name"))
                         .setTooltip(Component.translatable("sodium.options.leaves_quality.tooltip"))
-                        .setControl(option -> new CyclingControl<>(option, EmbeddiumOptions.GraphicsQuality.class))
+                        .setControl(option -> new CyclingControl<>(option, AntimonyOptions.GraphicsQuality.class))
                         .setBinding((opts, value) -> opts.quality.leavesQuality = value, opts -> opts.quality.leavesQuality)
                         .setImpact(OptionImpact.MEDIUM)
                         .setFlags(OptionFlag.REQUIRES_RENDERER_RELOAD)
@@ -399,8 +399,8 @@ public class EmbeddiumGameOptionPages {
                 )
                 .add(OptionImpl.createBuilder(boolean.class, sodiumOpts)
                         .setId(StandardOptions.Option.RENDER_PASS_OPTIMIZATION)
-                        .setName(Component.translatable("embeddium.options.use_render_pass_optimization.name"))
-                        .setTooltip(Component.translatable("embeddium.options.use_render_pass_optimization.tooltip"))
+                        .setName(Component.translatable("antimony.options.use_render_pass_optimization.name"))
+                        .setTooltip(Component.translatable("antimony.options.use_render_pass_optimization.tooltip"))
                         .setControl(TickBoxControl::new)
                         .setImpact(OptionImpact.LOW)
                         .setBinding((opts, value) -> opts.performance.useRenderPassOptimization = value, opts -> opts.performance.useRenderPassOptimization)
@@ -460,7 +460,7 @@ public class EmbeddiumGameOptionPages {
         return vanillaOpts;
     }
 
-    public static OptionStorage<EmbeddiumOptions> getSodiumOpts() {
+    public static OptionStorage<AntimonyOptions> getSodiumOpts() {
         return sodiumOpts;
     }
 }

@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.api.options.structure;
+package org.embeddedt.antimony.api.options.structure;
 
 import com.google.common.collect.ImmutableList;
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import net.minecraft.resources.ResourceLocation;
-import org.embeddedt.embeddium.api.OptionGroupConstructionEvent;
-import org.embeddedt.embeddium.api.options.OptionIdentifier;
+import org.embeddedt.antimony.api.OptionGroupConstructionEvent;
+import org.embeddedt.antimony.api.options.OptionIdentifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -63,7 +63,7 @@ public class OptionGroup {
 
         public OptionGroup build() {
             if (this.options.isEmpty()) {
-                Embeddium.logger().warn("OptionGroup must contain at least one option. ignoring empty group...");
+                Antimony.logger().warn("OptionGroup must contain at least one option. ignoring empty group...");
             }
 
             if (this.id == null) {

@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.gl.state;
+package org.embeddedt.antimony.impl.gl.state;
 
-import org.embeddedt.embeddium.impl.gl.array.GlVertexArray;
-import org.embeddedt.embeddium.impl.gl.buffer.GlBuffer;
-import org.embeddedt.embeddium.impl.gl.buffer.GlBufferTarget;
+import org.embeddedt.antimony.impl.gl.array.GlVertexArray;
+import org.embeddedt.antimony.impl.gl.buffer.GlBuffer;
+import org.embeddedt.antimony.impl.gl.buffer.GlBufferTarget;
 
 import java.util.Arrays;
 

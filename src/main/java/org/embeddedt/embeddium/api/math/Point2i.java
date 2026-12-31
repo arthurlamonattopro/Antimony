@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.math;
+package org.embeddedt.antimony.api.math;
 
 public interface Point2i {
     Point2i ZERO = new Point2i() {

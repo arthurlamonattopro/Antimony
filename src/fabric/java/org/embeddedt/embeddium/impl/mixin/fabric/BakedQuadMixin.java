@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.mixin.fabric;
+package org.embeddedt.antimony.impl.mixin.fabric;
 
 import net.minecraft.client.renderer.block.model.BakedQuad;
-import org.embeddedt.embeddium.fabric.injectors.BakedQuadInjector;
+import org.embeddedt.antimony.fabric.injectors.BakedQuadInjector;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(value = BakedQuad.class, priority = 100)

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.render.chunk;
+package org.embeddedt.antimony.api.render.chunk;
 
 @FunctionalInterface
 public interface RenderSectionDistanceFilter {

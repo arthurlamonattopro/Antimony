@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.model;
+package org.embeddedt.antimony.impl.mixin.features.model;
 
 import net.minecraft.client.renderer.block.model.BlockElement;
 import net.minecraft.client.renderer.block.model.BlockModel;
@@ -6,7 +6,7 @@ import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.client.resources.model.ModelDiscovery;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.ResourceLocation;
-import org.embeddedt.embeddium.impl.model.EpsilonizableBlockElement;
+import org.embeddedt.antimony.impl.model.EpsilonizableBlockElement;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -20,7 +20,7 @@ public class ModelBakeryMixin {
             if(cir.getReturnValue() instanceof BlockModel bm) {
                 try {
                     for(BlockElement vanillaElement : bm.getElements()) {
-                        ((EpsilonizableBlockElement)vanillaElement).embeddium$epsilonize();
+                        ((EpsilonizableBlockElement)vanillaElement).antimony$epsilonize();
                     }
                 } catch(Throwable ignored) {
                     // Epsilonizing isn't critical, make sure it doesn't prevent resource reload

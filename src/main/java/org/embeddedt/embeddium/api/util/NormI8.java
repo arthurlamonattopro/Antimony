@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.util;
+package org.embeddedt.antimony.api.util;
 
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;

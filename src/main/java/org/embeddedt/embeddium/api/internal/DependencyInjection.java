@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.internal;
+package org.embeddedt.antimony.api.internal;
 
 import java.lang.reflect.Constructor;
 

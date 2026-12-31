@@ -1,9 +1,9 @@
-package org.embeddedt.embeddium.impl.gui.frame;
+package org.embeddedt.antimony.impl.gui.frame;
 
-import org.embeddedt.embeddium.api.options.control.ControlElement;
-import org.embeddedt.embeddium.api.math.Dim2i;
+import org.embeddedt.antimony.api.options.control.ControlElement;
+import org.embeddedt.antimony.api.math.Dim2i;
 import net.minecraft.client.gui.GuiGraphics;
-import org.embeddedt.embeddium.impl.gui.frame.components.ScrollBarComponent;
+import org.embeddedt.antimony.impl.gui.frame.components.ScrollBarComponent;
 
 import java.util.concurrent.atomic.AtomicReference;
 

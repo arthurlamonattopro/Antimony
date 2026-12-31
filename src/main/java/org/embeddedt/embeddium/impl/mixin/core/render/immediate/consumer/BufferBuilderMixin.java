@@ -1,11 +1,11 @@
-package org.embeddedt.embeddium.impl.mixin.core.render.immediate.consumer;
+package org.embeddedt.antimony.impl.mixin.core.render.immediate.consumer;
 
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
-import org.embeddedt.embeddium.api.memory.MemoryIntrinsics;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatDescription;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatRegistry;
-import org.embeddedt.embeddium.api.vertex.serializer.VertexSerializerRegistry;
-import org.embeddedt.embeddium.api.vertex.buffer.VertexBufferWriter;
+import org.embeddedt.antimony.api.memory.MemoryIntrinsics;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatDescription;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatRegistry;
+import org.embeddedt.antimony.api.vertex.serializer.VertexSerializerRegistry;
+import org.embeddedt.antimony.api.vertex.buffer.VertexBufferWriter;
 import org.lwjgl.system.MemoryStack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -37,16 +37,16 @@ public abstract class BufferBuilderMixin implements VertexBufferWriter {
     private long vertexPointer;
 
     @Unique
-    private VertexFormatDescription embeddiumFormat;
+    private VertexFormatDescription antimonyFormat;
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void onFormatChanged(ByteBufferBuilder buffer, VertexFormat.Mode mode, VertexFormat format, CallbackInfo ci) {
-        this.embeddiumFormat = VertexFormatRegistry.instance().get(format);
+        this.antimonyFormat = VertexFormatRegistry.instance().get(format);
     }
 
     @Override
     public boolean canUseIntrinsics() {
-        return this.embeddiumFormat != null && this.embeddiumFormat.isSimpleFormat() && this.buffer != null;
+        return this.antimonyFormat != null && this.antimonyFormat.isSimpleFormat() && this.buffer != null;
     }
 
     @Override
@@ -56,7 +56,7 @@ public abstract class BufferBuilderMixin implements VertexBufferWriter {
         // Ensure that there is space for the data we're about to push
         long dst = this.buffer.reserve(length);
 
-        if (format == this.embeddiumFormat) {
+        if (format == this.antimonyFormat) {
             // The layout is the same, so we can just perform a memory copy
             // The stride of a vertex format is always 4 bytes, so this aligned copy is always safe
             MemoryIntrinsics.copyMemory(src, dst, length);
@@ -73,7 +73,7 @@ public abstract class BufferBuilderMixin implements VertexBufferWriter {
     @Unique
     private void copySlow(long src, long dst, int count, VertexFormatDescription format) {
         VertexSerializerRegistry.instance()
-                .get(format, this.embeddiumFormat)
+                .get(format, this.antimonyFormat)
                 .serialize(src, dst, count);
     }
 }

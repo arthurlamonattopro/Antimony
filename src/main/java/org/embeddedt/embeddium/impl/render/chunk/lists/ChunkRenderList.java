@@ -1,11 +1,11 @@
-package org.embeddedt.embeddium.impl.render.chunk.lists;
+package org.embeddedt.antimony.impl.render.chunk.lists;
 
-import org.embeddedt.embeddium.impl.render.chunk.RenderSection;
-import org.embeddedt.embeddium.impl.render.chunk.RenderSectionFlags;
-import org.embeddedt.embeddium.impl.util.iterator.ByteIterator;
-import org.embeddedt.embeddium.impl.util.iterator.ReversibleByteArrayIterator;
-import org.embeddedt.embeddium.impl.util.iterator.ByteArrayIterator;
-import org.embeddedt.embeddium.impl.render.chunk.region.RenderRegion;
+import org.embeddedt.antimony.impl.render.chunk.RenderSection;
+import org.embeddedt.antimony.impl.render.chunk.RenderSectionFlags;
+import org.embeddedt.antimony.impl.util.iterator.ByteIterator;
+import org.embeddedt.antimony.impl.util.iterator.ReversibleByteArrayIterator;
+import org.embeddedt.antimony.impl.util.iterator.ByteArrayIterator;
+import org.embeddedt.antimony.impl.render.chunk.region.RenderRegion;
 import org.jetbrains.annotations.Nullable;
 
 public class ChunkRenderList {

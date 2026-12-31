@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.api.vertex.format;
+package org.embeddedt.antimony.api.vertex.format;
 
-import org.embeddedt.embeddium.api.vertex.attributes.CommonVertexAttribute;
+import org.embeddedt.antimony.api.vertex.attributes.CommonVertexAttribute;
 
 import java.util.NoSuchElementException;
 

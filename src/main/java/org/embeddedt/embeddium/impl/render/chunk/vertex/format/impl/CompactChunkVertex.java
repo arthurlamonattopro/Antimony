@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.render.chunk.vertex.format.impl;
+package org.embeddedt.antimony.impl.render.chunk.vertex.format.impl;
 
-import org.embeddedt.embeddium.impl.gl.attribute.GlVertexAttributeFormat;
-import org.embeddedt.embeddium.impl.gl.attribute.GlVertexFormat;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkMeshAttribute;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexEncoder;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexType;
+import org.embeddedt.antimony.impl.gl.attribute.GlVertexAttributeFormat;
+import org.embeddedt.antimony.impl.gl.attribute.GlVertexFormat;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkMeshAttribute;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexEncoder;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexType;
 import org.lwjgl.system.MemoryUtil;
 
 public class CompactChunkVertex implements ChunkVertexType {

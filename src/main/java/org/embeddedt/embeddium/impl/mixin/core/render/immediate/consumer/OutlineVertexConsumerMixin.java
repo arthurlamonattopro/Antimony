@@ -1,11 +1,11 @@
-package org.embeddedt.embeddium.impl.mixin.core.render.immediate.consumer;
+package org.embeddedt.antimony.impl.mixin.core.render.immediate.consumer;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import org.embeddedt.embeddium.api.util.ColorARGB;
-import org.embeddedt.embeddium.api.vertex.attributes.CommonVertexAttribute;
-import org.embeddedt.embeddium.api.vertex.attributes.common.ColorAttribute;
-import org.embeddedt.embeddium.api.vertex.format.VertexFormatDescription;
-import org.embeddedt.embeddium.api.vertex.buffer.VertexBufferWriter;
+import org.embeddedt.antimony.api.util.ColorARGB;
+import org.embeddedt.antimony.api.vertex.attributes.CommonVertexAttribute;
+import org.embeddedt.antimony.api.vertex.attributes.common.ColorAttribute;
+import org.embeddedt.antimony.api.vertex.format.VertexFormatDescription;
+import org.embeddedt.antimony.api.vertex.buffer.VertexBufferWriter;
 import org.lwjgl.system.MemoryStack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

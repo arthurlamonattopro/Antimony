@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.data.fingerprint;
+package org.embeddedt.antimony.impl.data.fingerprint;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.fml.loading.FMLPaths;

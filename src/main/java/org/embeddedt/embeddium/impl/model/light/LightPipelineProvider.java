@@ -1,10 +1,10 @@
-package org.embeddedt.embeddium.impl.model.light;
+package org.embeddedt.antimony.impl.model.light;
 
-import org.embeddedt.embeddium.impl.model.light.data.LightDataAccess;
-import org.embeddedt.embeddium.impl.model.light.flat.FlatLightPipeline;
-import org.embeddedt.embeddium.impl.model.light.smooth.SmoothLightPipeline;
+import org.embeddedt.antimony.impl.model.light.data.LightDataAccess;
+import org.embeddedt.antimony.impl.model.light.flat.FlatLightPipeline;
+import org.embeddedt.antimony.impl.model.light.smooth.SmoothLightPipeline;
 import net.neoforged.neoforge.common.NeoForgeConfig;
-import org.embeddedt.embeddium.impl.render.chunk.light.ForgeLightPipeline;
+import org.embeddedt.antimony.impl.render.chunk.light.ForgeLightPipeline;
 
 import java.util.EnumMap;
 

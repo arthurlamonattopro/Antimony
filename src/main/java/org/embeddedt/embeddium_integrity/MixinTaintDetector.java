@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium_integrity;
+package org.embeddedt.antimony_integrity;
 
 import net.neoforged.fml.loading.LoadingModList;
 import net.neoforged.fml.loading.moddiscovery.ModFileInfo;
@@ -25,24 +25,24 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * This class detects mods that apply mixins to Embeddium internals, and applies various levels of enforcement,
+ * This class detects mods that apply mixins to Antimony internals, and applies various levels of enforcement,
  * depending on configuration (see {@link EnforceLevel}).
  * <p>
  * Any attempts by mods to disable this detection will result in increasingly strengthened measures, up to and including
- * an explicit incompatible dependency on that mod being added. Please use supported means to interact with Embeddium, and/or
+ * an explicit incompatible dependency on that mod being added. Please use supported means to interact with Antimony, and/or
  * contribute your own. That benefits the whole community, while writing a bespoke mixin only benefits you.
  */
 public class MixinTaintDetector implements IExtension {
     /**
      * The list of class packages that are considered "internal".
      */
-    private static final List<String> TARGET_PREFIXES = List.of("org.embeddedt.embeddium");
+    private static final List<String> TARGET_PREFIXES = List.of("org.embeddedt.antimony");
     /**
      * A method handle used to read the package-private {@link ClassInfo#mixins} field. We need this to find out
      * about mixins before they are applied.
      */
     private static final MethodHandle GET_MIXINS_ON_CLASS_INFO;
-    private static final Logger LOGGER = LoggerFactory.getLogger("Embeddium-MixinTaintDetector");
+    private static final Logger LOGGER = LoggerFactory.getLogger("Antimony-MixinTaintDetector");
     private static final EnforceLevel DEFAULT_ENFORCE_LEVEL = EnforceLevel.WARN;
 
     /**
@@ -54,22 +54,22 @@ public class MixinTaintDetector implements IExtension {
      * Mods which are not subject to the new taint requirements.
      */
     private static final Collection<String> MOD_ID_WHITELIST = Set.of(
-            "embeddium", // obviously
+            "antimony", // obviously
             "flywheel" // mixin removed in next release, and only targets a class we are currently forced to protect anyway
     );
 
     /**
-     * Mods which have injected into Embeddium with a mixin.
+     * Mods which have injected into Antimony with a mixin.
      */
     private static final Set<String> TAINTING_MODS = ConcurrentHashMap.newKeySet();
 
     public enum EnforceLevel {
         /**
-         * Allow and do not report on any mixins being applied to Embeddium internals.
+         * Allow and do not report on any mixins being applied to Antimony internals.
          */
         IGNORE,
         /**
-         * Print a warning in the log when a mod applies mixins to Embeddium internals.
+         * Print a warning in the log when a mod applies mixins to Antimony internals.
          */
         WARN,
         /**
@@ -89,7 +89,7 @@ public class MixinTaintDetector implements IExtension {
             e.printStackTrace();
         }
         GET_MIXINS_ON_CLASS_INFO = mh;
-        EnforceLevel propertyLevel = EnforceLevel.valueOf(System.getProperty("embeddium.mixinTaintEnforceLevel", DEFAULT_ENFORCE_LEVEL.name()));
+        EnforceLevel propertyLevel = EnforceLevel.valueOf(System.getProperty("antimony.mixinTaintEnforceLevel", DEFAULT_ENFORCE_LEVEL.name()));
         if(propertyLevel.ordinal() < DEFAULT_ENFORCE_LEVEL.ordinal()) {
             propertyLevel = DEFAULT_ENFORCE_LEVEL;
         }
@@ -129,9 +129,9 @@ public class MixinTaintDetector implements IExtension {
     }
 
     /**
-     * {@return true if a class is an Embeddium internal class that mixins should not be allowed on}
+     * {@return true if a class is an Antimony internal class that mixins should not be allowed on}
      */
-    private static boolean isEmbeddiumClass(String className) {
+    private static boolean isAntimonyClass(String className) {
         for(String prefix : TARGET_PREFIXES) {
             if(className.startsWith(prefix)) {
                 return true;
@@ -214,9 +214,9 @@ public class MixinTaintDetector implements IExtension {
                 continue;
             }
             var deps = file.getMods().get(0).getDependencies();
-            var embeddiumDeps = deps.stream().filter(dep -> dep.getModId().equals("embeddium")).toList();
+            var antimonyDeps = deps.stream().filter(dep -> dep.getModId().equals("antimony")).toList();
             // No dep or no single-version dep are both not allowed
-            if(embeddiumDeps.isEmpty() || embeddiumDeps.stream().anyMatch(d -> !isDepSingleVersion(d))) {
+            if(antimonyDeps.isEmpty() || antimonyDeps.stream().anyMatch(d -> !isDepSingleVersion(d))) {
                 map.computeIfAbsent(modId, k -> new ArrayList<>()).add(mixin);
             }
         }
@@ -230,19 +230,19 @@ public class MixinTaintDetector implements IExtension {
         }
         var classInfo = context.getClassInfo();
         var name = classInfo.getClassName();
-        if(isEmbeddiumClass(name)) {
+        if(isAntimonyClass(name)) {
             var mixins = getPotentialMixinsForClass(classInfo);
             if(!mixins.isEmpty()) {
                 var illegalMixinMap = filterInvalidMixins(mixins);
                 if(!illegalMixinMap.isEmpty()) {
                     if(TAINTING_MODS.isEmpty()) {
-                        LOGGER.error("Mod mixin into Embeddium internals detected. This instance is now tainted. The Embeddium team does not provide any guarantee of support for issues encountered while such mods are installed.");
+                        LOGGER.error("Mod mixin into Antimony internals detected. This instance is now tainted. The Antimony team does not provide any guarantee of support for issues encountered while such mods are installed.");
                     }
                     TAINTING_MODS.addAll(illegalMixinMap.keySet());
                     var mixinList = "[" + String.join(", ", illegalMixinMap.keySet()) + "]";
-                    LOGGER.warn("Mod(s) {} are modifying Embeddium class {}, which may cause instability.", mixinList, name);
+                    LOGGER.warn("Mod(s) {} are modifying Antimony class {}, which may cause instability.", mixinList, name);
                     if(ENFORCE_LEVEL == EnforceLevel.CRASH) {
-                        throw new IllegalStateException("Mods " + mixinList + " are mixing into internal Embeddium class " + name + ". This has potential to destabilize the game, and the taint detector is currently configured to crash.");
+                        throw new IllegalStateException("Mods " + mixinList + " are mixing into internal Antimony class " + name + ". This has potential to destabilize the game, and the taint detector is currently configured to crash.");
                     }
                 }
             }

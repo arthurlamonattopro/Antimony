@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.api.math;
+package org.embeddedt.antimony.api.math;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import org.embeddedt.embeddium.api.util.NormI8;
+import org.embeddedt.antimony.api.util.NormI8;
 import net.minecraft.core.Direction;
 import org.joml.Math;
 import org.joml.Matrix3f;

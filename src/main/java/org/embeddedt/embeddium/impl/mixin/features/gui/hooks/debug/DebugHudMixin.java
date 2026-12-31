@@ -1,14 +1,14 @@
-package org.embeddedt.embeddium.impl.mixin.features.gui.hooks.debug;
+package org.embeddedt.antimony.impl.mixin.features.gui.hooks.debug;
 
 import com.google.common.collect.Lists;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.render.EmbeddiumWorldRenderer;
-import org.embeddedt.embeddium.impl.util.MathUtil;
-import org.embeddedt.embeddium.impl.util.NativeBuffer;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.render.AntimonyWorldRenderer;
+import org.embeddedt.antimony.impl.util.MathUtil;
+import org.embeddedt.antimony.impl.util.NativeBuffer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.DebugScreenOverlay;
-import org.embeddedt.embeddium_integrity.MixinTaintDetector;
+import org.embeddedt.antimony_integrity.MixinTaintDetector;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import java.lang.management.ManagementFactory;
 import java.util.ArrayList;
 
-import static org.embeddedt.embeddium.impl.Embeddium.MODNAME;
+import static org.embeddedt.antimony.impl.Antimony.MODNAME;
 
 @Mixin(DebugScreenOverlay.class)
 public abstract class DebugHudMixin {
@@ -25,14 +25,14 @@ public abstract class DebugHudMixin {
     private ArrayList<String> redirectRightTextEarly(Object[] elements) {
         ArrayList<String> strings = Lists.newArrayList((String[]) elements);
         strings.add("");
-        strings.add("%s%s Renderer (%s)".formatted(MixinTaintDetector.getTaintingMods().isEmpty() ? ChatFormatting.GREEN : ChatFormatting.RED, MODNAME, Embeddium.getVersion()));
+        strings.add("%s%s Renderer (%s)".formatted(MixinTaintDetector.getTaintingMods().isEmpty() ? ChatFormatting.GREEN : ChatFormatting.RED, MODNAME, Antimony.getVersion()));
 
-        // Embeddium: Show a lot less with reduced debug info
+        // Antimony: Show a lot less with reduced debug info
         if(Minecraft.getInstance().showOnlyReducedInfo()) {
            return strings;
         }
 
-        var renderer = EmbeddiumWorldRenderer.instanceNullable();
+        var renderer = AntimonyWorldRenderer.instanceNullable();
 
         if (renderer != null) {
             strings.addAll(renderer.getDebugStrings());

@@ -1,14 +1,14 @@
-package org.embeddedt.embeddium.impl.mixin.features.gui.screen;
+package org.embeddedt.antimony.impl.mixin.features.gui.screen;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import net.minecraft.client.renderer.CoreShaders;
-import org.embeddedt.embeddium.api.vertex.format.common.ColorVertex;
-import org.embeddedt.embeddium.api.vertex.buffer.VertexBufferWriter;
-import org.embeddedt.embeddium.api.util.ColorABGR;
-import org.embeddedt.embeddium.api.util.ColorARGB;
+import org.embeddedt.antimony.api.vertex.format.common.ColorVertex;
+import org.embeddedt.antimony.api.vertex.buffer.VertexBufferWriter;
+import org.embeddedt.antimony.api.util.ColorABGR;
+import org.embeddedt.antimony.api.util.ColorARGB;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.renderer.GameRenderer;

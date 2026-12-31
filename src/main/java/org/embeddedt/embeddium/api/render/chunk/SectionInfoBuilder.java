@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.render.chunk;
+package org.embeddedt.antimony.api.render.chunk;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.level.block.entity.BlockEntity;

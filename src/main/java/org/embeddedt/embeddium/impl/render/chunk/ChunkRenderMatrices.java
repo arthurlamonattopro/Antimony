@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk;
+package org.embeddedt.antimony.impl.render.chunk;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import org.joml.Matrix4f;

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin;
+package org.embeddedt.antimony.impl.mixin;
 
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Type;

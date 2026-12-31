@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.api.options.binding;
+package org.embeddedt.antimony.api.options.binding;
 
-import org.embeddedt.embeddium.api.options.structure.OptionBinding;
+import org.embeddedt.antimony.api.options.structure.OptionBinding;
 
 import java.util.function.BiConsumer;
 import java.util.function.Function;

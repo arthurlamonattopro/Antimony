@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.map;
+package org.embeddedt.antimony.impl.render.chunk.map;
 
 public interface ClientChunkEventListener {
     void updateMapCenter(int chunkX, int chunkZ);

@@ -12,7 +12,7 @@
 //   See the License for the specific language governing permissions and
 //   limitations under the License.
 
-package org.embeddedt.embeddium.impl.gl.shader;
+package org.embeddedt.antimony.impl.gl.shader;
 
 import java.nio.ByteBuffer;
 

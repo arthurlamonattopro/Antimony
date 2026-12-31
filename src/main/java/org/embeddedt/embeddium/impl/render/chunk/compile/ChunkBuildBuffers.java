@@ -1,19 +1,19 @@
-package org.embeddedt.embeddium.impl.render.chunk.compile;
+package org.embeddedt.antimony.impl.render.chunk.compile;
 
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
-import org.embeddedt.embeddium.impl.gl.util.VertexRange;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFacing;
-import org.embeddedt.embeddium.impl.render.chunk.compile.buffers.BakedChunkModelBuilder;
-import org.embeddedt.embeddium.impl.render.chunk.compile.buffers.ChunkModelBuilder;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionInfo;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionMeshParts;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.builder.ChunkMeshBufferBuilder;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexType;
-import org.embeddedt.embeddium.impl.util.NativeBuffer;
-import org.embeddedt.embeddium.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
+import org.embeddedt.antimony.impl.gl.util.VertexRange;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFacing;
+import org.embeddedt.antimony.impl.render.chunk.compile.buffers.BakedChunkModelBuilder;
+import org.embeddedt.antimony.impl.render.chunk.compile.buffers.ChunkModelBuilder;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionInfo;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionMeshParts;
+import org.embeddedt.antimony.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.Material;
+import org.embeddedt.antimony.impl.render.chunk.vertex.builder.ChunkMeshBufferBuilder;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexType;
+import org.embeddedt.antimony.impl.util.NativeBuffer;
+import org.embeddedt.antimony.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
 
 import java.nio.ByteBuffer;
 import java.util.ArrayList;

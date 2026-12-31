@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.gradle;
+package org.embeddedt.antimony.gradle;
 
 import org.gradle.api.DefaultTask;
 import org.gradle.api.file.RegularFileProperty;
@@ -33,7 +33,7 @@ public abstract class VerifyAPICompat extends DefaultTask implements Verificatio
         } else if(type.getSort() == Type.ARRAY) {
             return validateType(type.getElementType());
         } else if(type.getSort() == Type.OBJECT) {
-            if(type.getClassName().startsWith("org.embeddedt.embeddium.") && !type.getClassName().startsWith("org.embeddedt.embeddium.api.")) {
+            if(type.getClassName().startsWith("org.embeddedt.antimony.") && !type.getClassName().startsWith("org.embeddedt.antimony.api.")) {
                 return type.getClassName();
             }
         }
@@ -101,7 +101,7 @@ public abstract class VerifyAPICompat extends DefaultTask implements Verificatio
             };
             ZipEntry entry;
             while((entry = is.getNextEntry()) != null) {
-                if (entry.getName().startsWith("org/embeddedt/embeddium/api") && entry.getName().endsWith(".class")) {
+                if (entry.getName().startsWith("org/embeddedt/antimony/api") && entry.getName().endsWith(".class")) {
                     ClassReader reader = new ClassReader(is);
                     reader.accept(visitor, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
                 }

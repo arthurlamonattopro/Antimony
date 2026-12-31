@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.world.cloned;
+package org.embeddedt.antimony.impl.world.cloned;
 
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import org.embeddedt.embeddium.api.MeshAppender;
+import org.embeddedt.antimony.api.MeshAppender;
 
 import java.util.Collections;
 import java.util.List;

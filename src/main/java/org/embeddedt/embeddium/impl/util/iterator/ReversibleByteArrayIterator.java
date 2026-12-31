@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.util.iterator;
+package org.embeddedt.antimony.impl.util.iterator;
 
 import java.util.NoSuchElementException;
 

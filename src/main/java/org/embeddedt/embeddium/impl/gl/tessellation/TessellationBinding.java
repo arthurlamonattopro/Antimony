@@ -1,8 +1,8 @@
-package org.embeddedt.embeddium.impl.gl.tessellation;
+package org.embeddedt.antimony.impl.gl.tessellation;
 
-import org.embeddedt.embeddium.impl.gl.attribute.GlVertexAttributeBinding;
-import org.embeddedt.embeddium.impl.gl.buffer.GlBuffer;
-import org.embeddedt.embeddium.impl.gl.buffer.GlBufferTarget;
+import org.embeddedt.antimony.impl.gl.attribute.GlVertexAttributeBinding;
+import org.embeddedt.antimony.impl.gl.buffer.GlBuffer;
+import org.embeddedt.antimony.impl.gl.buffer.GlBufferTarget;
 
 import java.util.Objects;
 

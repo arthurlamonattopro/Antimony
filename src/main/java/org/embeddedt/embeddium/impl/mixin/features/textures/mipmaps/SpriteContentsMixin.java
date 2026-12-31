@@ -1,14 +1,14 @@
-package org.embeddedt.embeddium.impl.mixin.features.textures.mipmaps;
+package org.embeddedt.antimony.impl.mixin.features.textures.mipmaps;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.util.ARGB;
-import org.embeddedt.embeddium.impl.util.NativeImageHelper;
-import org.embeddedt.embeddium.impl.util.color.ColorSRGB;
+import org.embeddedt.antimony.impl.util.NativeImageHelper;
+import org.embeddedt.antimony.impl.util.color.ColorSRGB;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.resources.ResourceLocation;
-import org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevel;
-import org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevelHolder;
+import org.embeddedt.antimony.impl.render.chunk.sprite.SpriteTransparencyLevel;
+import org.embeddedt.antimony.impl.render.chunk.sprite.SpriteTransparencyLevelHolder;
 import org.lwjgl.system.MemoryUtil;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
@@ -34,7 +34,7 @@ public class SpriteContentsMixin implements SpriteTransparencyLevelHolder {
     private ResourceLocation name;
 
     @Unique
-    private SpriteTransparencyLevel embeddium$transparencyLevel;
+    private SpriteTransparencyLevel antimony$transparencyLevel;
 
     // While Fabric allows us to @Inject into the constructor here, that's just a specific detail of FabricMC's mixin
     // fork. Upstream Mixin doesn't allow arbitrary @Inject usage in constructor. However, we can use @ModifyVariable
@@ -48,7 +48,7 @@ public class SpriteContentsMixin implements SpriteTransparencyLevelHolder {
     private void sodium$beforeGenerateMipLevels(SpriteContents instance, NativeImage nativeImage, ResourceLocation identifier) {
         // Only fill in transparent colors if mipmaps are on and the texture name does not contain "leaves".
         // We're injecting after the "name" field has been set, so this is safe even though we're in a constructor.
-        embeddium$processTransparentImages(nativeImage, Minecraft.getInstance().options.mipmapLevels().get() > 0 && !this.name.getPath().contains("leaves"));
+        antimony$processTransparentImages(nativeImage, Minecraft.getInstance().options.mipmapLevels().get() > 0 && !this.name.getPath().contains("leaves"));
 
         this.originalImage = nativeImage;
     }
@@ -62,7 +62,7 @@ public class SpriteContentsMixin implements SpriteTransparencyLevelHolder {
      * black color does not leak over into sampling.
      */
     @Unique
-    private void embeddium$processTransparentImages(NativeImage nativeImage, boolean shouldRewriteColors) {
+    private void antimony$processTransparentImages(NativeImage nativeImage, boolean shouldRewriteColors) {
         final long ppPixel = NativeImageHelper.getPointerRGBA(nativeImage);
         final int pixelCount = nativeImage.getHeight() * nativeImage.getWidth();
 
@@ -105,7 +105,7 @@ public class SpriteContentsMixin implements SpriteTransparencyLevelHolder {
             }
         }
 
-        this.embeddium$transparencyLevel = level;
+        this.antimony$transparencyLevel = level;
 
         // Bail if none of the pixels are semi-transparent or we aren't supposed to rewrite colors.
         if (!shouldRewriteColors || totalWeight == 0.0f) {
@@ -134,7 +134,7 @@ public class SpriteContentsMixin implements SpriteTransparencyLevelHolder {
     }
 
     @Override
-    public SpriteTransparencyLevel embeddium$getTransparencyLevel() {
-        return this.embeddium$transparencyLevel;
+    public SpriteTransparencyLevel antimony$getTransparencyLevel() {
+        return this.antimony$transparencyLevel;
     }
 }

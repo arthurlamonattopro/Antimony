@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl.chunk;
+package org.embeddedt.antimony.impl.chunk;
 
 import it.unimi.dsi.fastutil.objects.ReferenceArraySet;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildBuffers;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.DefaultMaterials;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.material.Material;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildBuffers;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.DefaultMaterials;
+import org.embeddedt.antimony.impl.render.chunk.terrain.material.Material;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.BlockAndTintGetter;
-import org.embeddedt.embeddium.api.MeshAppender;
+import org.embeddedt.antimony.api.MeshAppender;
 
 import java.util.List;
 

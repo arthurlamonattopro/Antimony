@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.util;
+package org.embeddedt.antimony.api.util;
 
 /**
  * Provides some utilities for packing and unpacking color components from packed integer colors in ABGR format, which

@@ -1,12 +1,12 @@
-package org.embeddedt.embeddium.impl.mixin.core.model.quad;
+package org.embeddedt.antimony.impl.mixin.core.model.quad;
 
-import org.embeddedt.embeddium.impl.model.quad.BakedQuadView;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuad;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFacing;
-import org.embeddedt.embeddium.impl.model.quad.properties.ModelQuadFlags;
-import org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevel;
-import org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevelHolder;
-import org.embeddedt.embeddium.impl.util.ModelQuadUtil;
+import org.embeddedt.antimony.impl.model.quad.BakedQuadView;
+import org.embeddedt.antimony.impl.model.quad.ModelQuad;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFacing;
+import org.embeddedt.antimony.impl.model.quad.properties.ModelQuadFlags;
+import org.embeddedt.antimony.impl.render.chunk.sprite.SpriteTransparencyLevel;
+import org.embeddedt.antimony.impl.render.chunk.sprite.SpriteTransparencyLevelHolder;
+import org.embeddedt.antimony.impl.util.ModelQuadUtil;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 
-import static org.embeddedt.embeddium.impl.util.ModelQuadUtil.*;
+import static org.embeddedt.antimony.impl.util.ModelQuadUtil.*;
 
 @Mixin(BakedQuad.class)
 public class BakedQuadMixin implements BakedQuadView {

@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.model.quad.properties;
+package org.embeddedt.antimony.impl.model.quad.properties;
 
-import org.embeddedt.embeddium.api.util.ColorABGR;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
+import org.embeddedt.antimony.api.util.ColorABGR;
+import org.embeddedt.antimony.impl.model.quad.ModelQuadView;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.core.Direction;
 

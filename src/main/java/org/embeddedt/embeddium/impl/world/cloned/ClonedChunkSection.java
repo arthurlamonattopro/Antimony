@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.world.cloned;
+package org.embeddedt.antimony.impl.world.cloned;
 
 import it.unimi.dsi.fastutil.ints.Int2ReferenceMap;
 import it.unimi.dsi.fastutil.ints.Int2ReferenceMaps;
@@ -8,8 +8,8 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMaps;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMaps;
-import org.embeddedt.embeddium.impl.world.ReadableContainerExtended;
-import org.embeddedt.embeddium.impl.world.WorldSlice;
+import org.embeddedt.antimony.impl.world.ReadableContainerExtended;
+import org.embeddedt.antimony.impl.world.WorldSlice;
 import net.fabricmc.fabric.api.blockview.v2.RenderDataBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;

@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render;
+package org.embeddedt.antimony.impl.render;
 
 import com.google.common.collect.Iterators;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -9,22 +9,22 @@ import com.mojang.blaze3d.vertex.VertexMultiConsumer;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.util.profiling.Profiler;
-import org.embeddedt.embeddium.impl.Embeddium;
-import org.embeddedt.embeddium.impl.gl.device.CommandList;
-import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
-import org.embeddedt.embeddium.impl.mixin.features.render.entity.cull.EntityRendererAccessor;
-import org.embeddedt.embeddium.impl.model.quad.blender.BlendedColorProvider;
-import org.embeddedt.embeddium.impl.render.chunk.ChunkRenderMatrices;
-import org.embeddedt.embeddium.impl.render.chunk.RenderSectionManager;
-import org.embeddedt.embeddium.impl.render.chunk.lists.ChunkRenderList;
-import org.embeddedt.embeddium.impl.render.chunk.lists.SortedRenderLists;
-import org.embeddedt.embeddium.impl.render.chunk.map.ChunkTracker;
-import org.embeddedt.embeddium.impl.render.chunk.map.ChunkTrackerHolder;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.render.viewport.Viewport;
-import org.embeddedt.embeddium.impl.util.NativeBuffer;
-import org.embeddedt.embeddium.impl.world.WorldRendererExtended;
+import org.embeddedt.antimony.impl.Antimony;
+import org.embeddedt.antimony.impl.gl.device.CommandList;
+import org.embeddedt.antimony.impl.gl.device.RenderDevice;
+import org.embeddedt.antimony.impl.mixin.features.render.entity.cull.EntityRendererAccessor;
+import org.embeddedt.antimony.impl.model.quad.blender.BlendedColorProvider;
+import org.embeddedt.antimony.impl.render.chunk.ChunkRenderMatrices;
+import org.embeddedt.antimony.impl.render.chunk.RenderSectionManager;
+import org.embeddedt.antimony.impl.render.chunk.lists.ChunkRenderList;
+import org.embeddedt.antimony.impl.render.chunk.lists.SortedRenderLists;
+import org.embeddedt.antimony.impl.render.chunk.map.ChunkTracker;
+import org.embeddedt.antimony.impl.render.chunk.map.ChunkTrackerHolder;
+import org.embeddedt.antimony.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.render.viewport.Viewport;
+import org.embeddedt.antimony.impl.util.NativeBuffer;
+import org.embeddedt.antimony.impl.world.WorldRendererExtended;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -54,7 +54,7 @@ import java.util.function.Consumer;
 /**
  * Provides an extension to vanilla's {@link LevelRenderer}.
  */
-public class EmbeddiumWorldRenderer {
+public class AntimonyWorldRenderer {
     private static final boolean ENABLE_BLOCKENTITY_CULLING = FMLLoader.getLoadingModList().getModFileById("valkyrienskies") == null;
 
     private final Minecraft client;
@@ -75,7 +75,7 @@ public class EmbeddiumWorldRenderer {
     /**
      * @return The SodiumWorldRenderer based on the current dimension
      */
-    public static EmbeddiumWorldRenderer instance() {
+    public static AntimonyWorldRenderer instance() {
         var instance = instanceNullable();
 
         if (instance == null) {
@@ -88,7 +88,7 @@ public class EmbeddiumWorldRenderer {
     /**
      * @return The SodiumWorldRenderer based on the current dimension, or null if none is attached
      */
-    public static EmbeddiumWorldRenderer instanceNullable() {
+    public static AntimonyWorldRenderer instanceNullable() {
         var world = Minecraft.getInstance().levelRenderer;
 
         if (world instanceof WorldRendererExtended) {
@@ -98,7 +98,7 @@ public class EmbeddiumWorldRenderer {
         return null;
     }
 
-    public EmbeddiumWorldRenderer(Minecraft client) {
+    public AntimonyWorldRenderer(Minecraft client) {
         this.client = client;
     }
 
@@ -172,7 +172,7 @@ public class EmbeddiumWorldRenderer {
 
         this.processChunkEvents();
 
-        this.useEntityCulling = Embeddium.options().performance.useEntityCulling;
+        this.useEntityCulling = Antimony.options().performance.useEntityCulling;
 
         if (this.client.options.getEffectiveRenderDistance() != this.renderDistance) {
             this.reload();
@@ -303,7 +303,7 @@ public class EmbeddiumWorldRenderer {
      * {@return an iterator over all visible block entities}
      * <p>
      * Note that this method performs significantly more allocations and will generally be less efficient than
-     * {@link EmbeddiumWorldRenderer#forEachVisibleBlockEntity(Consumer)}. It is intended only for situations where using
+     * {@link AntimonyWorldRenderer#forEachVisibleBlockEntity(Consumer)}. It is intended only for situations where using
      * that method is not feasible.
      */
     public Iterator<BlockEntity> blockEntityIterator() {
@@ -533,7 +533,7 @@ public class EmbeddiumWorldRenderer {
             if (!entity.isRemoved()) {
                 throw e;
             } else {
-                Embeddium.logger().error("Suppressing crash from removed block entity", e);
+                Antimony.logger().error("Suppressing crash from removed block entity", e);
             }
         }
 

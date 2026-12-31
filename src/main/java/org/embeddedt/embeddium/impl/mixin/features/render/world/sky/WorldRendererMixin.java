@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.world.sky;
+package org.embeddedt.antimony.impl.mixin.features.render.world.sky;
 
 import com.mojang.blaze3d.framegraph.FrameGraphBuilder;
 import net.minecraft.client.Camera;
@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.FogParameters;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.world.level.material.FogType;
-import org.embeddedt.embeddium.impl.render.ShaderModBridge;
+import org.embeddedt.antimony.impl.render.ShaderModBridge;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

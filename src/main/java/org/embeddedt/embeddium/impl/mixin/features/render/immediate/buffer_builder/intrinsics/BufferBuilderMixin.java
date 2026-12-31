@@ -1,13 +1,13 @@
-package org.embeddedt.embeddium.impl.mixin.features.render.immediate.buffer_builder.intrinsics;
+package org.embeddedt.antimony.impl.mixin.features.render.immediate.buffer_builder.intrinsics;
 
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
-import org.embeddedt.embeddium.impl.render.immediate.model.BakedModelEncoder;
-import org.embeddedt.embeddium.api.render.texture.SpriteUtil;
-import org.embeddedt.embeddium.api.util.ColorABGR;
-import org.embeddedt.embeddium.api.vertex.buffer.VertexBufferWriter;
+import org.embeddedt.antimony.impl.model.quad.ModelQuadView;
+import org.embeddedt.antimony.impl.render.immediate.model.BakedModelEncoder;
+import org.embeddedt.antimony.api.render.texture.SpriteUtil;
+import org.embeddedt.antimony.api.util.ColorABGR;
+import org.embeddedt.antimony.api.vertex.buffer.VertexBufferWriter;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

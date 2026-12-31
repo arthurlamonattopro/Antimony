@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.util.color;
+package org.embeddedt.antimony.impl.util.color;
 
 import java.util.function.Function;
 import net.minecraft.util.Mth;

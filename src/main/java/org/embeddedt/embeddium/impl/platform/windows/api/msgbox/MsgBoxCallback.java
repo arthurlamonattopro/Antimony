@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.platform.windows.api.msgbox;
+package org.embeddedt.antimony.impl.platform.windows.api.msgbox;
 
 import org.lwjgl.system.Callback;
 

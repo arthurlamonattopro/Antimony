@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.mixin.features.options.overlays;
+package org.embeddedt.antimony.impl.mixin.features.options.overlays;
 
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import net.minecraft.client.gui.Gui;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -10,6 +10,6 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 public class InGameHudMixin {
     @Redirect(method = "renderCameraOverlays", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;useFancyGraphics()Z"))
     private boolean redirectFancyGraphicsVignette() {
-        return Embeddium.options().quality.enableVignette;
+        return Antimony.options().quality.enableVignette;
     }
 }

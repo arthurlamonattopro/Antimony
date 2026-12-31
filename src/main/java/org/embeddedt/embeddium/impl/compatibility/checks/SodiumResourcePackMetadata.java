@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.compatibility.checks;
+package org.embeddedt.antimony.impl.compatibility.checks;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

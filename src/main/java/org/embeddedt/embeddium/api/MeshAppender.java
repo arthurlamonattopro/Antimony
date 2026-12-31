@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api;
+package org.embeddedt.antimony.api;
 
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.SectionPos;

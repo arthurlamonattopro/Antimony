@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.mixin.features.textures.animations.upload;
+package org.embeddedt.antimony.impl.mixin.features.textures.animations.upload;
 
 import net.minecraft.client.renderer.texture.SpriteContents;
 import org.spongepowered.asm.mixin.Mixin;

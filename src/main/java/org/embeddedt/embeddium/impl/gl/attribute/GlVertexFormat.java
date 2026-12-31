@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gl.attribute;
+package org.embeddedt.antimony.impl.gl.attribute;
 
 import java.util.EnumMap;
 

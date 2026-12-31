@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.gametest.content;
+package org.embeddedt.antimony.impl.gametest.content;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;

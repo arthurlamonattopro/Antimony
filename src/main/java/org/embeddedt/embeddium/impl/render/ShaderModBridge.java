@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render;
+package org.embeddedt.antimony.impl.render;
 
 import net.minecraft.client.gui.screens.Screen;
 

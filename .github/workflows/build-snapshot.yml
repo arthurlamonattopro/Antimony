@@ -42,7 +42,7 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Embeddium
+          name: Antimony
           path: build/libs
       - name: Run automated tests
         uses: coactions/setup-xvfb@v1
@@ -52,5 +52,5 @@ jobs:
         uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: Embeddium-TestData
+          name: Antimony-TestData
           path: runs/gameTestCiClient

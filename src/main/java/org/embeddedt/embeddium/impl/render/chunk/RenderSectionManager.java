@@ -1,43 +1,43 @@
-package org.embeddedt.embeddium.impl.render.chunk;
+package org.embeddedt.antimony.impl.render.chunk;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import it.unimi.dsi.fastutil.longs.Long2ReferenceMap;
 import it.unimi.dsi.fastutil.longs.Long2ReferenceMaps;
 import it.unimi.dsi.fastutil.longs.Long2ReferenceOpenHashMap;
 import it.unimi.dsi.fastutil.objects.*;
-import org.embeddedt.embeddium.impl.Embeddium;
+import org.embeddedt.antimony.impl.Antimony;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import org.embeddedt.embeddium.impl.gl.device.CommandList;
-import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
-import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildOutput;
-import org.embeddedt.embeddium.impl.render.chunk.compile.executor.ChunkBuilder;
-import org.embeddedt.embeddium.impl.render.chunk.compile.executor.ChunkJobResult;
-import org.embeddedt.embeddium.impl.render.chunk.compile.executor.ChunkJobCollector;
-import org.embeddedt.embeddium.impl.render.chunk.compile.tasks.ChunkBuilderMeshingTask;
-import org.embeddedt.embeddium.impl.render.chunk.compile.tasks.ChunkBuilderSortTask;
-import org.embeddedt.embeddium.impl.render.chunk.compile.tasks.ChunkBuilderTask;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionInfo;
-import org.embeddedt.embeddium.impl.render.chunk.data.BuiltSectionMeshParts;
-import org.embeddedt.embeddium.impl.render.chunk.lists.ChunkRenderList;
-import org.embeddedt.embeddium.impl.render.chunk.lists.SortedRenderLists;
-import org.embeddedt.embeddium.impl.render.chunk.lists.VisibleChunkCollector;
-import org.embeddedt.embeddium.impl.render.chunk.occlusion.GraphDirection;
-import org.embeddedt.embeddium.impl.render.chunk.occlusion.OcclusionCuller;
-import org.embeddedt.embeddium.impl.render.chunk.region.RenderRegion;
-import org.embeddedt.embeddium.impl.render.chunk.region.RenderRegionManager;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
-import org.embeddedt.embeddium.impl.render.chunk.terrain.TerrainRenderPass;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkMeshFormats;
-import org.embeddedt.embeddium.impl.render.chunk.vertex.format.ChunkVertexType;
-import org.embeddedt.embeddium.api.render.texture.SpriteUtil;
-import org.embeddedt.embeddium.impl.render.viewport.CameraTransform;
-import org.embeddedt.embeddium.impl.render.viewport.Viewport;
-import org.embeddedt.embeddium.impl.util.MathUtil;
-import org.embeddedt.embeddium.impl.util.iterator.ByteIterator;
-import org.embeddedt.embeddium.impl.world.WorldSlice;
-import org.embeddedt.embeddium.impl.world.cloned.ChunkRenderContext;
-import org.embeddedt.embeddium.impl.world.cloned.ClonedChunkSectionCache;
+import org.embeddedt.antimony.impl.gl.device.CommandList;
+import org.embeddedt.antimony.impl.gl.device.RenderDevice;
+import org.embeddedt.antimony.impl.render.chunk.compile.ChunkBuildOutput;
+import org.embeddedt.antimony.impl.render.chunk.compile.executor.ChunkBuilder;
+import org.embeddedt.antimony.impl.render.chunk.compile.executor.ChunkJobResult;
+import org.embeddedt.antimony.impl.render.chunk.compile.executor.ChunkJobCollector;
+import org.embeddedt.antimony.impl.render.chunk.compile.tasks.ChunkBuilderMeshingTask;
+import org.embeddedt.antimony.impl.render.chunk.compile.tasks.ChunkBuilderSortTask;
+import org.embeddedt.antimony.impl.render.chunk.compile.tasks.ChunkBuilderTask;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionInfo;
+import org.embeddedt.antimony.impl.render.chunk.data.BuiltSectionMeshParts;
+import org.embeddedt.antimony.impl.render.chunk.lists.ChunkRenderList;
+import org.embeddedt.antimony.impl.render.chunk.lists.SortedRenderLists;
+import org.embeddedt.antimony.impl.render.chunk.lists.VisibleChunkCollector;
+import org.embeddedt.antimony.impl.render.chunk.occlusion.GraphDirection;
+import org.embeddedt.antimony.impl.render.chunk.occlusion.OcclusionCuller;
+import org.embeddedt.antimony.impl.render.chunk.region.RenderRegion;
+import org.embeddedt.antimony.impl.render.chunk.region.RenderRegionManager;
+import org.embeddedt.antimony.impl.render.chunk.terrain.DefaultTerrainRenderPasses;
+import org.embeddedt.antimony.impl.render.chunk.terrain.TerrainRenderPass;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkMeshFormats;
+import org.embeddedt.antimony.impl.render.chunk.vertex.format.ChunkVertexType;
+import org.embeddedt.antimony.api.render.texture.SpriteUtil;
+import org.embeddedt.antimony.impl.render.viewport.CameraTransform;
+import org.embeddedt.antimony.impl.render.viewport.Viewport;
+import org.embeddedt.antimony.impl.util.MathUtil;
+import org.embeddedt.antimony.impl.util.iterator.ByteIterator;
+import org.embeddedt.antimony.impl.world.WorldSlice;
+import org.embeddedt.antimony.impl.world.cloned.ChunkRenderContext;
+import org.embeddedt.antimony.impl.world.cloned.ClonedChunkSectionCache;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -49,9 +49,9 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.ArrayUtils;
-import org.embeddedt.embeddium.api.ChunkMeshEvent;
-import org.embeddedt.embeddium.impl.render.ShaderModBridge;
-import org.embeddedt.embeddium.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
+import org.embeddedt.antimony.api.ChunkMeshEvent;
+import org.embeddedt.antimony.impl.render.ShaderModBridge;
+import org.embeddedt.antimony.impl.render.chunk.sorting.TranslucentQuadAnalyzer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -99,7 +99,7 @@ public class RenderSectionManager {
     private final boolean translucencySorting;
 
     public RenderSectionManager(ClientLevel world, int renderDistance, CommandList commandList) {
-        ChunkVertexType vertexType = Embeddium.canUseVanillaVertices() ? ChunkMeshFormats.VANILLA_LIKE : ChunkMeshFormats.COMPACT;
+        ChunkVertexType vertexType = Antimony.canUseVanillaVertices() ? ChunkMeshFormats.VANILLA_LIKE : ChunkMeshFormats.COMPACT;
 
         this.chunkRenderer = new DefaultChunkRenderer(RenderDevice.INSTANCE, vertexType);
 
@@ -123,7 +123,7 @@ public class RenderSectionManager {
             this.rebuildLists.put(type, new ArrayDeque<>());
         }
 
-        this.translucencySorting = Embeddium.canApplyTranslucencySorting();
+        this.translucencySorting = Antimony.canApplyTranslucencySorting();
     }
 
     public void runAsyncTasks() {
@@ -235,7 +235,7 @@ public class RenderSectionManager {
         float distance;
 
         // TODO: does *every* shaderpack really disable fog?
-        if (Embeddium.options().performance.useFogOcclusion && !ShaderModBridge.areShadersEnabled()) {
+        if (Antimony.options().performance.useFogOcclusion && !ShaderModBridge.areShadersEnabled()) {
             distance = this.getEffectiveRenderDistance();
         } else {
             distance = this.getRenderDistance();
@@ -623,7 +623,7 @@ public class RenderSectionManager {
     }
 
     private static boolean allowImportantRebuilds() {
-        return !Embeddium.options().performance.alwaysDeferChunkUpdates;
+        return !Antimony.options().performance.alwaysDeferChunkUpdates;
     }
 
     private float getEffectiveRenderDistance() {

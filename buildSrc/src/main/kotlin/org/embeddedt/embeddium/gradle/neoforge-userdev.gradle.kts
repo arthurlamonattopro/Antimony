@@ -1,13 +1,13 @@
-import org.embeddedt.embeddium.gradle.Constants
-import org.embeddedt.embeddium.gradle.fabric.remapper.FabricApiModuleFinder
+import org.embeddedt.antimony.gradle.Constants
+import org.embeddedt.antimony.gradle.fabric.remapper.FabricApiModuleFinder
 import net.neoforged.gradle.dsl.common.runs.run.Run
 
 plugins {
-    id("embeddium-common")
+    id("antimony-common")
     id("net.neoforged.gradle.userdev")
 }
 
-apply(plugin = "embeddium-fabric-remapper")
+apply(plugin = "antimony-fabric-remapper")
 
 val neoForgePr = if(rootProject.hasProperty("neoforge_pr")) rootProject.properties["neoforge_pr"].toString() else null
 
@@ -55,7 +55,7 @@ runs {
 
     fun configureGameTestRun(run: Run) {
         run.gameTest(true)
-        run.systemProperty("embeddium.enableGameTest", "true")
+        run.systemProperty("antimony.enableGameTest", "true")
     }
 
     create("gameTestClient") {
@@ -66,13 +66,13 @@ runs {
     create("gameTestCiClient") {
         configure("client")
         configureGameTestRun(this)
-        systemProperty("embeddium.runAutomatedTests", "true")
+        systemProperty("antimony.runAutomatedTests", "true")
     }
 }
 
 tasks.jar {
     // strip Fabric-only assets
-    exclude("fabric.mod.json", "embeddium.accesswidener")
+    exclude("fabric.mod.json", "antimony.accesswidener")
 }
 
 runs {

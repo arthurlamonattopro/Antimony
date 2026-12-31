@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.api.vertex.attributes;
+package org.embeddedt.antimony.api.vertex.attributes;
 
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 

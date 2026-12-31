@@ -1,6 +1,6 @@
-package org.embeddedt.embeddium.impl.gl.tessellation;
+package org.embeddedt.antimony.impl.gl.tessellation;
 
-import org.embeddedt.embeddium.impl.gl.device.CommandList;
+import org.embeddedt.antimony.impl.gl.device.CommandList;
 
 public interface GlTessellation {
     void delete(CommandList commandList);

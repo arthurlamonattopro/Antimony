@@ -1,7 +1,7 @@
-package org.embeddedt.embeddium.impl.gui.console;
+package org.embeddedt.antimony.impl.gui.console;
 
-import org.embeddedt.embeddium.impl.gui.console.message.Message;
-import org.embeddedt.embeddium.impl.gui.console.message.MessageLevel;
+import org.embeddedt.antimony.impl.gui.console.message.Message;
+import org.embeddedt.antimony.impl.gui.console.message.MessageLevel;
 import net.minecraft.network.chat.Component;
 import org.apache.commons.lang3.Validate;
 import org.jetbrains.annotations.NotNull;

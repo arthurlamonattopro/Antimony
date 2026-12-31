@@ -1,4 +1,4 @@
-package org.embeddedt.embeddium.impl.render.chunk.map;
+package org.embeddedt.antimony.impl.render.chunk.map;
 
 import it.unimi.dsi.fastutil.longs.*;
 import net.minecraft.world.level.ChunkPos;
