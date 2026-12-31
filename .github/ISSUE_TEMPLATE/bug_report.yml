@@ -6,7 +6,7 @@ body:
       value: >-
         Please make sure you have done the following:
 
-        - **Are you playing on a modern version of Minecraft?** We currently support 1.20.1 and 1.21.1. Older versions are no longer supported.
+        - **Are you playing on Minecraft 1.12.2 with Forge?** Antimony currently targets Minecraft 1.12.2 (Forge) only, and requires MixinBooter 12.8 or newer.
         
         - **Have you ensured that all of your mods (including Antimony) are up-to-date?** The latest version of Antimony
         can always be found [on Modrinth](https://modrinth.com/mod/antimony).

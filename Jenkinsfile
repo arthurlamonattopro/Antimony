@@ -10,20 +10,13 @@ pipeline {
             steps {
                 echo 'Cleaning Project'
                 sh 'chmod +x gradlew'
-                sh './gradlew clean'
+                sh './gradlew clean --no-daemon'
             }
         }
         stage('Build') {
             steps {
                 echo 'Building'
-                sh './gradlew build'
-            }
-        }
-
-        stage('Publish') {
-            steps {
-                echo 'Deploying to Maven'
-                sh './gradlew publish'
+                sh './gradlew build --no-daemon'
             }
         }
     }

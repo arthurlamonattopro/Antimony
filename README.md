@@ -2,31 +2,50 @@
 
 # Antimony
 
-Antimony is a free and open-source performance mod for Minecraft clients. It is based on the last Embedium version, ported to forge 1.12.2
+Antimony is a free and open-source, client-side rendering performance mod for **Minecraft 1.12.2 (Forge)**. This port is a fresh, focused implementation for the legacy 1.12.2 rendering pipeline rather than a direct port of the modern Sodium/Embeddium codebase.
 
-Despite being forked from Sodium, Antimony is **not supported by CaffeineMC**. Do not report issues encountered with it to their bug tracker or in their Discord - please open an issue on our [Issues page](https://github.com/arthurlamonattopro/Antimony/issues).
+Despite sharing a name and lineage with Sodium/Embeddium, Antimony is **not supported by CaffeineMC**. Do not report issues encountered with it to their bug tracker or Discord - please open an issue on our [Issues page](https://github.com/arthurlamonattopro/Antimony/issues).
 
-## Highlights
+## Requirements
 
-* All performance improvements from Sodium 0.5.8 and earlier, i.e. a rewritten terrain renderer, various optimizations to the immediate-mode rendering pipeline (used by entities, GUIs, block entities, etc.), and other miscellaneous improvements
-* Available for Minecraft Forge on 1.12.2 forge
-* Integrated Fabric Rendering API support (Indium is no longer required, and will not work with Antimony)
-* Frequent patch updates to fix mod compatibility issues soon after being reported & reproduced
-* Additional APIs for mod integration
-* Optional support for translucency sorting (can be enabled in Video Settings)
+* Minecraft 1.12.2 with Forge (14.23.5.2847 or newer)
+* [MixinBooter](https://github.com/CleanroomMC/MixinBooter) 12.8 or newer (required for the client mixins)
 
-## For developers
+## Features
+
+* **Fast chunk cache** - snapshots the 18x18x18 block/light neighbourhood used for chunk meshing into flat arrays, then releases the snapshot once the chunk is rebuilt
+* **Fast chunk meshing** - allocation-light chunk rebuild path with a primitive visibility graph, pooled cursor, cached render layers and no per-block iterator boxing
+* **Configurable chunk builder threads** - override Minecraft's automatic worker thread count in `config/antimony.cfg`
+* **Chunk-section particle and entity culling** - skips entities and particles that fall outside the chunk sections visible through terrain occlusion, with conservative bypasses for players, glowing entities, ridden entities and oversized bounds
+* **Optional leaves culling** - culls leaf-to-leaf faces when Fancy leaves are enabled (off by default)
+
+Every optimization can be toggled from `config/antimony.cfg` or in-game with the client command:
+
+```
+/antimony status
+/antimony toggle <fastChunkCache|fastChunkMeshing|entityCulling|particleCulling|leavesCulling>
+/antimony threads <0-32>
+/antimony reload
+```
+
+A chunk builder thread value of `0` keeps Minecraft's automatic calculation. Thread count changes take effect after reloading the world.
+
+## Building
+
+Java 17 or newer is required to run Gradle and Jabel (sources are compiled to Java 8 bytecode for 1.12.2; the RetroFuturaGradle build also uses a Java 8 toolchain, which Gradle can provision if needed).
+
+```
+./gradlew build
+```
+
+The ready-to-install, reobfuscated mod jar is written to `build/libs/antimony-<version>.jar`. The `-dev` jar is the un-reobfuscated development artifact and should not be installed in a normal Forge client.
+
 ## Credits
 
-* JellySquid & the CaffeineMC team, for making Sodium in the first place, without which this project would not be possible
-* Asek3, for the initial port to Forge
-* XFactHD, for providing a list of gamebreaking Rubidium issues to start this work off, and for testing early builds
-* Pepper, for their invaluable assistance with getting Forge lighting to work on Sodium 0.5
-* @CelestialAbyss and @input-Here for making the new logo design
+* JellySquid & the CaffeineMC team, for Sodium
+* embeddedt and contributors, for Embeddium/Antimony
+* Asek3, for early Forge rendering work that informed the ecosystem
 
 ## License
 
 Antimony is licensed under the Lesser GNU General Public License version 3.
-
-Portions of the option screen code are based on Reese's Sodium Options by FlashyReese, and are used under the terms of
-the [MIT license](https://opensource.org/license/mit), located in `src/main/resources/licenses/rso.txt`. 
