@@ -85,6 +85,20 @@ public final class AntimonyConfig {
         return true;
     }
 
+    public static boolean setBoolean(String key, boolean value) {
+        if (config == null || "chunkBuilderThreads".equals(key)) {
+            return false;
+        }
+        Property property = findProperty(key);
+        if (property == null) {
+            return false;
+        }
+        property.set(value);
+        config.save();
+        syncFromConfig();
+        return true;
+    }
+
     public static boolean setInt(String key, int value) {
         if (config == null || !"chunkBuilderThreads".equals(key)) {
             return false;
