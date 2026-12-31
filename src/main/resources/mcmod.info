@@ -1,0 +1,14 @@
+[
+  {
+    "modid": "antimony",
+    "name": "Antimony",
+    "description": "A performance mod for Minecraft 1.12.2 based on Sodium and Embeddium",
+    "version": "${version}",
+    "mcversion": "1.12.2",
+    "authorList": ["embeddedt", "CaffeineMC"],
+    "credits": "JellySquid & the CaffeineMC team",
+    "url": "https://github.com/arthurlamonattopro/Antimony",
+    "logoFile": "icon.png",
+    "side": "CLIENT"
+  }
+]
