@@ -9,7 +9,11 @@
     "BlockLeavesMixin",
     "ChunkRenderDispatcherMixin",
     "CompiledChunkAccessor",
-    "RenderChunkMixin"
+    "ContainerLocalRenderInformationAccessor",
+    "ParticleManagerMixin",
+    "RenderChunkMixin",
+    "RenderGlobalMixin",
+    "RenderManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
