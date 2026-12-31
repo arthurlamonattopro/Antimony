@@ -29,7 +29,7 @@ Every optimization can be toggled from `config/antimony.cfg`, from the Sodium-st
 /antimony reload
 ```
 
-The options screen has General, Quality, Performance and Advanced tabs, search, tooltips, and Apply/Undo/Done buttons. Open it from **Options > Video Settings > Antimony...**, from the **Config** button for Antimony in Forge's mod list, or with `/antimony config`.
+The options screen has General, Quality, Performance and Advanced tabs, search, tooltips, and Apply/Undo/Done buttons. Open it from **Options > Video Settings**, from the **Config** button for Antimony in Forge's mod list, or with `/antimony config`. Vanilla video options remain available from the **Vanilla Video...** button in Antimony's screen.
 
 A chunk builder thread value of `0` keeps Minecraft's automatic calculation. Thread count changes take effect after reloading the world.
 

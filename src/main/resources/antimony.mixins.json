@@ -10,6 +10,8 @@
     "CompiledChunkAccessor",
     "ContainerLocalRenderInformationAccessor",
     "GuiScreenAccessor",
+    "GuiOptionsMixin",
+    "GuiOverlayDebugMixin",
     "GuiVideoSettingsMixin",
     "ParticleManagerMixin",
     "RenderChunkMixin",

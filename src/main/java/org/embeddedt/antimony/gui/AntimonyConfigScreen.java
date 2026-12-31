@@ -4,6 +4,7 @@ import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;
+import net.minecraft.client.gui.GuiVideoSettings;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.resources.I18n;
@@ -49,6 +50,7 @@ public class AntimonyConfigScreen extends GuiScreen {
     private FlatButton undoButton;
     private FlatButton applyButton;
     private FlatButton closeButton;
+    private FlatButton vanillaVideoButton;
 
     private ConfigOption hoveredOption;
     private long hoverStartTime;
@@ -111,6 +113,16 @@ public class AntimonyConfigScreen extends GuiScreen {
                     @Override
                     public void run() {
                         AntimonyConfigScreen.this.closeScreen();
+                    }
+                });
+        this.vanillaVideoButton = new FlatButton(this.tabFrameX, this.tabFrameY + TAB_HEADER_HEIGHT
+                + ConfigOption.Tab.values().length * ROW_HEIGHT + 5, this.sidebarWidth - 4, 20,
+                "antimony.options.button.vanilla_video", new Runnable() {
+                    @Override
+                    public void run() {
+                        AntimonyConfigScreen.this.mc.displayGuiScreen(
+                                new GuiVideoSettings(AntimonyConfigScreen.this,
+                                        AntimonyConfigScreen.this.mc.gameSettings));
                     }
                 });
 
@@ -326,9 +338,11 @@ public class AntimonyConfigScreen extends GuiScreen {
                 Gui.drawRect(entry.x, entry.y, entry.x + 1, entry.y + entry.height, GuiTheme.ACCENT);
             }
             String label = I18n.format(entry.tab.getTranslationKey());
+            label = this.fitText(label, entry.width - 20);
             this.fontRenderer.drawString(label, entry.x + 12, entry.y + 5,
                     selected ? GuiTheme.TEXT : GuiTheme.TEXT_DIM);
         }
+        this.vanillaVideoButton.render(mouseX, mouseY);
     }
 
     private void drawSearchField(int mouseX, int mouseY) {
@@ -365,7 +379,8 @@ public class AntimonyConfigScreen extends GuiScreen {
         }
 
         if (this.rows.isEmpty()) {
-            String message = I18n.format("antimony.options.no_results");
+            String message = this.fitText(I18n.format("antimony.options.no_results"),
+                    Math.max(0, this.contentWidth - 12));
             this.fontRenderer.drawString(message,
                     this.contentX + Math.max(4, (this.contentWidth - this.fontRenderer.getStringWidth(message)) / 2),
                     this.contentY + 8, GuiTheme.TEXT_DISABLED);
@@ -398,12 +413,15 @@ public class AntimonyConfigScreen extends GuiScreen {
         if (changed) {
             label = label + " *";
         }
-        int controlWidth = option.getType() == ConfigOption.Type.SLIDER ? 140 : 32;
-        int maxLabelWidth = Math.max(0, row.width - controlWidth - 12);
-        if (maxLabelWidth > 0 && this.fontRenderer.getStringWidth(label) > maxLabelWidth) {
-            label = this.fontRenderer.trimStringToWidth(label,
-                    Math.max(0, maxLabelWidth - this.fontRenderer.getStringWidth("..."))) + "...";
+        int labelStart = row.x + 6;
+        int maxLabelWidth;
+        if (option.getType() == ConfigOption.Type.SLIDER) {
+            int valueWidth = this.fontRenderer.getStringWidth(this.formatSliderValue(option));
+            maxLabelWidth = row.sliderX - valueWidth - 8 - labelStart;
+        } else {
+            maxLabelWidth = row.toggleX - 8 - labelStart;
         }
+        label = this.fitText(label, Math.max(0, maxLabelWidth));
         this.fontRenderer.drawString(label, row.x + 6, row.y + 5,
                 changed ? GuiTheme.ACCENT : GuiTheme.TEXT);
 
@@ -440,13 +458,29 @@ public class AntimonyConfigScreen extends GuiScreen {
         return I18n.format("antimony.options.threads", value);
     }
 
+    private String fitText(String text, int maxWidth) {
+        if (maxWidth <= 0) {
+            return "";
+        }
+        if (this.fontRenderer.getStringWidth(text) <= maxWidth) {
+            return text;
+        }
+        String ellipsis = "...";
+        int ellipsisWidth = this.fontRenderer.getStringWidth(ellipsis);
+        if (maxWidth <= ellipsisWidth) {
+            return this.fontRenderer.trimStringToWidth(ellipsis, maxWidth);
+        }
+        return this.fontRenderer.trimStringToWidth(text, maxWidth - ellipsisWidth) + ellipsis;
+    }
+
     private void drawFooter() {
         int logoY = this.tabFrameY + this.tabFrameHeight + 5;
         this.mc.getTextureManager().bindTexture(ICON);
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.enableBlend();
         Gui.drawModalRectWithCustomSizedTexture(this.tabFrameX, logoY, 0.0F, 0.0F, 20, 20, 20.0F, 20.0F);
-        this.fontRenderer.drawString("Antimony 1.12.2", this.tabFrameX + 26, logoY + 6, GuiTheme.TEXT_DIM);
+        String product = this.fitText("Antimony 1.12.2", Math.max(0, this.sidebarWidth - 30));
+        this.fontRenderer.drawString(product, this.tabFrameX + 26, logoY + 6, GuiTheme.TEXT_DIM);
     }
 
     private void drawButtons(int mouseX, int mouseY) {
@@ -484,7 +518,7 @@ public class AntimonyConfigScreen extends GuiScreen {
     private void drawTooltip(Row row) {
         ConfigOption option = row.option;
         int padding = 4;
-        int wrapWidth = Math.min(Math.max(80, row.width - 24), 260);
+        int wrapWidth = Math.max(1, Math.min(this.contentWidth - 16, 260));
         List<String> descriptionLines = this.fontRenderer.listFormattedStringToWidth(
                 I18n.format(option.getTooltipKey()), wrapWidth);
         List<String> impactLines = this.fontRenderer.listFormattedStringToWidth(
@@ -592,6 +626,9 @@ public class AntimonyConfigScreen extends GuiScreen {
                     return;
                 }
             }
+            if (this.vanillaVideoButton.click(mouseX, mouseY)) {
+                return;
+            }
         }
 
         if (mouseButton == 0 && this.isInside(mouseX, mouseY, this.contentX, this.contentY, this.contentWidth,
@@ -695,6 +732,7 @@ public class AntimonyConfigScreen extends GuiScreen {
                     : (hovered ? GuiTheme.ELEMENT_BG_HOVER : GuiTheme.ELEMENT_BG);
             Gui.drawRect(this.x, this.y, this.x + this.width, this.y + this.height, background);
             String label = this.getLabel();
+            label = AntimonyConfigScreen.this.fitText(label, Math.max(0, this.width - 8));
             int textX = this.x + (this.width - AntimonyConfigScreen.this.fontRenderer.getStringWidth(label)) / 2;
             int textY = this.y + (this.height - 8) / 2;
             AntimonyConfigScreen.this.fontRenderer.drawString(label, textX, textY,
